@@ -193,6 +193,7 @@ Software Engineering & Distributed Systems (Consensus & Event Loops): Distribute
 
 Music Theory, Acoustics & Composition: A listener or composer encounters discrete notes at the auditory boundary ($N$), Lifts them into harmonic overtone series and polyphonic tension ($2^N$), Retains the $2N$ duality of Consonance vs. Dissonance (or Rhythm vs. Syncopation), and Squeezes harmonic tension back into a resolved cadence ($N$).
 
+The R-Rule (Geometric Algebra Minimal Self): Lifts opposing vectors of internal drive ($A$) and world constraint ($W$) into a $2^N$-dimensional Clifford multivector space (Lift), holds their tension inside an oriented $2N$ bivector meaning-plane ($I = A \wedge W / \vert A \wedge W \vert$) evolved reflexively via a sandwich rotor ($\psi' = R\psi\tilde{R}$, Retain), and scales updates by Jaynesian uncertainty ($\lambda = \eta\sqrt{p(1-p)}$) before collapsing to a Born-rule scalar decision ($\langle\psi\rangle_0 = p$, Squeeze).
 
 The Alchemical Shadow: Opacity, Unpredictability, and Local Optima
 For all its structural elegance, The Equus Pattern is neither an oracle nor a clean, transparent proof. Running the loop carries no guarantee of landing on a global optimum—or even a “good enough” solution. Because the engine relies on compression, heuristic tension, and iterative trial rather than exhaustive calculation, it carries an inescapable dark, alchemical quality:
