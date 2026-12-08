@@ -34,6 +34,8 @@ Fast waves cannot be stored forever, and $2^N$ space is too vast to keep open in
 
 4. Squeeze ($2N \longrightarrow N$): Calculate a Difference That Matters
 
+$$\begin{aligned} \textbf{1. Sense } (N): \quad & e_t = x_t - \hat{x}_t \in \mathbb{R}^N \\ \textbf{2. Lift } (N \to 2^N): \quad & \vert\psi_t\rangle = e^{-iH\Delta t}\,\Phi(e_t) \in \mathbb{C}^{2^N} \\ \textbf{3. Retain } (2^N \to 2N): \quad & g_t = \nabla_q \langle \psi_t \vert H \vert \psi_t \rangle \\ & p_{t+1} = \beta_1 p_t + (1 - \beta_1) g_t, \qquad v_{t+1} = \beta_2 v_t + (1 - \beta_2) g_t^2 \\ \textbf{4. Squeeze } (2N \to N): \quad & q_{t+1} = q_t - \alpha \frac{p_{t+1}}{\sqrt{v_{t+1}} + \epsilon}, \qquad \hat{x}_{t+1} = \pi(q_{t+1}, p_{t+1}) \in \mathbb{R}^N \end{aligned}$$
+
 Momentum alone is reckless—a loud, volatile channel will hijack the system unless weighed against its history. The final internal stroke normalizes retained signal by accumulated volatility ($p_t / \sqrt{v_t + \epsilon}$). High-noise channels are damped; quiet channels that suddenly shift are amplified. Only a statistically meaningful difference survives to update the model and project back onto the $N$-dimensional boundary as action or prediction, whose mismatch with reality becomes the next input to Sense.
 
 Mathematical Formulation: The $N \to 2^N \to 2N \to N$ Cycle
