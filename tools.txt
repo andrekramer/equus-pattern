@@ -113,3 +113,6 @@ Retain ($2N$, Contravariant–Covariant Pairing): Pairs an active contravariant 
 
 
 Squeeze ($2N \to N$, Index Contraction): Sums across the repeated index ($\sum_\nu$), reducing tensor rank by two to strip away coordinate dependence and leave a frame-invariant boundary quantity ($N$).
+
+Cuboid Lattice Expansion (GROUP BY CUBE) vs. Relational Projection (Roll-Up / Slice)Lift ($N \to 2^N$, Cuboid Expansion): Expands $N$ base attributes across every subset combination to generate the full $2^N$ power-set lattice of sub-cubes, surfacing cross-dimensional interactions simultaneously.Squeeze ($2^N \to N$, Roll-Up & Slice): Collapses the multi-dimensional lattice back into a compact boundary view by fixing target coordinates (slicing) and summing out nuisance dimensions (rolling up)—the relational dual of Bayesian marginalization and tensor contraction.
+
