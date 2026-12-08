@@ -1,0 +1,115 @@
+The Architect’s Toolkit: Mathematical Primitives for $N \to 2^N \to 2N \to N$ (most explicit about the dimensional cycle)
+
+
+
+
+
+$\exp$ vs. $\log$
+
+
+
+
+
+Lift / Retain ($\exp$): Lifts flat additive generators into curved multiplicative rotations ($e^{-iHt}$, $e^{i\omega}$) and amplifies subtle contrasts.
+
+
+
+Sense / Squeeze ($\log$): Compresses exponential $2^N$ scales and joint probabilities back into linear, additive surprisal ($-\log P$) and log-odds ratios.
+
+
+
+Cartesian Product ($\mathbb{R}^N \times \mathbb{R}^N$) vs. Tensor / Wedge Product ($\otimes, \wedge$)
+
+
+
+
+
+Retain ($2N$, Cartesian Product): Combines duals additively ($N + N = 2N$), keeping conjugate pairs side-by-side without cross-entanglement.
+
+
+
+Lift ($2^N$, Tensor / Wedge Product): Combines degrees of freedom multiplicatively ($2^N$), creating the relational interaction space where hypotheses interfere.
+
+
+
+Addition ($A + B$) vs. Multiplication ($A \cdot B, A \odot B$)
+
+
+
+
+
+Lift / Retain ($+$): Preserves dimension and accumulates non-destructively—holding linear superpositions ($\alpha\vert A\rangle + \beta\vert B\rangle$) and residual inertia ($x_t + \Delta x_t$).
+
+
+
+Lift / Squeeze ($*$): Cross-couples channels—expanding dimensions via outer products ($\otimes$) and gating or collapsing them via inner and Hadamard products ($K_t \odot e_t$).
+
+
+
+Permanent ($\operatorname{perm}(A)$) vs. Determinant ($\det(A)$)
+
+
+
+
+
+Lift ($2^N$, Permanent): Expands across all $N!$ permutations without minus signs, leaving the full $2^N$ combinatorial explosion uncancelled ($\#\text{P}$-hard).
+
+
+
+Squeeze ($2^N \to N$, Determinant): Introduces alternating permutation signs ($\operatorname{sgn}(\sigma)$) to enforce antisymmetric cancellation, collapsing interior paths into a single signed boundary volume ($N$).
+
+
+
+Underdetermined Inverse ($W_{\text{lift}} e_t$) vs. Lossy Dot Product ($\langle i \vert \psi \rangle$)
+
+
+
+
+
+Lift ($N \to 2^N$, Underdetermined Inverse): Maps a narrow boundary residual back into the full equivalence class of interior causes consistent with that shadow.
+
+
+
+Squeeze ($2^N \to N$, Lossy Dot Product): Executes a many-to-one boundary projection that collapses interior dimensions by annihilating its orthogonal nullspace.
+
+
+
+Differentiation ($\nabla$) vs. Integration ($\int$)
+
+
+
+
+
+Sense ($N$, Differentiation): Isolates local change, gradients, and wave curvature at the boundary ($g_t = \nabla_q H$, $\nabla^2 R$).
+
+
+
+Retain / Squeeze ($2N \to N$, Integration): Accumulates local shocks over time into inertial momentum ($\int g_t\,dt \to p_t$) or marginalizes out nuisance dimensions ($\int P(D\mid H)P(H)\,dH$).
+
+
+
+Unitary Rotation ($U^\dagger U = I$) vs. Idempotent Projection ($P^2 = P$)
+
+
+
+
+
+Lift / Retain (Unitary Rotation): Preserves norm and information ($R\psi\tilde{R}$, $e^{-iHt}$), letting states circulate reversibly in phase space.
+
+
+
+Squeeze ($2N \to N$, Idempotent Projection): Enforces irreversible boundary commitments—applying a projection twice ($P^2 = P$) changes nothing because the orthogonal subspace has already been discarded.
+
+
+
+Einstein Tensor Contraction ($T^{\mu\nu}_{\nu\sigma} \to S^\mu_\sigma$)
+
+
+
+
+
+Retain ($2N$, Contravariant–Covariant Pairing): Pairs an active contravariant vector ($v^\mu$) with its dual covariant measurement covector ($w_\mu$).
+
+
+
+Squeeze ($2N \to N$, Index Contraction): Sums across the repeated index ($\sum_\nu$), reducing tensor rank by two to strip away coordinate dependence and leave a frame-invariant boundary quantity ($N$).
