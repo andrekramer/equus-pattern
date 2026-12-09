@@ -444,6 +444,8 @@ python3 equus-pattern.py
 5. Post-Shift Lock-In (steps 220–299)| Equus MSE: 0.0212 | Open-Loop EMA MSE: 0.4407
 Learned Phase Frequencies (omega)  : [0.368 0.14  0.547] (True Regime 2: [0.38 0.14 0.55])
 
+Note: In this minimal 3D harmonic toy problem, the complex rotational state and Kalman-ART precision gain do most of the heavy lifting while the orthonormal Lift acts primarily as a phase-preserving soft-clipper; stress-testing the Lift itself requires nonlinearly coupled or chaotic channels.
+
 How the equus-pattern.py Code Maps to The Equus Pattern
 1. Sense ($N$) — Orbit-First Prediction & Jitter vs. Drift Separation: _orbit_prior() advances the complex state one step along $e^{i\omega}$ before projecting x_hat = np.real(z_prior), eliminating phase lag. The boundary error $e_t = x_t - \hat{x}_t$ is then split into two signals: fast_err (coherent directional drift) and r_jitter (step-to-step zero-mean noise). Normalizing fast_err against r_jitter drives Grossberg’s vigilance gate ($\rho$), keeping plasticity shut during ambient noise while snapping it open on true regime shifts.
 
