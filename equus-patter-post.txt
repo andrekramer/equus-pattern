@@ -221,6 +221,12 @@ The $N = 1$ Serial Keyhole & Takens’ Embedding Theorem (LLMs & Human Speech): 
 The R-Rule (Geometric Algebra Minimal Self): Lifts opposing vectors of internal drive ($A$) and world constraint ($W$) into a $2^N$-dimensional Clifford multivector space (Lift), holds their tension inside an oriented $2N$ bivector meaning-plane ($I = A \wedge W / \vert A \wedge W \vert$) evolved reflexively via a sandwich rotor ($\psi' = R\psi\tilde{R}$, Retain), and scales updates by Jaynesian uncertainty ($\lambda = \eta\sqrt{p(1-p)}$) before collapsing to a Born-rule scalar decision ($\langle\psi\rangle_0 = p$, Squeeze).
 
 
+(NEW) Note: How the Four-Stroke Loop Compresses Complexity
+An agent that evaluates every combination of $N$ variables with positive weight hits an exponential wall—behaving like the Permanent ($\operatorname{perm}(A)$), where every branch survives and exact evaluation requires $\#\mathrm{P}$ / $\mathrm{VNP}$ effort. The Equus Pattern escapes this combinatorial trap not by brute-force speed, but by changing the algebra used inside the interior workspace:
+
+Destructive Interference over Enumeration: Lifting boundary signals into spaces equipped with phases ($e^{i\theta}$), alternating signs ($\det$), characteristic-2 cancellation ($1 + 1 = 0$), or Witt nilpotents ($a^2 = 0$) allows conflicting hypotheses to annihilate one another in parallel rather than being pruned sequentially.
+
+Inductive Bias as a Complexity Filter: Neither the loop nor any physical system solves arbitrary worst-case $\mathrm{NP}$-hard puzzles in polynomial time. Instead, the chosen operator pair acts as a structural filter—trading worst-case universality for tractable $2N \to N$ execution whenever the environment possesses exploitable symmetry, phase coherence, or low-rank geometry.
 
 
 The Alchemical Shadow: Opacity, Unpredictability, and Local Optima
