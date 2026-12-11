@@ -1,0 +1,118 @@
+The Equus Pattern
+How a learner uses more than it can sense at once
+Andre Kramer, with AI
+
+The pattern
+
+A pendulum passes the same mark twice on each swing. If you catch it in a photograph at that mark, which way will it go next? One more piece of information would settle it. Someone who saw it arrive can make a prediction that someone with the photograph alone cannot.
+
+I came to this question as a software architect trying to understand agency. An agent gets something like the photograph at every instant. It has a few sensors, a few ways to act, and a history it can afford to keep only in part. What interests me is the work it can do between one encounter and the next. A small bird listening to a song is a more interesting test of that idea, to my mind, than building a bigger AI.
+
+I call the pattern Sense, Lift, Retain, Squeeze. Equus is a nod to the one-trick pony. Here is the trick.
+
+1. Sense. Compare what arrived with what you expected. For a learner tracking the pendulum, the useful input is how far the bob was from its predicted position.
+
+2. Lift. Give that discrepancy more than one possible interpretation. The clock might be running fast, the swing might be shortening, or a single reading might be poor. A model can try several corrections before committing to one.
+
+3. Retain. Carry something from one pass into the next. Position paired with direction is a particularly economical memory of a swing. A run of errors in the same direction also tells a different story from errors that alternate.
+
+4. Squeeze. Turn the retained state back into something the system can do at its boundary. The tracker has to predict one position for the next tick. When the next reading arrives, its prediction gives it something to be wrong about. That is what closes the loop.
+
+The workspace can be brief and quite large. The memory earns its keep by being there next time. I find that distinction easy to miss when both are just called the system’s “internal state”.
+
+
+The maths
+
+My shorthand is N → M → 2N → N. Here N counts real numbers crossing the boundary at one time, M counts coordinates in a chosen workspace, and 2N describes a particular choice of paired memory. M can be much larger than N. The 2^N that first caught my eye is literal when there is one coordinate for each subset of N features, including the empty subset. In other examples the useful expansion is only a handful of features. Squaring a length changes its units without increasing the number of coordinates needed to write it down.
+
+One possible update
+
+Let x_t be the observation at time t and x̂_t the prediction made for it on the previous pass. Both have N real coordinates. The discrepancy is
+
+    e_t = x_t − x̂_t.
+
+Choose a feature map Φ from ℝ^N to ℂ^M. Let q_t denote the current model coordinates. A Hermitian matrix H(q_t) can mix the lifted features while preserving their total squared magnitude over an interval Δt.
+
+    ψ(q, e) = exp(−i H(q) Δt) Φ(e),       ψ_t = ψ(q_t, e_t).
+
+To read out a correction, choose a fixed Hermitian matrix O. It gives a real score F(q, e) = ψ(q, e)† O ψ(q, e), where † means conjugate transpose. Set g_t to the gradient of F with respect to q at (q_t, e_t), holding the observed discrepancy fixed. The choice of score matters. If O simply measures total squared magnitude, the rotation preserves its score and this gradient is zero. A readout sensitive to how the rotation redistributes the signal can give the learner a direction to move.
+
+Retain a running direction p and a running squared size v. With 0 ≤ β₁, β₂ < 1 and v initially zero, update each coordinate by
+
+    p_{t+1} = β₁ p_t + (1 − β₁) g_t
+    v_{t+1} = β₂ v_t + (1 − β₂) g_t².
+
+Finally, take a step of size α > 0, scaled by recent gradient size, and read out the next prediction.
+
+    q_{t+1} = q_t − α p_{t+1} / (√v_{t+1} + ε)
+    x̂_{t+1} = π(q_{t+1}, p_{t+1}).
+
+The square, square root and division act separately on each coordinate. The positive ε keeps the denominator away from zero. Alternating corrections can cancel in p while still contributing to v. That gives a concrete sense in which a persistent difference can count for more than a succession of equally large fluctuations.
+
+The pair (q, p) has 2N real coordinates. One can write it as N complex numbers, q + ip. This pairing is what I originally meant by a dual. A coordinate says where the model stands, and its partner carries a tendency to change. The scale estimate v requires another N stored numbers in this version. The Python prototype uses a related construction. It rotates a complex state, compares its real projection with the incoming signal, and adjusts the gain according to estimated jitter and persistent error. [Python prototype](https://github.com/andrekramer/equus-pattern/blob/fd84f0ee0ec2bae45bdf02c80ad42c1c634ce5ee/equus-pattern.py)
+
+What can actually be proved
+
+Suppose a listener hears real-valued changes one at a time. It knows a finite list of questions in advance. Only after the sound has gone does it discover which one it must answer. Each question asks for the sign of a weighted sum of the changes. Write the weights as the rows of a matrix A. Require the listener to answer correctly for every history using only its retained state and the chosen question. Either answer is allowed when the sum is zero.
+
+If the retained state varies continuously with the inputs, its minimum number of real coordinates is exactly rank(A), the number of independent scores. That many running totals suffice. With fewer, some histories that need opposite answers to the same question have to share a memory. Continuity matters because a discontinuous encoder could pack the whole list of yes/no answers into one integer. [Lean proof of the memory bound](https://github.com/andrekramer/equus-pattern/blob/fd84f0ee0ec2bae45bdf02c80ad42c1c634ce5ee/lean/Equus/Dimension.lean#L55)
+
+There is also a precise reading of Gregory Bateson’s “difference which makes a difference.” An edit d to a history can force an opposite answer for some starting history and some question exactly when Ad has a nonzero entry. For a question sensitive to d, start at −d/2 and make the edit. The score at +d/2 has the opposite sign. In a different tune, the same edit might leave the score well above zero. Relevance depends on what could change the action. The theorem assumes the questions are given. How a learner comes to care about one of them is a further problem. [Bateson’s lecture](https://faculty.washington.edu/jernel/521/Form.htm) · [Lean proof of relevance](https://github.com/andrekramer/equus-pattern/blob/fd84f0ee0ec2bae45bdf02c80ad42c1c634ce5ee/lean/Equus/Memory.lean#L54)
+
+That result puts a price on Retain in one well-defined task. One scalar can arrive at a time and a single bit can leave, yet several independent quantities may have to survive in between. The particular rotation, paired state and scale estimate above are design choices.
+
+
+Examples
+
+Places where the operations can be identified
+
+• Kalman filtering and embodied control. The innovation is a prediction error. The retained uncertainty helps determine how far a measurement moves the next estimate.
+• Adam. Running first and second gradient moments preserve direction and scale for the next parameter update. [Kingma and Ba](https://arxiv.org/abs/1412.6980)
+• Predictive coding, active inference and Grossberg’s adaptive resonance theory. Each gives a different account of how disagreement with an expectation can trigger revision.
+• Transformers, Mamba and reservoirs. Attention over a context, a recurrent state and a reservoir readout offer different ways for earlier inputs to affect a later output.
+• Kernel machines, sparse coding and compressed sensing. A feature space or dictionary makes structure available to a decision or a reconstruction.
+• Error-correcting codes and belief propagation. Local messages carry information from several parity checks into a decision about a bit.
+• Bayesian updating and Hamiltonian Monte Carlo. A posterior can become the next prior. A sampler can introduce momentum to explore possible positions.
+• Equation-free computation. Lift coarse measurements into compatible fine states, evolve those states briefly, then read the coarse measurements again. [Kevrekidis and colleagues](https://arxiv.org/abs/physics/0209043)
+• Zero-knowledge proofs. A verifier can check a claim while the prover keeps its witness private. The resemblance is in what crosses the boundary.
+• Data cubes and distributed software. A database can retain selected aggregates for future queries. A replicated system can retain a log from which participants recover an agreed state.
+• Debugging, agent teams and AI alignment. A failed test, a critic’s objection or a preference judgement can change which candidate is kept for the next trial.
+
+Places where one part of the pattern stands out
+
+• Pythagoras, my favourite intuition pump. Perpendicular legs give squares whose areas add without a cross term. Taking the square root returns a length. The triangle lets you picture a Lift and a Squeeze.
+• Fourier analysis of heat flow. In frequency coordinates the modes decay at different rates. Transforming back reveals which features of the temperature profile have survived.
+• Diffusion models. A sequence of denoising updates turns an initially noisy sample into an output. The Squeeze comparison is clearest within a single update.
+• Renormalization. Averaging over fine-scale degrees of freedom leaves effective couplings at the scale being studied.
+• Quantum fields, measurement and black-hole entropy. Inner products, the Born rule and the black-hole area law each suggest a different comparison between an interior description and what is accessible at a boundary.
+• Algebraic cancellation. Alternating signs in a determinant can expose structure that an enumeration of positive terms would miss. Computational savings depend on the problem and the algorithm.
+• Evolution, adaptive immunity and birdsong. Inheritance, immune memory and a practised phrase preserve quite different traces of earlier encounters.
+• Cortex, wake and sleep. Fast responses, slower changes in synaptic strength and the replay of experience suggest several timescales for Retain.
+• Science, markets and law. Popper’s testing of conjectures and Campbell’s selective retention suggest how a theory can change. Hayek’s prices and legal precedents suggest how a distinction can travel between people.
+• Second-order cybernetics, stateful programs and Stoic assent. I see a family resemblance wherever the observer’s prior state helps determine what follows an impression.
+
+The most speculative comparisons
+
+• Dreams, global workspace and the “reducing valve.” The freedom to rehearse possibilities before acting is suggestive. Reading dream experience through quantum amplitudes is a conjecture.
+• Speech, token streams and Takens’ delay coordinates. A few more words can settle an ambiguous opening. A formal reconstruction claim would need an observable and dynamics satisfying an embedding theorem.
+• The geometric-algebra “minimal self” and Hoffman’s conscious agents. Both invite a reading of how a limited perspective could arise. The proposed route from interacting agents to spacetime is the longest reach on my list. [Hoffman and colleagues](https://traceinstitute.org/papers/foundational/2023-hoffman-et-al-fusions-of-consciousness.pdf)
+
+
+The Trickster warning
+
+The Trickster in this loop can look remarkably like success. Suppose the pendulum tracker learns that ignoring a faint wobble improves its next few predictions. It can settle into that habit even if the wobble is the first sign of a loose pivot. From a run of good predictions, I can’t tell whether the Lift found a better model of the swing or the Squeeze threw away the clue that the mechanism was wearing out.
+
+The sharper trick concerns the learner’s own values. In the memory theorem I get to fix the questions in advance. An agent that can revise what counts as a good outcome can also change which mistakes it remembers. Each small revision may make sense on its own terms. A year later the agent could be doing very well by a standard I would barely recognise. What memory would let it notice how far it had travelled, if the old standard was itself one of the things it let go?
+
+
+Where the metaphysics begins
+
+One reason I keep returning to this pattern is that a boundary can be perfectly real for the participant and a poor guide to what sustains it. Think of a musician playing a phrase learned by ear. In those few seconds you can hear the player adjusting to the last note. To hear what a teacher passed on, and what the teacher in turn inherited, you need a much longer window. Culture can look like a property of one player if you listen on only one timescale.
+
+Patrick Suppes’ probabilistic outlook appeals to the engineer in me. A finite observer can work with what an observation makes more or less likely and revise that judgement on the next pass. Bohm’s pilot-wave picture offers an image of a particle trajectory guided by a wave. His language of explicate and implicate order takes me a step further. The phrase as played, the score on the page and the listener’s response are all available to observation in different ways. I suspect they unfold within a deeper common order. Assuming there is such an order is my first metaphysical step. The fact that several loops look alike leaves its existence open. [Bohm, Wholeness and the Implicate Order](https://www.routledge.com/link/link/p/book/9780203995150)
+
+A related possibility is that what an observer measures as a correction and what a listener feels as surprise could be two aspects of one event. That is the appeal of dual-aspect monism for me.
+
+My second step is to take consciousness as fundamental. Advaita gives me a way to articulate what that means. The sound, the remembered phrase, the feeling that the next note is late, and even the distinction I draw between myself and the player all appear in awareness. In this reading the loop describes something that happens within awareness. Treating awareness itself as the ground of that happening is a philosophical commitment. A program can run the equations and tell us precisely how its prediction changed. Whether there is anything it feels like to undergo that change is a different question.
+
+My own pony is called Loki. If I’m trying to anticipate his next turn, it matters which of us moved first and what each of us remembers of the last turn. For that purpose I can draw a boundary around horse or rider and learn something from the choice. The question that stays with me when I put the diagrams away is what entitles me to take either boundary as the place where experience begins.

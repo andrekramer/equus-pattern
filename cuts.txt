@@ -1,0 +1,5 @@
+Only three mathematical threads from the longer draft didn't make the cut—and none of them are needed for the core loop to stand:
+
+Non-unitary / negative-probability Lifts ("constrain the Squeeze, not the entire Lift").
+Symplectic circulation vs. Riemannian dissipation (and the radial lunge-line metaphor for keeping amplitude bounded without distorting phase).
+Recursive drift / no guaranteed invariant core (the Invariant Subspace Problem analogy).

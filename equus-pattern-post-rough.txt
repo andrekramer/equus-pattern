@@ -1,3 +1,5 @@
+First rough version - corralling ideas
+
 The Equus Pattern
 Sense, Lift, Retain, Squeeze — Applied Recursively “Is All You Need”
 Andre Kramer

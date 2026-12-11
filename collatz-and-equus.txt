@@ -1,0 +1,21 @@
+Collatz and Equus
+What survives the squeeze?
+
+Walk three paces east and four north. How far are you from where you started? Pythagoras answers by drawing a square on each leg of the right triangle. Their areas add to 3² + 4² = 25 square paces. Take the square root and you have a distance of five paces. That move from lengths to areas and back is how I picture Lift and Squeeze.
+
+Now walk four paces east and three north instead. The answer is still five. This time I ask, “Did you travel farther north than east?” The first walk gives a yes and the second a no. The distance alone has lost that distinction. Collatz gives us another way for two routes to arrive at five, with a twist. This time the five becomes the input to the next round.
+
+Start at 3 or at 13 and follow the Collatz rule. When the number is odd, multiply by three and add one. When it is even, halve it. Stop at the next odd number.
+
+     3 → 10 → 5
+    13 → 40 → 20 → 10 → 5
+
+Both routes leave you holding a 5. If your job is to keep going, that is all the memory you need. If I wait until you get there and ask “Did you halve more than once?”, the first route requires a no and the second a yes. Which past differences matter depends on the question that can still arrive.
+
+Here is an arithmetic reading of the Equus loop. Sense the parity. For an odd input n, lift it to 3n + 1. Squeeze out factors of two until an odd value m remains. Retain m for the next round. The rule stays fixed throughout, and the expansion is in numerical size. In the pitch theorem the inputs are real and the memory is continuous. Collatz gives us a discrete illustration of the same question about forgetting.
+
+We can even say exactly what one squeeze discards. If k is the number of halvings, then 3n + 1 = 2ᵏm. Keeping the pair (m, k) lets you recover the starting value as n = (2ᵏm − 1)/3. For the yes-or-no question above, keeping the whole count is a luxury. A single flag recording whether a second halving occurred would do.
+
+The Trickster is in the word “squeeze”. Starting from 3, we squeeze 10 down to 5 and still finish higher than we began. The conjecture asks whether every positive starting value eventually reaches 1. We can account for every local compression while that global question remains open. [Terence Tao on the odd-to-odd Collatz map](https://arxiv.org/abs/1909.03562)
+
+Five changes jobs. At the end of the walk it answers “How far from home?” In Collatz it tells you how to carry on, from 5 to 16 to 8 to 4 to 2 to 1. Either way, five has forgotten the route that brought you there.
