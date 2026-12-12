@@ -1,10 +1,17 @@
 # The Equus Pattern
-**Exploring a Pattern in Agency and Learning**
+**Exploring a pattern in agency and learning**
 
-Notes and working code around a recurring four-step loop—**Sense ($N$) → Lift ($2^N$) → Retain ($2N$) → Squeeze ($N$)**—that shows up when an adaptive system has to learn and act through a narrow input/output bottleneck.
+**Sense ($N$) → Lift ($2^N$) → Retain ($2N$) → Squeeze ($N$)**
 
-### What's Here
-* **The Essay:** Thoughts on the four-step cycle, wake/sleep consolidation, and how small boundary interfaces connect to larger internal workspaces.
-* **The Architect’s Toolkit:** A reference list of complementary mathematical operators used to expand, hold, and compress state across dimensions.
-* **Prototype (`equus-pattern.py`):** A small Python script illustrating the loop using complex phase rotation, QR lifting, and boundary projection.
-* [Lean proofs of the memory bound](lean/README.md) for scalar inputs and a later choice of question, with a [standalone pitch exercise](lean/FirstSteps.lean).
+A narrow encounter can open a large space of possibilities. What should a learner carry forward when it has to act? In this shorthand, $2^N$ evokes the space of possibilities. $2N$ suggests pairs, duals and opposites, potentially including competing values. Their literal dimensions depend on the task and the representation.
+
+## When the question changes
+
+Can a learner change its mind in silence? Can an evaluator reconsider past behaviour under a different standard? [One research round with Advaita Agent](changing-questions/README.md) tests both questions. The [extended memory theorem](lean/README.md#when-the-question-changes) establishes what a fixed linear record preserves and how much extra memory future questions require.
+
+## What's here
+
+* [The essay](equus-pattern-post-brief.txt) explores the four strokes, the workspace and the memory carried between observations.
+* [The Architect’s Toolkit](tools.txt) compares mathematical operators for expanding, holding and compressing state.
+* [The Python prototype](equus-pattern.py) illustrates the loop using complex phase rotation, QR lifting and boundary projection.
+* [Two pitch changes](two-pitch-changes.md) introduces the [Lean proofs of the memory bound](lean/README.md) and a [standalone pitch exercise](lean/FirstSteps.lean).

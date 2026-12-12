@@ -45,3 +45,35 @@ Then follow the steps of the proof.
 | [Memory.lean](Equus/Memory.lean) | `canRetain_rank`, `retain_stream` | The sufficient state and its scalar-by-scalar update |
 | [Antipodes.lean](Equus/Antipodes.lean) | `antipodal_collision` | How a continuous encoder can identify opposite inputs |
 | [Dimension.lean](Equus/Dimension.lean) | `rank_le_of_canRetain`, `canRetain_iff_rank_le` | Why the memory bound is necessary and sharp |
+
+## When the question changes
+
+Suppose the archive is already specified. It saves the **scores** $Ax$ for a real history $x$. A later review asks for signs of the scores $Bx$. The matrices may be rectangular and have redundant or zero rows. The decoder can be arbitrary. As before, either answer is allowed at zero.
+
+**Looking back.** Every new sign is recoverable for every history if and only if there is a matrix $D$ with $B=DA$. Equivalently, every new row belongs to the span of the saved rows. Even a decoder that only owes one bit must meet this condition. If it fails, there is a difference $v$ with $Av=0$ and $Bv$ nonzero. Histories $v$ and $-v$ leave identical records and require strictly opposite answers on some new question.
+
+**Planning ahead.** Keep the old archive unchanged. While the history is available, allow an additional continuous summary $E(x)$ in $d$ real coordinates, possibly nonlinear. The exact minimum for answering the new signs from $(Ax,E(x))$ is
+
+$$
+d_{\min} = \operatorname{rank}\begin{pmatrix}A\\B\end{pmatrix}
+           - \operatorname{rank}(A)
+           = \dim B(\ker A).
+$$
+
+For necessity, restrict to the histories in $\ker A$. The archive always reads zero. On that space, the original memory theorem applies to $B$ with only the extra record available. For sufficiency, choose coordinates for $B(\ker A)$ and extend the corresponding linear encoder from $\ker A$ to the whole input space. Subtract its decoded contribution from $Bx$. The remainder vanishes on $\ker A$, so the old record determines it. Rank-nullity on the restricted map gives the displayed difference. No repacking of the original archive is required.
+
+For example, two banks with net evidence $f,s$ can report today's direction using $f+s$. For a delayed decision with weights $r,t$, the score is $rf+ts$. Equally weighted decay leaves the old total sufficient. When $r\ne t$, one extra coordinate, such as $f-s$, suffices and is necessary in the continuous real model. See the [Advaita checks](../changing-questions/README.md).
+
+The prospective family must be specified when choosing the extra measurements. Allocating more space **after** discarding a history cannot restore distinctions already lost. The proof concerns real scores and continuous summaries. A finite dataset, integers with bounded range, keeping only signs, changing the input features, and approximate decisions require separate analysis.
+
+### Proof map
+
+All the declarations below are in [ChangingQuestions.lean](Equus/ChangingQuestions.lean).
+
+| Declaration | Result |
+| --- | --- |
+| `retrospective` | Arbitrary exact sign decoding is equivalent to linear factorisation through the archive. |
+| `blindSpot_iff`, `no_blindSpot_iff` | A lost difference, a conflicting pair of histories and failure of exact decoding describe the same obstruction. |
+| `rank_fromRows` | The increase in rank equals the dimension of the new scores on the old kernel. |
+| `CanSupplement`, `canSupplement_iff` | The sharp additional continuous memory bound with the existing archive fixed. |
+| `pooled_blindSpot` | Unequal weights reveal a difference hidden by pooling. |

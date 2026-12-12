@@ -1,0 +1,70 @@
+{
+  "archive_sha256": "42a593574c84051cf51a5a9567dc20697a8dcf98b770bc440924c2f8f896a883",
+  "constructed_margins": [
+    -7.321652491177179,
+    7.321652491177179
+  ],
+  "counts": {
+    "all": {
+      "opposing_banks": 135,
+      "pair_errors": 0,
+      "strict_reversals": 19,
+      "targets": 240,
+      "ties": 0
+    },
+    "burst": {
+      "opposing_banks": 37,
+      "pair_errors": 0,
+      "strict_reversals": 0,
+      "targets": 48,
+      "ties": 0
+    },
+    "forms": {
+      "opposing_banks": 6,
+      "pair_errors": 0,
+      "strict_reversals": 1,
+      "targets": 48,
+      "ties": 0
+    },
+    "lasting": {
+      "opposing_banks": 46,
+      "pair_errors": 0,
+      "strict_reversals": 9,
+      "targets": 48,
+      "ties": 0
+    },
+    "repeated": {
+      "opposing_banks": 46,
+      "pair_errors": 0,
+      "strict_reversals": 9,
+      "targets": 48,
+      "ties": 0
+    },
+    "stable": {
+      "opposing_banks": 0,
+      "pair_errors": 0,
+      "strict_reversals": 0,
+      "targets": 48,
+      "ties": 0
+    }
+  },
+  "distinct_reversals": 10,
+  "distinct_targets": 192,
+  "first_reversal": {
+    "after": 0.4597942516971751,
+    "before": 0.5153776067202887,
+    "channel": 1,
+    "fast_margin": 8.67531595996674,
+    "history": "lasting",
+    "members": [
+      0
+    ],
+    "proposal": 3301,
+    "seed": 3301,
+    "slow_margin": -7.37340282054273
+  },
+  "gap": 64,
+  "max_margin_error": 7.815970093361102e-14,
+  "paths": 120,
+  "unique_checkpoints": 96
+}

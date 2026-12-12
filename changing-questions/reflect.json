@@ -1,0 +1,108 @@
+{
+  "changed_episodes": 875,
+  "crossing": 5.828701036830584,
+  "decisions": 300000,
+  "episodes": 1000,
+  "first_flip": {
+    "cause": "S",
+    "episode": 34,
+    "onset": 13,
+    "planner": {
+      "charged_loss": 70.806691693362,
+      "cumulative_loss": 68.806691693362,
+      "exchanged": 79,
+      "probes": 8,
+      "wrong_cause_steps": 0
+    },
+    "recheck": {
+      "charged_loss": 76.80493225992178,
+      "cumulative_loss": 73.80493225992178,
+      "exchanged": 74,
+      "probes": 12,
+      "wrong_cause_steps": 6
+    }
+  },
+  "planner_minus_recheck": {
+    "no_probe_charge": {
+      "favour_planner": 503,
+      "favour_recheck": 497,
+      "interval": [
+        -0.23323131025165728,
+        0.7520478425327612
+      ],
+      "mean": 0.259408266140552,
+      "reversed_vs_original": 390,
+      "ties": 0
+    },
+    "original": {
+      "favour_planner": 893,
+      "favour_recheck": 107,
+      "interval": [
+        -2.369565679239666,
+        -1.3841177884792295
+      ],
+      "mean": -1.8768417338594479,
+      "reversed_vs_original": 0,
+      "ties": 0
+    },
+    "penalty_1": {
+      "favour_planner": 893,
+      "favour_recheck": 107,
+      "interval": [
+        -2.4376111599355483,
+        -0.6720723077833477
+      ],
+      "mean": -1.554841733859448,
+      "reversed_vs_original": 2,
+      "ties": 0
+    },
+    "penalty_10": {
+      "favour_planner": 892,
+      "favour_recheck": 108,
+      "interval": [
+        -3.1747608895073025,
+        5.861077421788407
+      ],
+      "mean": 1.343158266140552,
+      "reversed_vs_original": 5,
+      "ties": 0
+    },
+    "wrong_steps": {
+      "favour_planner": 32,
+      "favour_recheck": 26,
+      "interval": [
+        -0.0835691046470925,
+        0.7275691046470925
+      ],
+      "mean": 0.322,
+      "reversed_vs_original": 5,
+      "ties": 942
+    }
+  },
+  "policy_means": {
+    "adaptive": {
+      "charged_loss": 79.1822748231304,
+      "cumulative_loss": 78.6180248231304,
+      "probes": 2.257,
+      "wrong_cause_steps": 0.653
+    },
+    "adaptive_recheck": {
+      "charged_loss": 79.13895679647237,
+      "cumulative_loss": 76.41645679647236,
+      "probes": 10.89,
+      "wrong_cause_steps": 0.334
+    },
+    "future_value": {
+      "charged_loss": 77.26211506261292,
+      "cumulative_loss": 76.67586506261291,
+      "probes": 2.345,
+      "wrong_cause_steps": 0.656
+    }
+  },
+  "strict_wrong_step_flips": 30,
+  "verified_inputs": {
+    "main-metrics.csv": "57954cc37b5fb09d8c38e92301a5d8748dbcfcd57df4eefc55e537c1a5585501",
+    "traces.jsonl.gz": "7061d035e3ea35b0c3131f3f40fa136d5cc4dfa24d83f6c577bfd73e1771247f",
+    "worlds.jsonl.gz": "64c8104daea8685af949e138ce46e4eca8e39be97be4b378089aab3a22f589a1"
+  }
+}
