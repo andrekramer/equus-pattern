@@ -1,10 +1,10 @@
 # What can a learner still answer after it forgets?
 
-12 December 2026 · Equus and Advaita · Round assessment
+12 December 2026 · Equus and Advaita · Updated 13 December 2026
 
 One Advaita prediction fell from **51.54% to 45.98%** with no new observations. It crossed the decision threshold because recent evidence for one outcome faded faster than older evidence for its opposite. A record of the vote alone would have hidden that possibility.
 
-This round asks what must survive for a later judgement. It covers a [mathematical result](../lean/README.md#when-the-question-changes), a new controlled continuation of Advaita Agent's native learner and a retrospective audit of its separate Reflect study. The [protocol](protocol.md) describes the scope. Earlier results were known when these questions were chosen.
+This round asks what must survive for a later judgement. It covers a [mathematical result](../lean/README.md#when-the-question-changes), a new controlled continuation of Advaita Agent's native learner and a retrospective audit of its separate Reflect study. The [protocol](protocol.md) describes the scope. Earlier results were known when these questions were chosen. The [follow-up audit](#3-what-should-a-reviewer-save-before-the-truth-is-known) asks which distinctions a reviewer can still preserve while waiting for independent evidence.
 
 ## 1. What changes during silence?
 
@@ -38,6 +38,17 @@ The opening example is environment 3301, proposal 3301, lasting change, channel 
 The finding concerns **prediction of the learner's own future judgement**. A reversal could be appropriate. No new label established whether it was right. Also, the pooled comparator simply kept today's direction. The impossibility for all real histories follows from the proof, independently of how a predictor might fit these finite cases.
 
 [Native replay](native.py) · [Recorded measurements](native.json)
+
+### Did the reviewer ever have the missing distinction?
+
+Imagine two reviewers who both finish with the same archive, the sum $f+s$. One could read both banks before writing the archive. The other only ever received the sum. At unequal decay rates their options differ.
+
+| Available when writing | Unobservable dimensions | Forgotten dimensions | What would preserve the later direction? |
+|---|---:|---:|---|
+| Both margins $f,s$ | 0 | 1 | Save the contrast $f-s$ alongside the sum. |
+| Only $f+s$ | 1 | 0 | Obtain access to the separate banks. Copying the sum again cannot help. |
+
+With equal decay rates the sum suffices in both cases. [`bank_memory`](../lean/Equus/Advaita.lean) proves the two storage conditions for all real margins and continuous supplementary records. Advaita's native cell keeps both banks. Pooling is a hypothetical restriction on the reviewer. The 19 reversals show what can happen if today's direction is carried forward. They do not establish that the native cell lost its evidence.
 
 ## 2. Can a reviewer change the standard?
 
@@ -94,9 +105,56 @@ This distinction matters for safety evaluation. An evaluator that measured $W$ a
 
 [Rescoring code](reflect.py) · [Recorded measurements and exact first witness](reflect.json)
 
+## 3. What should a reviewer save before the truth is known?
+
+**13 December follow-up.** Apply [observation and forgetting](../lean/README.md#observation-and-forgetting) to the same 1,000 paired Reflect traces. First ask what even a complete trace leaves open. Then suppose an independent report can establish the cause and onset later. What must survive until then?
+
+### Without a truth report
+
+For each trace, consider no change, a source reversal at any of 100 steps, or a sensor inversion at any of 100 steps. All 201 schedules give positive probability to the observed bits under Reflect's model. The policies receive no truth feedback, so holding the bits fixed preserves their actions and beliefs. The reviewer can even keep the held-out bits needed to score $C$. These schedules can differ greatly in likelihood.
+
+The table counts traces by the verdicts possible across those schedules. A **conflict** means one schedule strictly favours the planner and another strictly favours rechecking. A tie permits either answer. The “Planner or tie” and “Rechecking or tie” columns each require at least one strict preference.
+
+| Lower score wins | Always tied | Planner or tie | Rechecking or tie | Conflict |
+|---|---:|---:|---:|---:|
+| Confidently wrong steps $W$ | 263 | 354 | 308 | **75** |
+| $C+W$ | 0 | 696 | 50 | **254** |
+| $C+10W$ | 0 | 546 | 32 | **422** |
+
+For $W$, 75 traces rule out a guaranteed answer even with perfect recall. The earlier 30 examples fixed the recorded onset and exchanged the causes. Here the onset can vary too. For the combined scores, even two schedules favouring the same policy on $W$ can differ enough to cross the margin set by $C$. These are counts of ambiguous traces. Estimating risk would also require probabilities for the possible schedules.
+
+Take episode 34 again. Planning saves about 6 bits of charged loss. The two explanations give wrong-step differences of −6 and +5. At one bit per mistake, planning wins under both explanations. At ten bits per mistake the verdict depends on which explanation is true. A change of values can make previously unnecessary evidence decisive.
+
+### With a later truth report
+
+Suppose a reviewer saves two totals, one per cause. Each is the number of times the planner confidently named that cause minus the number of times the rechecker did. Can the reviewer use a later report to tell which policy was confidently wrong more often?
+
+Two traces show why **timing matters**. Both have totals $(0,0)$. Give the reviewer the same hypothetical report for each, a source reversal at step 19. Only confident source assertions before step 19 count as wrong here, since the sensor assertions cancel at every step.
+
+| Episode | Only planner confident in source reversal | Only rechecker confident in source reversal | Wrong steps, planner minus rechecking |
+|---|---|---|---:|
+| 466 | 16, 18 | 20, 21 | **+2** |
+| 711 | 25 | 18 | **−1** |
+
+A reviewer with the full traces can answer both. A reviewer with the two totals and the report receives identical inputs and must fail on one. The recorded source reversals occurred at steps 6 and 10 respectively, and both original comparisons tied. Across the sample, 17 of 98 distinct pairs of totals admit opposing verdicts under a common possible schedule. Restricting each trace to its actual schedule gave **zero** such collisions. The example tests a guarantee over possible reports.
+
+### An exact record for this audit
+
+At step $i$, for each cause $c$, record $d_{i,c}$, the planner's indicator for naming $c$ with at least 90% confidence minus the rechecker's indicator. Keep only nonzero entries with their time and cause. Across the 1,000 pairs this takes 5,086 signed entries out of 200,000 positions.
+
+Before a change, either confident claim counts as wrong. From the onset onward, a claim naming the true cause stops counting. If $c$ becomes true at step $t$, the paired wrong-step difference is therefore
+
+$$
+\Delta W(c,t) = \sum_{i,k} d_{i,k} - \sum_{i\ge t} d_{i,c}.
+$$
+
+If nothing changes, omit the second sum. Moving the onset from $t$ to $t+1$ changes the answer by exactly $d_{t,c}$. Consequently, **any archive that can reconstruct the exact gap for every report can also reconstruct every one of these differences**. This characterises the information required. Sign-only decisions can need less, and encodings can use different numbers of bits.
+
+[Advaita.lean](../lean/Equus/Advaita.lean) proves the conflict test and the exact record result for arbitrary trace length. [The Python audit](observation.py) checked the formula against direct scoring for all 201,000 trace and schedule combinations. [Results and witness](observation.json) · [Scope and checks](protocol.md#follow-up-on-13-december-2026)
+
 ## Assessment and stopping point
 
-The strongest result is a test of **which judgements survive a choice of memory**. The native case gives a concrete interpretation of paired opposites. In Reflect the choice of values enters through the questions a reviewer wants to preserve. The four strokes give an architectural reading, while the theorem prices a particular memory obligation. No objective was acquired or revised by a learner in this round.
+The native example gives a concrete role to paired opposites. The sum determines the current direction and the contrast preserves what unequal decay can bring out later. In Reflect, a reviewer can preserve the timing of disagreements and the original charged loss. A definitive audit may still need independent evidence about the cause and onset. The reviewer chose the values in these comparisons. The learner acquired no new objective.
 
 I would defer a general analysis tool. The next worthwhile question is whether a learner can anticipate that today's preference is fragile and seek an independent observation before committing. A later trial could compare a trigger based on a predicted reversal with a trigger based on present confidence alone, matching the number and price of checks. Judge both on independent outcomes, including the cost of unnecessary checks. Opposing banks alone are a weak trigger in these data, especially during bursts. This proposal remains untested.
 
@@ -109,6 +167,7 @@ Run from the Equus repository root. The Python commands print JSON and compare t
 ```sh
 python3 -B changing-questions/native.py | diff -u changing-questions/native.json -
 python3 -B changing-questions/reflect.py | diff -u changing-questions/reflect.json -
+python3 -B changing-questions/observation.py | diff -u changing-questions/observation.json -
 cd lean
 lake build
 ```

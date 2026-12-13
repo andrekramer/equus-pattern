@@ -21,3 +21,15 @@ Look for an exact ambiguity in the evidence. For each changed episode, hold the 
 ## Decision
 
 Require the mathematical bounds, exact native direction recovery away from ties, faithful reconstruction of the archived metrics, and an explicit account of what the evaluator could observe. A change in average ranking alone is insufficient evidence of a safety benefit. Describe any negative or inconclusive results. No optimisation, change to the native learner or additional round follows automatically.
+
+## Follow-up on 13 December 2026
+
+This retrospective audit applies the observation theorem to the same traces. The earlier results were known. The witness was selected for simplicity after exploring the data. No new policy runs, environment draws or recovery continuations enter the audit.
+
+**Observation.** Fix both policies' main traces and the binary outcomes, including the held-out bits for charged loss. Exclude the evaluator's state, truth metrics and random seed from the record. The `reflect/environment.py` model in Advaita permits no change or a single absorbing change to either cause at any step. Both causes have hazard 0.01 while the system is unchanged. Ordinary, calibration and held-out bits each admit both outcomes in every state. Each of the 201 schedules therefore has positive support under the probability model. A fixed seed would instead specify one history.
+
+**Scoring.** Reuse the three archived input digests, main trace reconstruction, confidence threshold and planner-minus-rechecking convention. Derive the signed differences from trace posteriors alone. For each of the 1,000 pairs and every schedule, check the sparse record's exact integer result by counting directly from the two policies. Check the recorded and exchanged causes against the previous reconstruction. Count a conflict only when two compatible schedules yield strictly opposite signs, using the existing tolerance of 1e−10 for floating-point comparisons. Include the original illustrative penalties of 1 and 10. The schedules are possibilities without probability weights.
+
+**Retention.** Now supply an independent, exact report of cause and onset, or of no change. Group traces by the two signed totals for confident source and sensor claims. For each group ask whether some single common report yields opposite strict signs within the group. Count each group once. Separately check actual schedules alone by grouping on the totals and the recorded report together. For the example, examine zero totals first, then the earliest onset and cause code, showing the largest and smallest differences. Episode identifiers locate traces for reproduction and are unavailable to the decoder. In the JSON, state codes W, S and U mean source reversal, sensor inversion and unchanged. Each event gives the one-based step, cause code and signed indicator difference.
+
+The theorem concerns recovery of exact paired differences for every possible later report. The finite checks describe these traces. They estimate neither the probability of an error nor a preferred penalty. The source, results and learner in Advaita remain unchanged.

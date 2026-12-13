@@ -77,3 +77,64 @@ All the declarations below are in [ChangingQuestions.lean](Equus/ChangingQuestio
 | `rank_fromRows` | The increase in rank equals the dimension of the new scores on the old kernel. |
 | `CanSupplement`, `canSupplement_iff` | The sharp additional continuous memory bound with the existing archive fixed. |
 | `pooled_blindSpot` | Unequal weights reveal a difference hidden by pooling. |
+
+## Observation and forgetting
+
+A listener hears only the first of two pitch changes, $a$ and $b$. It then discards what it heard. How much better could a perfect memory have done?
+
+The two scores are $a+b$ and $b-a$. Holding $a$ fixed, varying the unheard $b$ can reverse either answer. Yet the **difference between the scores** is $2a$. The listener could have kept it. One independent direction was never observed, and one was observed and forgotten. Storing one real number before the loss preserves everything observation could have told us about these scores. Giving the listener more storage cannot reveal $b$.
+
+[Observation.lean](Equus/Observation.lean) proves this example and the following general statements.
+
+### When is an exact answer possible?
+
+Allow an arbitrary set of possible histories, any observation or memory function and real scores for possible questions. A decoder that answers every question correctly exists exactly when **no two histories with the same record require opposite answers to the same question**. As before, a zero permits either answer. A possible decoder says yes when some history consistent with its record has a positive score, and no otherwise.
+
+After compression, a conflicting pair either already had identical observations or had distinct observations that compression merged. Both kinds can occur in one task. This criterion applies to nonlinear maps too. It tests certainty over the specified histories. It gives no probabilities or computational guarantee for finding the answer.
+
+### How much loss comes from each stage?
+
+Now consider all real histories $x$. Write $Ox$ for the complete observation, $Ax$ for the fixed archive and $Bx$ for the vector of later scores. Assume $A$ can be computed linearly from $O$, equivalently $\ker O\subseteq\ker A$. Otherwise the archive could contain information from a different source.
+
+* $U=B(\ker O)$ contains the score changes possible with exactly the same observations.
+* $T=B(\ker A)$ contains the score changes possible with exactly the same archive.
+* $U\subseteq T$. In the quotient $T/U$ two changes count as the same if they differ only by a change that observation already misses.
+
+The result is
+
+$$
+\underbrace{\dim T}_{\text{missing from the archive}}
+=
+\underbrace{\dim U}_{\text{unobservable}}
++
+\underbrace{\dim(T/U)}_{\text{forgotten}}.
+$$
+
+This counts independent score directions. Several questions can depend on the same missing direction. To compute the numbers, set $m(R)=\operatorname{rank}\begin{pmatrix}R\\B\end{pmatrix}-\operatorname{rank}(R)$. Then $\dim T=m(A)$, $\dim U=m(O)$ and the forgotten dimension is $m(A)-m(O)$.
+
+### What can additional memory achieve?
+
+Keep the archive fixed. The extra encoder can store $d$ continuous real coordinates **from $Ox$ alone**, while the observation is available. Afterward the decoder sees the archive, the extra record and a cue.
+
+* **Answer every original sign question.** This is possible exactly when $\dim U=0$ and $d\ge\dim(T/U)$. If $U$ is nonzero, even a complete observation record leaves a conflict.
+* **Preserve everything observable about the scores.** Even for nonzero $U$, the least $d$ is exactly $\dim(T/U)$. Two histories with identical augmented records must have score vectors differing only by an element of $U$. This preserves all linear combinations of scores that full observation determines.
+
+For the second result, first take score vectors modulo $U$. This removes the ambiguity already present at observation. At any fixed archive the remaining variation lies in $T/U$. Saving coordinates of that variation suffices. Conversely, a successful record determines the quotient scores and hence their signs in any fixed basis. Applying the earlier continuous memory bound to those questions gives necessity.
+
+| Declaration in [Observation.lean](Equus/Observation.lean) | What to check |
+| --- | --- |
+| `canJudge_iff`, `conflict_after_compression` | Conflicting histories for arbitrary observations, including the tie convention |
+| `missingDim_split`, `forgottenDim_eq` | The quotient decomposition and its matrix rank formula |
+| `missingDim_eq_zero_iff` | The link between zero ambiguity and exact decisions |
+| `canSaveFrom_iff` | Necessary and sufficient conditions for answering every question using observation alone |
+| `forgottenDim_minimum` | The sharp memory cost of preserving the observable part even in mixed cases |
+| `pitch_observation` | One hidden direction, one forgotten direction, and the two different promises above |
+
+## Advaita applications
+
+[Advaita.lean](Equus/Advaita.lean) applies the two parts of the observation theorem to different questions.
+
+* [Fast and slow evidence](../changing-questions/README.md#did-the-reviewer-ever-have-the-missing-distinction) uses real margins. With unequal decay, `bank_memory` proves that one extra continuous coordinate suffices and is necessary if both banks are available before archiving their sum. If only the sum is observable, no supplement can guarantee the later direction.
+* [Reflect](../changing-questions/README.md#3-what-should-a-reviewer-save-before-the-truth-is-known) uses integer counts. For a fixed trace, `unverified_iff` applies the general conflict test to possible causes and onsets. With a later truth report, `wrongGap_step` and `wrongGap_eq_iff` identify exactly which differences an archive must preserve to recover the paired count for every report. In Lean, `t` counts unchanged steps. A change at step 19 has `t = 18`, and `t = n` means no change.
+
+The [Python audit](../changing-questions/observation.py) checks how the count formula applies to the saved traces. The Lean proofs assume the scoring rule and the set of possible reports. The model's support and the measured counts are checked separately.

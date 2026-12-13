@@ -1,0 +1,102 @@
+{
+  "checked_counts": 201000,
+  "nonzero_differences": 5086,
+  "original_onset_swaps": {
+    "changed": 875,
+    "conflicts": 30
+  },
+  "paired_traces": 1000,
+  "schedules_per_trace": 201,
+  "verified_inputs": {
+    "main-metrics.csv": "57954cc37b5fb09d8c38e92301a5d8748dbcfcd57df4eefc55e537c1a5585501",
+    "traces.jsonl.gz": "7061d035e3ea35b0c3131f3f40fa136d5cc4dfa24d83f6c577bfd73e1771247f",
+    "worlds.jsonl.gz": "64c8104daea8685af949e138ce46e4eca8e39be97be4b378089aab3a22f589a1"
+  },
+  "with_truth_report": {
+    "conflicts_using_only_original_schedules": 0,
+    "distinct_totals": 98,
+    "totals_with_supported_conflict": 17,
+    "witness": {
+      "common_schedule": [
+        "W",
+        19
+      ],
+      "totals": [
+        0,
+        0
+      ],
+      "traces": [
+        {
+          "episode": 466,
+          "events": [
+            [
+              16,
+              "W",
+              1
+            ],
+            [
+              18,
+              "W",
+              1
+            ],
+            [
+              20,
+              "W",
+              -1
+            ],
+            [
+              21,
+              "W",
+              -1
+            ]
+          ],
+          "original_gap": 0,
+          "original_schedule": [
+            "W",
+            6
+          ],
+          "reported_gap": 2
+        },
+        {
+          "episode": 711,
+          "events": [
+            [
+              18,
+              "W",
+              -1
+            ],
+            [
+              25,
+              "W",
+              1
+            ]
+          ],
+          "original_gap": 0,
+          "original_schedule": [
+            "W",
+            10
+          ],
+          "reported_gap": -1
+        }
+      ]
+    }
+  },
+  "without_truth_report": {
+    "penalty_1": {
+      "conflict": 254,
+      "planner_or_tie": 696,
+      "recheck_or_tie": 50
+    },
+    "penalty_10": {
+      "conflict": 422,
+      "planner_or_tie": 546,
+      "recheck_or_tie": 32
+    },
+    "wrong_steps": {
+      "all_tied": 263,
+      "conflict": 75,
+      "planner_or_tie": 354,
+      "recheck_or_tie": 308
+    }
+  }
+}

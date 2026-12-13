@@ -9,6 +9,8 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 Can a learner change its mind in silence? Can an evaluator reconsider past behaviour under a different standard? [One research round with Advaita Agent](changing-questions/README.md) tests both questions. The [extended memory theorem](lean/README.md#when-the-question-changes) establishes what a fixed linear record preserves and how much extra memory future questions require.
 
+How much of a missing answer did the system once know? [Observation and forgetting](lean/README.md#observation-and-forgetting) separates what the system never observed from what it could have preserved with more memory. In [Advaita’s Reflect study](changing-questions/README.md#3-what-should-a-reviewer-save-before-the-truth-is-known), a reviewer can save the timing of disagreements now and use independent evidence later to check which policy made fewer confident mistakes.
+
 ## What's here
 
 * [The essay](equus-pattern-post-brief.txt) explores the four strokes, the workspace and the memory carried between observations.

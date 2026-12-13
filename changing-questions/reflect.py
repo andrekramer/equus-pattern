@@ -36,7 +36,8 @@ def score(rows, world):
                 wrong_cause_steps=mistakes, exchanged=exchanged)
 
 
-def reconstruct(folder):
+def reconstruct(folder, visit_traces=None):
+    """Optionally expose each checked main episode's policy traces without truth labels."""
     digests = json.loads((folder / COMPLETION).read_text())["artifacts"]
     inputs = ("main-metrics.csv", "worlds.jsonl.gz", "traces.jsonl.gz")
     for name in inputs:
@@ -61,6 +62,7 @@ def reconstruct(folder):
             world = list(world_rows)
             onset = next((w["step"] for w in world if w["state"] != "U"), None)
             worlds[i] = (world[-1]["state"], onset)
+            traces = {}
             for policy, group in groupby((r for r in trace_rows if r["phase"] == "main"),
                                          key=lambda r: r["policy"]):
                 key = i, policy
@@ -70,6 +72,9 @@ def reconstruct(folder):
                 for metric in ("cumulative_loss", "charged_loss", "wrong_cause_steps", "probes"):
                     assert abs(result[metric] - float(checks[key][metric])) <= EPS
                 scores[key] = result
+                traces[policy] = rows
+            if visit_traces is not None:
+                visit_traces(i, traces)
     assert scores.keys() == expected and len(worlds) == 1000
     return scores, worlds, {name: digests[name] for name in inputs}
 
