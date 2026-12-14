@@ -24,7 +24,8 @@ Call their signed margins *f* and *s*. The sign of *f + s* gives me today’s vo
 
 Swap the margins between the banks and the sum stays exactly the same. Now it’s the evidence for no that fades quickly. The learner sticks with yes.
 
-Advaita keeps both margins. If I can read them, I can log the contrast *f − s* alongside the sum and [predict which way the vote will go](https://github.com/andrekramer/equus-pattern/blob/ecba0ce08412b0e68bd7c19816fac0285506ad3d/lean/Equus/Advaita.lean#L14-L43) after a spell of silence. If all I ever get is the sum, no amount of disk space will help.
+Advaita keeps both margins. If I can read them, I can log the contrast *f − s* alongside the sum and [predict which way the vote will go](https://github.com/andrekramer/equus-pattern/blob/ecba0ce08412b0e68bd7c19816fac0285506ad3d/lean/Equus/Advaita.lean#L14-L43) after a spell of silence. 
+If the reviewer gets only **one pooled reading before the delay**, no amount of disk space will help. With known, unequal decay rates and no new evidence, two pooled readings at distinct known times suffice to recover both margins.
 
 ## Equal in what respect?
 
@@ -99,7 +100,7 @@ Treat changes in *U* as zero. What’s left of the score vector can be calculate
 
 Could I get away with fewer when *d* is positive? Pick *d* histories that give zero in the archive and whose scores give one independent direction apiece in the quotient. Draw a unit sphere in the space spanned by those histories. If you try to keep fewer than *d* continuous numbers, the [Borsuk–Ulam argument](https://github.com/andrekramer/equus-pattern/blob/ecba0ce08412b0e68bd7c19816fac0285506ad3d/lean/Equus/Antipodes.lean) gives you two opposite points with exactly the same memory. Their scores differ in something the instrument could see. If *U* is zero, at least one of the original questions requires opposite answers.
 
-So even a very ingenious nonlinear encoder has to live with that pair. Drop continuity and you could pack a finite list of yeses and noes into a single integer. How many bits you’d need at a given accuracy is a separate problem.
+So even a very ingenious nonlinear encoder has to live with that pair.  Drop continuity and you could pack the answers to finitely many **answerable binary questions** into a single integer. That trick can’t encode a continuum of distinct observable score vectors exactly.  How many bits you’d need at a given accuracy is a separate problem.
 
 ## Back to the old scoring function
 
