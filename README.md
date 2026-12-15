@@ -11,6 +11,10 @@ Can a learner change its mind in silence? Can an evaluator reconsider past behav
 
 How much of a missing answer did the system once know? [Observation and forgetting](lean/README.md#observation-and-forgetting) separates what the system never observed from what it could have preserved with more memory. In [Advaita’s Reflect study](changing-questions/README.md#3-what-should-a-reviewer-save-before-the-truth-is-known), a reviewer can save the timing of disagreements now and use independent evidence later to check which policy made fewer confident mistakes.
 
+## How will the next label change the learner?
+
+[Same prediction today, different response tomorrow](changing-questions/tomorrow.md) gives two balanced learners the same training opportunity. An update improves one forecast and worsens the other in expectation. Run `python3 changing-questions/tomorrow.py` for the exact example and a two-listener test of what it costs to forget a distinction.
+
 ## What's here
 
 * [The essay](equus-pattern-post-brief.txt) explores the four strokes, the workspace and the memory carried between observations.

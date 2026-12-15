@@ -1,0 +1,26 @@
+{
+  "advaita_archive_sha256": "42a593574c84051cf51a5a9567dc20697a8dcf98b770bc440924c2f8f896a883",
+  "paths": 120,
+  "checkpoints": 96,
+  "distinct_targets": 192,
+  "gap_ticks": 64,
+  "reference_strength_per_bank": 20,
+  "strict_direction_reversals": 10,
+  "response_above_reference": 124,
+  "response_ties": 0,
+  "ambiguous_given_margins_and_total": 46,
+  "ambiguous_without_direction_reversal": 40,
+  "ambiguous_by_reference_mass_per_bank": {
+    "5": 19,
+    "10": 20,
+    "15": 30,
+    "20": 46,
+    "25": 17,
+    "30": 19,
+    "35": 22,
+    "40": 16
+  },
+  "median_width_possible_response": 0.009900816732830128,
+  "median_response": 0.03867781782573754,
+  "max_absolute_error": 7.771561172376096e-16
+}
