@@ -5,6 +5,10 @@
 
 A narrow encounter can open a large space of possibilities. What should a learner carry forward when it has to act? In this shorthand, $2^N$ evokes the space of possibilities. $2N$ suggests pairs, duals and opposites, potentially including competing values. Their literal dimensions depend on the task and the representation.
 
+## The universal explorer (WIP)
+
+Can a population of transformations learn when to act? In [Four beats and two turns](four-beats.md), a nod and a wink leave the same average state halfway through a bar. Two beats later they produce opposite replies. The [Lean proof](lean/Equus/FourBeats.lean) checks the four-beat reply and its exact memory cost. How a learner might discover the turns by playing a duet is still open.
+
 ## When the question changes
 
 Can a learner change its mind in silence? Can an evaluator reconsider past behaviour under a different standard? [One research round with Advaita Agent](changing-questions/README.md) tests both questions. The [extended memory theorem](lean/README.md#when-the-question-changes) establishes what a fixed linear record preserves and how much extra memory future questions require.
@@ -17,7 +21,7 @@ How much of a missing answer did the system once know? [Observation and forgetti
 
 ## What's here
 
-* [The essay](equus-pattern-post-brief.txt) explores the four strokes, the workspace and the memory carried between observations.
+* [The essay](equus-pattern-post.txt) explores the four strokes, the workspace and the memory carried between observations.
 * [The Architect’s Toolkit](tools.txt) compares mathematical operators for expanding, holding and compressing state.
 * [The Python prototype](equus-pattern.py) illustrates the loop using complex phase rotation, QR lifting and boundary projection.
 * [Two pitch changes](two-pitch-changes.md) introduces the [Lean proofs of the memory bound](lean/README.md) and a [standalone pitch exercise](lean/FirstSteps.lean).
