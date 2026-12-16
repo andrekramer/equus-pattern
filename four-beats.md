@@ -106,24 +106,35 @@ If the player enters only above half, the choice is exactly the one we started w
 
 The [Equus pattern](equus-pattern-post.txt) suggests a *universal explorer*. Lift a signal into a larger space. Turn while moving with inertia, building up pairs of position and tendency. Map the result back down to an action. Could intelligence emerge in a population of these transformations? The consequences of acting could teach the population which turns to keep and how one turn should influence another.
 
-In the example we supplied the two angles and the rule for hearing them. The next experiment would let the learner discover how to play the duet.
+The first [inertial VSR experiment](four-beats/README.md) gave each team random turns and retention rates. With only the payoff for entering or waiting, **62 of 64 two-rotor teams passed the choice test**. Their median unsigned turns across all runs were 45.01° and 134.98°. Scoring the rotors separately gave one pass. Selection without search momentum also gave 62 passes, and a four-tap delay line passed all 64 times.
 
-Give the partner a four-beat phrase of nods and winks. In the next bar the partner leaves a gap for each nod and plays through each wink. Reward a well-timed entry, charge for an interruption and give zero for waiting. Let the learner hear what the partner played only after choosing. Later, without warning, have the partner use the gestures in a different order, taking beats three and four before beats one and two. Then restore the original arrangement.
+The surprise was how little of a gesture the listener had to return. One team got 99.80% of unseen beats right while returning about 13% of the strength. The [new proof](lean/Equus/TurnIdentification.lean) explains why. With two equally weighted rotors, always making the right first entry for arbitrary real continuations forces the two diagonal directions and a common retention. Any positive common retention preserves the sign. When we rewarded strength as well, 55 of 64 runs reproduced the signed echo to within 0.01 on the whole input box.
 
-Let a few explorers try different turns and carry different amounts of motion forward. Allow one explorer's output to steer another's next turn. Let the outcome of the duet change which transformations are used again. Give the learner no target angles or labels for the two arrangements.
+### What happens when the partner changes the rhythm?
 
-Compare with a delay line and a general recurrent learner given the same memory, training examples and computation. Count the cost of trying extra candidates. Test separately what happens when all turns are identical, when motion stops as soon as the input stops, and when explorers can only contribute independently to the final vote. Score missed entries, interruptions and time to recover on fresh phrases.
+The partner used the gestures in the order **1 2 3 4**, then **3 4 1 2**, then **1 2 3 4** again. We gave no warning. Each team still got just one total score for playing 32 phrases. An entry that used to earn a point could now cost one.
 
-The telling intervention is to **exchange the tendencies between explorers while leaving their positions and the present output alone**. Can we predict which later entries will change? If independent turns work just as well, the case for interaction weakens. If the delay line learns both arrangements as readily, the task has demonstrated the value of memory and leaves the advantage of rotation open.
+There was a snag. In the second arrangement the cues from two beats ago and six beats ago both have to invite entry. The cue from four beats ago must cancel. [Two equally weighted turns cannot do that exactly](lean/Equus/TurnIdentification.lean). Four turns can. So we let teams of four try, still without telling them any angles.
+
+The [order-change experiment](four-beats/switch.md) separated two questions. **Can the population adapt?** Yes, especially if it keeps trying large changes as well as small ones. **Does it remember?** After playing the changed order it recovered the original about as quickly as a population meeting it for the first time. In 256 fresh runs, inheriting a direction of change across generations did little for the speed of either adjustment.
+
+Then we gave the population a simple memory. We kept a random sample of six past winners. Every generation two of them tried again in place of two new variations. Nobody labelled them by the order they had played. On returning to the original order, the inertial population went from 47% correct before feedback to 88% after one batch. In 187 of the 256 runs the winner was exactly a team that had won the first time round.
+
+**An answer can stop being useful without having to disappear.** The population still had to play to find out which answer worked today.
+
+We supplied the rule for keeping past winners. Can a population learn for itself which losing transformations are worth keeping?
+
+The turns in each team still cooperate through their common score. What changes if one explorer's output can steer another's next turn? We could **exchange the tendencies while leaving the positions and the present output alone**, then predict which later entries will change. A fair comparison with independent turns, a delay line and a general recurrent learner would have to count the extra storage and work as well as the number of phrases played.
 
 ## Check the result
 
 The [Lean proof](lean/Equus/FourBeats.lean) covers the state after two beats (`halfway`), the recurrence (`four_steps`), the reply to an arbitrary phrase (`echo`) and the sharp memory bound (`memory`).
 
-The [complementarity proof](lean/Equus/Complementarity.lean) checks how the same matrix relates the two readings. The learning experiment is still open.
+The [complementarity proof](lean/Equus/Complementarity.lean) checks how the same matrix relates the two readings. The [first experiment](four-beats/README.md#scope-and-reproduction) tests the fixed-order duet. The [second experiment](four-beats/switch.md#reproduce-the-experiment) changes the order twice. The [proof of the limit for two turns](lean/Equus/TurnIdentification.lean) is in the same Lean build.
 
 | Lean theorem | What it establishes |
 |---|---|
+| `forced_turns`, `no_half_swap` | Exact play forces the two diagonal turns in the first order. Two equal-weight rotors cannot play the second order exactly. |
 | `turn_total`, `phase_rule` | The turn preserves the total squared length and exposes the relative phase. |
 | `complementarity`, `endpoints` | The two readings satisfy the bound, and both extremes are attainable. |
 | `r_rule_max`, `triangle_max` | The greatest scaled displacement is the R-rule gain and agrees with the value triangle. |

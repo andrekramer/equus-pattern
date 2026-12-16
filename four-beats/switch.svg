@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" role="img">
+<title>Accuracy after each unannounced change</title>
+<desc>The two search momentum settings learn at similar rates. Replaying stored teams speeds up recovery after the original order returns.</desc>
+<rect width="1100" height="500" fill="#fafbf9"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#152838">
+<text x="48" y="43" font-size="29" font-weight="700" text-anchor="start">How quickly does the population recover?</text>
+<text x="48" y="73" font-size="18" font-weight="400" text-anchor="start">Correct choices on unseen phrases   ·   256 paired runs   ·   Four rotors per team</text>
+<path d="M635 109 L673 109" fill="none" stroke="#007962" stroke-width="4" stroke-dasharray="none"/>
+<text x="683" y="115" font-size="18" font-weight="400" text-anchor="start">Inertial VSR with six saved winners</text>
+<path d="M60 109 L98 109" fill="none" stroke="#d86a22" stroke-width="4" stroke-dasharray="none"/>
+<text x="108" y="115" font-size="18" font-weight="400" text-anchor="start">VSR without momentum</text>
+<path d="M378 109 L416 109" fill="none" stroke="#263f91" stroke-width="4" stroke-dasharray="6 4"/>
+<text x="426" y="115" font-size="18" font-weight="400" text-anchor="start">Inertial VSR</text>
+<text x="90" y="161" font-size="21" font-weight="700" text-anchor="start">New order     3  4  1  2</text>
+<text x="78" y="433" font-size="15" font-weight="400" text-anchor="end">40%</text>
+<path d="M90 428 L522 428" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="393" font-size="15" font-weight="400" text-anchor="end">50%</text>
+<path d="M90 388 L522 388" fill="none" stroke="#afbbbf" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="353" font-size="15" font-weight="400" text-anchor="end">60%</text>
+<path d="M90 348 L522 348" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="313" font-size="15" font-weight="400" text-anchor="end">70%</text>
+<path d="M90 308 L522 308" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="273" font-size="15" font-weight="400" text-anchor="end">80%</text>
+<path d="M90 268 L522 268" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="233" font-size="15" font-weight="400" text-anchor="end">90%</text>
+<path d="M90 228 L522 228" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="193" font-size="15" font-weight="400" text-anchor="end">100%</text>
+<path d="M90 188 L522 188" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="90" y="452" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<text x="162" y="452" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="234" y="452" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="306" y="452" font-size="15" font-weight="400" text-anchor="middle">12</text>
+<text x="378" y="452" font-size="15" font-weight="400" text-anchor="middle">16</text>
+<text x="450" y="452" font-size="15" font-weight="400" text-anchor="middle">20</text>
+<text x="522" y="452" font-size="15" font-weight="400" text-anchor="middle">24</text>
+<polyline points="90,387.55 108,339.73 126,313.40 144,301.93 162,290.92 180,284.24 198,278.45 216,275.64 234,273.42 252,271.02 270,270.04 288,267.16 306,265.25 324,263.80 342,262.99 360,261.75 378,260.00 396,258.72 414,257.75 432,256.47 450,255.57 468,254.56 486,253.62 504,252.78 522,251.85" fill="none" stroke="#007962" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="90,387.72 108,337.57 126,315.29 144,299.23 162,288.01 180,281.17 198,277.21 216,273.59 234,269.80 252,267.96 270,266.26 288,264.58 306,262.59 324,261.18 342,260.40 360,258.80 378,258.26 396,257.08 414,255.83 432,255.19 450,253.70 468,252.97 486,251.93 504,251.26 522,250.43" fill="none" stroke="#d86a22" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="90,387.82 108,337.95 126,314.04 144,298.66 162,288.95 180,282.43 198,278.39 216,274.48 234,272.05 252,270.03 270,268.34 288,265.98 306,264.27 324,262.86 342,261.40 360,260.43 378,259.23 396,257.67 414,257.06 432,255.68 450,255.00 468,253.54 486,252.30 504,251.53 522,250.62" fill="none" stroke="#263f91" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="625" y="161" font-size="21" font-weight="700" text-anchor="start">Original order returns     1  2  3  4</text>
+<text x="613" y="433" font-size="15" font-weight="400" text-anchor="end">40%</text>
+<path d="M625 428 L1057 428" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="613" y="393" font-size="15" font-weight="400" text-anchor="end">50%</text>
+<path d="M625 388 L1057 388" fill="none" stroke="#afbbbf" stroke-width="1" stroke-dasharray="none"/>
+<text x="613" y="353" font-size="15" font-weight="400" text-anchor="end">60%</text>
+<path d="M625 348 L1057 348" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="613" y="313" font-size="15" font-weight="400" text-anchor="end">70%</text>
+<path d="M625 308 L1057 308" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="613" y="273" font-size="15" font-weight="400" text-anchor="end">80%</text>
+<path d="M625 268 L1057 268" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="613" y="233" font-size="15" font-weight="400" text-anchor="end">90%</text>
+<path d="M625 228 L1057 228" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="613" y="193" font-size="15" font-weight="400" text-anchor="end">100%</text>
+<path d="M625 188 L1057 188" fill="none" stroke="#dbe2e2" stroke-width="1" stroke-dasharray="none"/>
+<text x="625" y="452" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<text x="697" y="452" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="769" y="452" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="841" y="452" font-size="15" font-weight="400" text-anchor="middle">12</text>
+<text x="913" y="452" font-size="15" font-weight="400" text-anchor="middle">16</text>
+<text x="985" y="452" font-size="15" font-weight="400" text-anchor="middle">20</text>
+<text x="1057" y="452" font-size="15" font-weight="400" text-anchor="middle">24</text>
+<polyline points="625,399.83 643,234.17 661,212.84 679,204.37 697,203.07 715,201.73 733,201.12 751,200.40 769,200.18 787,200.08 805,200.02 823,199.71 841,199.54 859,199.22 877,198.96 895,198.82 913,198.87 931,198.64 949,198.61 967,198.41 985,198.39 1003,198.18 1021,198.19 1039,198.05 1057,198.02" fill="none" stroke="#007962" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="625,402.30 643,316.35 661,284.68 679,269.89 697,258.98 715,250.24 733,243.42 751,239.34 769,234.90 787,231.56 805,229.52 823,227.02 841,224.15 859,222.02 877,220.64 895,218.97 913,217.23 931,215.69 949,214.11 967,213.29 985,211.88 1003,210.95 1021,210.47 1039,209.48 1057,209.19" fill="none" stroke="#d86a22" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="625,400.95 643,317.06 661,281.02 679,269.48 697,258.67 715,250.82 733,243.87 751,237.84 769,234.04 787,231.39 805,228.46 823,225.97 841,223.63 859,222.21 877,220.06 895,218.58 913,217.09 931,215.82 949,214.05 967,213.06 985,211.81 1003,210.99 1021,210.03 1039,209.47 1057,208.94" fill="none" stroke="#263f91" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="550" y="484" font-size="17" font-weight="400" text-anchor="middle">Batches scored since the switch  ·  At zero the current leader has no new feedback</text>
+</g>
+</svg>

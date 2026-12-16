@@ -7,7 +7,11 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 ## The universal explorer (WIP)
 
-Can a population of transformations learn when to act? In [Four beats and two turns](four-beats.md), a nod and a wink leave the same average state halfway through a bar. Two beats later they produce opposite replies. The [Lean proof](lean/Equus/FourBeats.lean) checks the four-beat reply and its exact memory cost. How a learner might discover the turns by playing a duet is still open.
+Can a population of transformations learn when to act? In [Four beats and two turns](four-beats.md), a nod and a wink leave the same average state halfway through a bar. Two beats later they produce opposite replies. The [Lean proof](lean/Equus/FourBeats.lean) checks the four-beat reply and its exact memory cost.
+
+In the [first learning experiment](four-beats/README.md), 62 of 64 two-rotor teams learned when to enter from payoff alone. They started with random turns. The [identification proof](lean/Equus/TurnIdentification.lean) explains why exact play forces the two directions but leaves their common retention free.
+
+[What happens when the order changes without warning?](four-beats/switch.md) Four-rotor teams adapted. Search momentum made little difference to early recovery. With six past winners saved, the very first selection on returning to the old order brought back an earlier winner in 187 of 256 runs.
 
 The [two readings of one state](four-beats.md#one-evolving-state-one-choice) give a sharp complementarity bound. The [proof](lean/Equus/Complementarity.lean) shows why the R-rule factor is the largest possible shift of the second reading away from half at a fixed first reading.
 
