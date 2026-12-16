@@ -52,6 +52,8 @@ The archive saved a random sample of six earlier winners with their velocities. 
 
 This is a form of recall through competition. An old answer can survive while it is losing. One round of consequences can put it back in use.
 
+Could the population itself decide which losing teams to keep and when to give them another try? The [next experiment](retention.md) takes away the separate archive and lets those decisions evolve.
+
 ## Why change the number of turns?
 
 The [original pair](../four-beats.md) faces a mathematical obstruction. Write $h_k$ for the mean response to a unit cue $k$ beats ago. The first reply in B must follow cue three, so $h_2<0$ and $h_1=h_3=h_4=0$ for exact decisions on arbitrary real cues. The third reply must follow cue one, requiring $h_6<0$ as well.

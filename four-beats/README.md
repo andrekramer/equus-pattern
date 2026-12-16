@@ -73,7 +73,7 @@ This explains the numerical result without turning a finite test into a theorem 
 
 ## Scope and reproduction
 
-This is the fixed-order task with resets. Rotors share the final score and do not steer each other during a phrase. The [next experiment](switch.md) changes the order without warning and then restores it. Learning the number of pairs and testing direct coupling remain open. The [protocol](protocol.md) records the pilot, split, controls and criteria. In particular the comparison matches evaluation counts, and the architectures differ in computation.
+This is the fixed-order task with resets. Rotors share the final score and do not steer each other during a phrase. The [next experiment](switch.md) changes the order without warning and then restores it. A [third experiment](retention.md) lets the population learn who stays and when to return. Learning the number of pairs and testing direct coupling remain open. The [protocol](protocol.md) records the pilot, split, controls and criteria. In particular the comparison matches evaluation counts, and the architectures differ in computation.
 
 From the repository root, use Python with NumPy (tested with Python 3.12.3 and NumPy 2.5.5). The [audit](audit.py) replays all 1,280 saved leaders beat by beat using real coordinates and prints the comparisons, including every control. The experiment writes only when given a new output path.
 

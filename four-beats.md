@@ -122,7 +122,19 @@ Then we gave the population a simple memory. We kept a random sample of six past
 
 **An answer can stop being useful without having to disappear.** The population still had to play to find out which answer worked today.
 
-We supplied the rule for keeping past winners. Can a population learn for itself which losing transformations are worth keeping?
+### Who is worth keeping?
+
+We supplied the rule for keeping past winners. Could the population learn which losing transformations were worth keeping and when to bring them back?
+
+In the [next experiment](four-beats/retention.md) we took away the separate archive. A team could sit out, but it still occupied one of the 24 places. That meant one fewer variation could play. We gave each team a record of its best and latest payoff and a way of comparing its transformation with another's. We let inertial VSR learn the weights for two decisions. Who should stay? Who should play next?
+
+Four independent searches learned much the same thing. A team that had done well and was now losing stood a better chance of staying if it did something different from the new leader. A sudden fall in the leader's payoff could bring an inactive team back.
+
+When the original order returned, **353 of 384 populations put an inactive team in charge after one batch. In 207 cases that team had never led before.** On fresh phrases the new leaders across all trials got 93.51% of the choices right. Keeping the same number of teams by lottery and calling them back at exactly the same times gave 47.68%.
+
+There was a clue to what the population had remembered. Of the 353 teams brought back, 341 belonged to the group of active parents at the end of the first arrangement. With four, six or eight parents the median number sitting out at the return was four, six or eight. A whole group could survive losing its place at the front.
+
+There was a cost. On meeting the changed order for the first time the population learned a little less well. A fall in payoff tells you something has changed. How do you tell whether you have been here before?
 
 The turns in each team still cooperate through their common score. What changes if one explorer's output can steer another's next turn? We could **exchange the tendencies while leaving the positions and the present output alone**, then predict which later entries will change. A fair comparison with independent turns, a delay line and a general recurrent learner would have to count the extra storage and work as well as the number of phrases played.
 
@@ -130,7 +142,7 @@ The turns in each team still cooperate through their common score. What changes 
 
 The [Lean proof](lean/Equus/FourBeats.lean) covers the state after two beats (`halfway`), the recurrence (`four_steps`), the reply to an arbitrary phrase (`echo`) and the sharp memory bound (`memory`).
 
-The [complementarity proof](lean/Equus/Complementarity.lean) checks how the same matrix relates the two readings. The [first experiment](four-beats/README.md#scope-and-reproduction) tests the fixed-order duet. The [second experiment](four-beats/switch.md#reproduce-the-experiment) changes the order twice. The [proof of the limit for two turns](lean/Equus/TurnIdentification.lean) is in the same Lean build.
+The [complementarity proof](lean/Equus/Complementarity.lean) checks how the same matrix relates the two readings. The [first experiment](four-beats/README.md#scope-and-reproduction) tests the fixed-order duet. The [second experiment](four-beats/switch.md#reproduce-the-experiment) changes the order twice. The [third experiment](four-beats/retention.md#reproduce-the-result) learns which teams to keep and when to bring them back. The [proof of the limit for two turns](lean/Equus/TurnIdentification.lean) is in the same Lean build.
 
 | Lean theorem | What it establishes |
 |---|---|

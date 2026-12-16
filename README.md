@@ -7,13 +7,19 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 ## The universal explorer (WIP)
 
-Can a population of transformations learn when to act? In [Four beats and two turns](four-beats.md), a nod and a wink leave the same average state halfway through a bar. Two beats later they produce opposite replies. The [Lean proof](lean/Equus/FourBeats.lean) checks the four-beat reply and its exact memory cost.
+A nod means “come in” and a wink means “wait”. In [Four beats and two turns](four-beats.md), the partner gives those cues a bar early. The listener puts each gesture into two rotating pairs of numbers. Halfway through the bar, a nod and a wink leave the same average state. Two beats later they produce opposite replies.
 
-In the [first learning experiment](four-beats/README.md), 62 of 64 two-rotor teams learned when to enter from payoff alone. They started with random turns. The [identification proof](lean/Equus/TurnIdentification.lean) explains why exact play forces the two directions but leaves their common retention free.
+The Lean proofs check [the reply and its memory cost](lean/Equus/FourBeats.lean) and [why exact play forces the two turns](lean/Equus/TurnIdentification.lean). Reading [one evolving state in two ways](four-beats.md#one-evolving-state-one-choice) also gives a [sharp complementarity bound](lean/Equus/Complementarity.lean). The R-rule factor is the largest possible shift of the second reading away from half when the first is fixed.
 
-[What happens when the order changes without warning?](four-beats/switch.md) Four-rotor teams adapted. Search momentum made little difference to early recovery. With six past winners saved, the very first selection on returning to the old order brought back an earlier winner in 187 of 256 runs.
+### What can a population learn from playing the duet?
 
-The [two readings of one state](four-beats.md#one-evolving-state-one-choice) give a sharp complementarity bound. The [proof](lean/Equus/Complementarity.lean) shows why the R-rule factor is the largest possible shift of the second reading away from half at a fixed first reading.
+1. [**When to come in.**](four-beats/README.md) Starting with random turns, two-rotor teams learned when to enter from payoff alone in 62 of 64 runs. The median turns were 45.01° and 134.98°.
+2. [**How to recover when the order changes.**](four-beats/switch.md) The partner switched from 1 2 3 4 to 3 4 1 2 and back without warning. Four-rotor teams adapted. Search momentum made little difference to early recovery. Keeping six past winners helped when the original order returned.
+3. [**Which losing teams to keep.**](four-beats/retention.md) We removed the separate archive. Inertial variation, selection and retention (VSR) learned rules for letting teams sit out and bringing them back. After one batch in the restored order, 353 of 384 populations chose an inactive team to lead. **In 207 cases that team had never led before.**
+
+Each team sitting out took a place that could have gone to a new variation. The population recovered a familiar order faster, but learned a new one more slowly. So far the partner has used just two orders.
+
+**When the payoff falls, how can the listener tell whether it has been here before?**
 
 ## When the question changes
 
