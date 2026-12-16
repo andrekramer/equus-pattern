@@ -9,6 +9,8 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 Can a population of transformations learn when to act? In [Four beats and two turns](four-beats.md), a nod and a wink leave the same average state halfway through a bar. Two beats later they produce opposite replies. The [Lean proof](lean/Equus/FourBeats.lean) checks the four-beat reply and its exact memory cost. How a learner might discover the turns by playing a duet is still open.
 
+The [two readings of one state](four-beats.md#one-evolving-state-one-choice) give a sharp complementarity bound. The [proof](lean/Equus/Complementarity.lean) shows why the R-rule factor is the largest possible shift of the second reading away from half at a fixed first reading.
+
 ## When the question changes
 
 Can a learner change its mind in silence? Can an evaluator reconsider past behaviour under a different standard? [One research round with Advaita Agent](changing-questions/README.md) tests both questions. The [extended memory theorem](lean/README.md#when-the-question-changes) establishes what a fixed linear record preserves and how much extra memory future questions require.
