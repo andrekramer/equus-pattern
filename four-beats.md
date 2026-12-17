@@ -1,6 +1,6 @@
 # Four beats and two turns
 
-*Work in progress · 16 December 2026*
+*Work in progress · 17 December 2026*
 
 A nod means “come in” and a wink means “wait”. Can you give me those cues a bar early? Here is a listener that keeps two pairs of numbers. Halfway through the bar, the pairs average to zero for either gesture. Two beats later the listener can still tell which cue you gave.
 
@@ -102,6 +102,58 @@ Choosing $\rho=1$ and gestures of strength $1/3$ recovers the beliefs in [A diff
 
 If the player enters only above half, the choice is exactly the one we started with. For every $\rho>0$, the reply $y=-\rho^4 x$ gives $p_{\rm gap}>1/2$ exactly when $x>0$. A player who insists on 90% would wait through all three cues. Either way, the population can carry on evolving after the choice.
 
+### Could today’s hidden tension become tomorrow’s belief?
+
+I ask two listeners the same two questions. Both give me a probability of $1/2$ for each. One silent beat later they give me opposite answers to the second question, each with complete confidence. What did I miss?
+
+This time I take the two turning pairs themselves as the scores $a,b$, before averaging their positions. Draw them as arrows from the same origin. The triangle they make has a signed area. I’ll call twice that area divided by $T$ the *tension*.
+
+$$
+\tau=\frac{\operatorname{Im}(\overline a b)}{T}
+=\frac{\operatorname{Re}(a)\operatorname{Im}(b)-\operatorname{Im}(a)\operatorname{Re}(b)}{T}.
+$$
+
+I measure from $a$ to $b$, so a quarter turn anticlockwise gives positive tension. The real part of $\overline a b$ gives the same dot product as before. Its imaginary part supplies exactly what we dropped in the complementarity bound. Since $|\overline a b|^2=|a|^2|b|^2$,
+
+$$
+p(1-p)=\left(p'-\tfrac12\right)^2+\tau^2.
+$$
+
+Equivalently,
+
+$$
+(2p-1)^2+(2p'-1)^2+(2\tau)^2=1.
+$$
+
+At fixed $p$, the R-rule factor $\sqrt{p(1-p)}$ is the radius of a circle. The two coordinates are the displacement of $p'$ from half and the tension. **Today’s two readings tell me the size of the tension. They can leave its sign hidden.**
+
+Now let $a$ turn through 45° and $b$ through 135°, with the same retention $\rho>0$ and no new input. The second arrow gains a quarter turn on the first. The product $\overline a b$ is multiplied by $i\rho^2$ and $T$ by $\rho^2$. The real part of $i\overline a b$ is $-\operatorname{Im}(\overline a b)$. The common factor $\rho^2$ cancels and the minus sign in the formula for $p'$ gives us
+
+$$
+\boxed{p'_{t+1}=\tfrac12+\tau_t}.
+$$
+
+| Scores today | $p_t$ | $p'_t$ | $\tau_t$ | $p'_{t+1}$ |
+|---|---:|---:|---:|---:|
+| $(1,i)$ | $1/2$ | $1/2$ | $+1/2$ | $1$ |
+| $(1,-i)$ | $1/2$ | $1/2$ | $-1/2$ | $0$ |
+
+So I know how far tomorrow’s belief will be from half. To know which way it will go, I need the sign of today’s tension.
+
+In the first row the arrows end up pointing in opposite directions. In the second they coincide. Neither listener has heard anything new. I can ask how surprised a listener is when the partner finally plays a note. The tension was there during the silence.
+
+The [Lean proof](lean/Equus/Complementarity.lean) follows the two turning pairs. The gap example above uses a fixed reference $(1,y)$, so it asks a different question. We would still have to test how well either reading predicts what the partner will do.
+
+### A use for Hamilton’s numbers?
+
+I can write the two duals, each a position and a tendency, as one quaternion $q=a+bj$. In Hamilton’s notation the two rows above become $1+ij$ and $1+ji$, since $ji=-ij$. A change of order reverses the tension while leaving both of today’s readings alone.
+
+Divide $q$ by $\sqrt T$ to put it on the unit sphere in four dimensions. The three readings $(2p-1,2p'-1,2\tau)$ give a point on the ordinary sphere. Up to a choice of axes this is the [Hopf map](https://nilesjohnson.net/hopf-articles/Lyons_Elem-intro-Hopf-fibration.pdf). A common turn of both arrows disappears in this projection. Their relative turn survives.
+
+There is a trade-off. Hamilton’s notation makes the order easy to see. It could also obscure how little we needed for the proof. Two arrows and a relative quarter turn did the job. Building quaternion multiplication into the learner could add complexity and supply the very structure we hoped it would discover. With the same four real numbers to keep, would it help a population learn which changes of order matter on unfamiliar phrases?
+
+This is a question about representation and learning. I make no claim about quantum mechanics.
+
 ## Can a population learn when to come in?
 
 The [Equus pattern](equus-pattern-post.txt) suggests a *universal explorer*. Lift a signal into a larger space. Turn while moving with inertia, building up pairs of position and tendency. Map the result back down to an action. Could intelligence emerge in a population of these transformations? The consequences of acting could teach the population which turns to keep and how one turn should influence another.
@@ -149,6 +201,20 @@ I take this as **experimental evidence for a candidate learning mechanism in thi
 Keeping those alternatives cost the population some chances to try new turns. It learned the changed order a little less well the first time round. A fall in payoff can be a reason to try an old answer again. How do you tell whether you have been here before?
 
 The turns in each team still cooperate through their common score. What changes if one explorer's output can steer another's next turn? We could **exchange the tendencies while leaving the positions and the present output alone**, then predict which later entries will change. A fair comparison with independent turns, a delay line and a general recurrent learner would have to count the extra storage and work as well as the number of phrases played.
+
+### Could the population learn how much inertia to preserve?
+
+A rotor carries a tendency from one beat to the next. A team can also pass on some of the direction in which its turns and retention rates have been changing. The first kind of inertia acts while we play. The second acts while we learn.
+
+In the [order-change experiment](four-beats/switch.md#did-inertia-help-adaptation) we chose how much of that direction to pass on. We tried a fixed weight of $0.7$ and we tried zero. Both populations kept their rotors turning. We found little evidence that inheriting the direction helped the population adjust faster.
+
+Suppose the partner gradually gives more weight to the third cue and less to the first when deciding whether to leave the first gap. A change that helped me yesterday might help me again today. Now let the weights take steps of the same size, with the direction decided each time by a toss of a coin. **How much of yesterday’s direction would I want to keep?**
+
+For 2027 I’d like to let inertial VSR learn a rule that uses recent payoffs to decide how much search momentum to pass on to the next generation. We could freeze the rule after practice and try it on fresh duets with steady drift, random steps, abrupt changes and returns to an old arrangement.
+
+How much would the population earn compared with one using no momentum and another using the best fixed weight found in practice? Give all three the same phrases, the same rule for recalling teams and the same number of chances to play.
+
+If the learned rule helps, try shuffling the sequence of momentum weights it chose. Does it matter *when* the population decides to persist?
 
 ## Opposites and duals
 
@@ -213,6 +279,16 @@ Nearby pairs cost more. At $\lambda=0$ the field is off. We could measure distan
 There is a reason to allow some rotors to coincide. In the [changed order](four-beats/switch.md#why-change-the-number-of-turns), one exact solution uses turns of 45°, 135°, 90° and 90° with no damping. Four beats after a unit nod the first two contribute $-1$ each and the other two contribute $+1$ each. **The second 90° turn earns its place by doing exactly what the first one does.**
 
 [Repulsion has also been tried in neural networks](https://proceedings.neurips.cc/paper/2018/hash/177540c7bcb8db31697b601642eac8d4-Abstract.html). The question for Equus is whether the population could adjust the strength of the field as it plays. We could let the consequences of later choices decide when to encourage different replies and when to allow agreement. We have yet to test whether that helps more than a fixed field or leaving it off altogether.
+
+### What guides the next turn?
+
+In a [one-step replay](four-beats/retention.md#did-both-decisions-matter) we asked the recall rule to ignore just the change in the leader’s payoff when the original order returned. **None of the 353 promotions took place.** The teams were still there. The fall in payoff gave the population a reason to try one of them again.
+
+That reminds me of [Bohm and Hiley’s account of active information](https://casinoqmc.net/local_papers/bohm_hiley_kaloyerou_1986.pdf#page=6). A ship supplies the power for its voyage. A radio signal can guide its course. I am borrowing an analogy here. I make no claim about quantum mechanics.
+
+A [droplet bouncing on a vibrating bath](https://thales.mit.edu/bush/wp-content/uploads/2021/04/Bush-AnnRev2015.pdf#page=4) leaves waves behind. At the next bounce the local slope of the water depends in part on earlier bounces and helps steer the drop.
+
+**Could a population shape the field that guides its own search?** In the duet so far, a team sitting out has to come back into play to lead. What if its remembered way of responding could already influence which variations the active teams try? We could give two populations the same teams to recall and let just one use them to steer its search. Which would find its way back sooner?
 
 ## Inertial Idealism
 
@@ -285,6 +361,14 @@ $$
 
 On the line I keep the present position and the previous one. In the plane I keep the two coordinates of the point **now**. Either way I carry two numbers. What changes is how I represent the past.
 
+The tension gives us another example. Start with two scores of positive total squared length and put $d_t=p'_t-1/2$. On each silent beat of the 45° and 135° duet with common positive retention, the relative quarter turn gives
+
+$$
+(d_{t+1},\tau_{t+1})=(\tau_t,-d_t).
+$$
+
+So after two silent beats $p'_{t+2}=1-p'_t$. Once I have two successive readings in the silence I can continue the sequence for as long as the silence lasts. [Classical linear systems theory](https://underactuated.mit.edu/sysid.html) gives us a way to find such equivalent descriptions. We can use them as controls when we ask what a population can discover from payoff alone.
+
 [Müller](https://mpmueller.net/aid/) asks what I should expect next given my present state. [Hoffman, Singh and Prakash](https://pubmed.ncbi.nlm.nih.gov/26384988/) ask what it pays an organism to perceive. Here is a question we could try with Equus.
 
 **Given only the shadows, could a learner discover a space in which the motion becomes simple?**
@@ -292,6 +376,28 @@ On the line I keep the present position and the previous one. In the plane I kee
 We could hide several rotors and let the listener hear only a mixture of their projections. This time we would supply neither the pairs nor the turns. Could the listener predict a phrase starting at unfamiliar phases? With the same allowance for memory, how well would it do against a listener that simply kept recent samples?
 
 The two descriptions of the circle give the same predictions. A good forecast alone would leave the geometry open. Could we find a pair of coordinates in the learner, hold the shadow still at zero and reverse its tendency? Which of the later replies would change?
+
+### Which agreements survive learning?
+
+**Could the significance of a representation lie as much in how it can change as in what it currently represents?**
+
+There is an overlap here between AI safety and shadow projection. In [Same prediction today, different response tomorrow](changing-questions/tomorrow.md#one-more-label), two learners both give the next outcome a probability of $1/2$. They still agree after a delay. Give them the same new label and one moves further than the other. In that example the update improves one learner's expected score on independent evidence and makes the other's worse. What would a safety review miss if it recorded only today's predictions?
+
+In the duet even the meaning of *agree* depends on what we listen for. Try 50°, 85°, 95° and 130° in place of the [four turns with two 90° rotors](#an-optional-global-field). With no damping, the two teams make the same 64 choices on the 16 unit-strength phrases in the changed order. Listen to the strength of the reply and you can tell them apart.
+
+The circle poses a harder problem. The nod and the wink share a shadow for an instant. The rotor and the listener keeping two successive shadows can agree **on every beat**. Even reversing the tendency has an equivalent operation on the stored shadows.
+
+Write the point as $(x_t,p_t)$. Turning back one beat gives $x_{t-1}=\cos(\theta)x_t+\sin(\theta)p_t$. So reversing $p_t$ while holding $x_t$ fixed amounts to replacing the previous sample by
+
+$$
+x'_{t-1}=2\cos(\theta)x_t-x_{t-1}.
+$$
+
+At zero I simply change the sign of the previous sample. Both descriptions will play the same reversed motion. That test alone leaves the geometry open.
+
+For 2027 I would like to try **one more lesson**. Start with two listeners that agree on every beat of the tune. Give both the same unexpected note and one opportunity to learn. How do their predictions change on fresh phrases? Does the difference help either listener when the original tune returns?
+
+If we translate the update exactly along with the coordinates, the two descriptions must still agree. That gives us a control. The open question is whether the learning rule each listener actually uses preserves that agreement, and what we would need to know today to anticipate a difference tomorrow.
 
 ## Check the result
 
@@ -304,6 +410,9 @@ The [complementarity proof](lean/Equus/Complementarity.lean) checks how the same
 | `forced_turns`, `no_half_swap` | Exact play forces the two diagonal turns in the first order. Two equal-weight rotors cannot play the second order exactly. |
 | `turn_total`, `phase_rule` | The turn preserves the total squared length and exposes the relative phase. |
 | `complementarity`, `endpoints` | The two readings satisfy the bound, and both extremes are attainable. |
+| `tension_identity`, `tension_sphere` | The signed area completes the R-rule identity and turns the complementarity bound into an equality. |
+| `silent_products`, `next_beat` | With common positive retention, the 45° and 135° turns carry today’s tension into the next silent beat’s difference reading. |
+| `opposite_tensions` | Both rows of the tension table hold for every common positive retention. |
 | `r_rule_max`, `triangle_max` | The greatest scaled displacement is the R-rule gain and agrees with the value triangle. |
 | `gesture_values`, `reply_entry` | The three rows of the gesture table are exact. The half-threshold choice follows from the four-beat reply. |
 
