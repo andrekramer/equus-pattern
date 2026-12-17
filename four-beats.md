@@ -150,6 +150,149 @@ Keeping those alternatives cost the population some chances to try new turns. It
 
 The turns in each team still cooperate through their common score. What changes if one explorer's output can steer another's next turn? We could **exchange the tendencies while leaving the positions and the present output alone**, then predict which later entries will change. A fair comparison with independent turns, a delay line and a general recurrent learner would have to count the extra storage and work as well as the number of phrases played.
 
+## Opposites and duals
+
+*A possible representational scheme for Equus.*
+
+A nod and a wink are opposites if I ask “Should I come in?” If I ask “Did the partner give me a cue?” they count on the same side. The question makes a difference to what I need to keep.
+
+**Opposites give a difference its sign. A dual lets that difference have a history.**
+
+Look at the first pair halfway through the bar. A unit nod has left it at $(0,1)$ and a unit wink at $(0,-1)$. I see the same position in both cases. One more silent turn takes the first to a negative position and the second to a positive one. The two coordinates of the dual are position and tendency. Either tendency can survive a moment of silence.
+
+Could the listener discover which features to put on opposite sides? Suppose we give it the following capacity.
+
+$$
+\underbrace{N}_{\text{Sense}}
+\longrightarrow \underbrace{M}_{\text{Lift}}
+\longrightarrow \underbrace{2N}_{\text{Retain}}
+\longrightarrow \underbrace{N}_{\text{Squeeze}}
+$$
+
+Lift the inputs $x_t$ into a temporary workspace $h_t=\Phi(x_t)$ with $M$ coordinates. We could start with random connections or a familiar geometry. We can choose $M$ freely. The shorthand $2^N$ fits the special case of one coordinate for every subset of the inputs.
+
+For each pair $i$, let the learner try two ways of pooling activity in that space. With nonnegative features and weights, the little matrix gives us a signed difference and a total.
+
+$$
+a_{i,t}=u_i^\top h_t,\qquad b_{i,t}=v_i^\top h_t,\qquad
+H\binom{a_{i,t}}{b_{i,t}}
+=\binom{a_{i,t}-b_{i,t}}{a_{i,t}+b_{i,t}}.
+$$
+
+Let the difference drive a rotor in its own two-dimensional subspace of the retained state.
+
+$$
+\binom{q_{i,t+1}}{p_{i,t+1}}
+=\rho_i R_{\theta_i}\binom{q_{i,t}}{p_{i,t}}
++\binom{a_{i,t}-b_{i,t}}{0}.
+$$
+
+Here the second coordinate $p_i$ carries a tendency from one beat to the next. The sum above measures activity on this beat. In a simple environment we could read out just the $N$ positions $q_i$. The other coordinates could influence the next answer without appearing in this one.
+
+Some pairs could lie idle. Others might have to share an input. In the duet itself we used two pairs for one signed input and averaged their positions for one reply. The proposed $2N$ is a choice of capacity.
+
+This suggests a question in the spirit of [Ashby’s requisite variety](https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=108). Once the workspace has gone, can the listener still tell apart the histories that [call for different replies](lean/README.md#the-theorem)?
+
+Independent rotors could advance in parallel between cues. Whether that saves time once we count the lift and the search is open. We supplied the opposites and the rotating planes in Four Beats. Could a population learn which differences matter to its future actions, and discover the planes in which to carry them?
+
+### An optional global field
+
+**Could the population learn how much variety to preserve?**
+
+Suppose several rotors have found much the same way of responding. That may pay well while the partner keeps playing the same way. How many of them can we afford to have doing the same job when the rhythm changes?
+
+We could let each rotor carry on turning under its own inertia and give the population a common influence on how those turns evolve. One possibility is a soft repulsion. Let $d_{ij}$ measure the distance between rotors $i$ and $j$ and give a proposed arrangement a cost
+
+$$
+V=\lambda\sum_{i<j}\frac{1}{\epsilon+d_{ij}^2},
+\qquad \epsilon>0,\quad \lambda\geq 0.
+$$
+
+Nearby pairs cost more. At $\lambda=0$ the field is off. We could measure distance between rotational planes, or play the same phrases to the rotors and compare their replies. Two different turns can sound alike to the listener.
+
+There is a reason to allow some rotors to coincide. In the [changed order](four-beats/switch.md#why-change-the-number-of-turns), one exact solution uses turns of 45°, 135°, 90° and 90° with no damping. Four beats after a unit nod the first two contribute $-1$ each and the other two contribute $+1$ each. **The second 90° turn earns its place by doing exactly what the first one does.**
+
+[Repulsion has also been tried in neural networks](https://proceedings.neurips.cc/paper/2018/hash/177540c7bcb8db31697b601642eac8d4-Abstract.html). The question for Equus is whether the population could adjust the strength of the field as it plays. We could let the consequences of later choices decide when to encourage different replies and when to allow agreement. We have yet to test whether that helps more than a fixed field or leaving it off altogether.
+
+## Inertial Idealism
+
+*A possible synthesis.*
+
+Suppose I am the listener. Given the state I am in now, what should I expect to hear next?
+
+Markus P. Müller starts [Algorithmic Idealism](https://mpmueller.net/aid/) with the subject's present state. In one model he uses Solomonoff induction to assign chances to possible next states. Taking that as an ideal, I wonder how a listener with limited memory might learn which regularities to expect.
+
+**Locality.** Suppose the pitch moves up or down one semitone on every beat. I know how far the next note can be from this one. If a fresh toss of a fair coin decides the direction, the last step gives me no clue which way the next one will go.
+
+**Inertia.** Suppose the step size stays the same and the player continues in the previous direction three times out of four. Now it pays to remember which way the pitch was moving. I could learn that tendency by counting continuations and reversals.
+
+What if the tendency itself turns? In a larger space we might try
+
+$$
+v_{t+1}=\rho R_\theta v_t+\epsilon_t,\qquad
+z_{t+1}=z_t+v_{t+1}.
+$$
+
+Here $z$ is a position, $v$ a tendency to move, $R_\theta$ a turn and $\epsilon$ a small variation. What persists may be the angle of the turn. Hearing just one coordinate, I might miss it.
+
+That brings me back to the little matrix. Could a population learn a lift in which a regularity becomes easy to see, keep several ways the phrase might continue, and use them to form one expectation about the next beat?
+
+The tendency to persist is an extra assumption. Locality alone gives us no such guarantee. In the duet we supplied the rotating pairs. The [retention experiment](four-beats/retention.md) gives us a reason to ask this question. Whether a listener could discover the lift for itself, and what inertia would contribute, remain open.
+
+### What can the listener forget?
+
+In [Müller's bit model](https://mpmueller.net/aid/), each new self-state adds one bit to the previous string. Read the string back to any earlier length and you recover the state at that point. Müller points out how much memory this gives the subject.
+
+**Could we retain the regularities of our history without retaining the history itself?**
+
+Try these two phrases from the same note. Each arrow is a step of one semitone.
+
+$$
+\uparrow\ \uparrow\ \downarrow\ \uparrow
+\qquad\qquad
+\uparrow\ \downarrow\ \uparrow\ \uparrow
+$$
+
+I finish on the same note, moving up. In each phrase I continued once and reversed twice. If I keep the note, the last direction and those two counts, I can update my estimate of how often the player continues. I can no longer tell you which phrase I heard. Ask me which way the second step went and the difference matters again.
+
+One possible Equus model would take the subject's present state $S_t$ to be the whole population of transformations, including the inactive teams, their records and the learned rules for retention and recall. What survives of a past duet might be a tendency to anticipate the next beat and a way of responding to it.
+
+There is still a gap. In our duet the partner supplies the next gesture and scores the reply. We can describe how the listener changes given an experience $e_{t+1}$,
+
+$$
+S_{t+1}=F(S_t,e_{t+1}).
+$$
+
+To make this a model of Algorithmic Idealism we would also have to say how the present state alone assigns chances to possible next states, and show in what sense that rule provides a universal method of induction. The four beats leave both questions open.
+
+## A question for 2027
+
+**Could what looks like memory in the smaller space be geometry in the larger one?**
+
+Suppose all I can see is the shadow of a point moving round a circle. On each beat the point turns through the same angle $\theta$. Its shadow moves to and fro along a line.
+
+$$
+z_t=e^{i(\phi+t\theta)},\qquad x_t=\operatorname{Re}(z_t)=\cos(\phi+t\theta).
+$$
+
+Take the first rotor in the duet. With $\theta=\pi/4$, four turns give $e^{i\pi}=-1$. Halfway through, the nod and the wink both cast a shadow at zero. One arrived from the right and the other from the left. Which way will the shadow go next?
+
+If I know the angle, I can answer from the last two shadows.
+
+$$
+x_{t+1}=2\cos(\theta)\,x_t-x_{t-1}.
+$$
+
+On the line I keep the present position and the previous one. In the plane I keep the two coordinates of the point **now**. Either way I carry two numbers. What changes is how I represent the past.
+
+[Müller](https://mpmueller.net/aid/) asks what I should expect next given my present state. [Hoffman, Singh and Prakash](https://pubmed.ncbi.nlm.nih.gov/26384988/) ask what it pays an organism to perceive. Here is a question we could try with Equus.
+
+**Given only the shadows, could a learner discover a space in which the motion becomes simple?**
+
+We could hide several rotors and let the listener hear only a mixture of their projections. This time we would supply neither the pairs nor the turns. Could the listener predict a phrase starting at unfamiliar phases? With the same allowance for memory, how well would it do against a listener that simply kept recent samples?
+
+The two descriptions of the circle give the same predictions. A good forecast alone would leave the geometry open. Could we find a pair of coordinates in the learner, hold the shadow still at zero and reverse its tendency? Which of the later replies would change?
+
 ## Check the result
 
 The [Lean proof](lean/Equus/FourBeats.lean) covers the state after two beats (`halfway`), the recurrence (`four_steps`), the reply to an arbitrary phrase (`echo`) and the sharp memory bound (`memory`).
