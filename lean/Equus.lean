@@ -6,4 +6,6 @@ import Equus.TwoListeners
 import Equus.ResponseTriangle
 import Equus.FourBeats
 import Equus.Complementarity
+import Equus.Intervention
+import Equus.CHSH
 import Equus.TurnIdentification

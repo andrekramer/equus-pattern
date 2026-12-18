@@ -1,6 +1,6 @@
 # Four beats and two turns
 
-*Work in progress · 17 December 2026*
+*Work in progress · 18 December 2026*
 
 A nod means “come in” and a wink means “wait”. Can you give me those cues a bar early? Here is a listener that keeps two pairs of numbers. Halfway through the bar, the pairs average to zero for either gesture. Two beats later the listener can still tell which cue you gave.
 
@@ -341,6 +341,102 @@ $$
 
 To make this a model of Algorithmic Idealism we would also have to say how the present state alone assigns chances to possible next states, and show in what sense that rule provides a universal method of induction. The four beats leave both questions open.
 
+### What carries me from one beat to the next?
+
+Suppose I sing a fifth above you. You go up a semitone and I follow. Both notes have changed. The fifth survives. If I could hear only the interval between us, I could miss the whole tune.
+
+In the [experiment with the turning pair](four-beats/turn.md#same-measurements-different-next-moves) we made two copies of the same population. We reversed the tendencies the parents passed on in one copy. Every measurement angle stayed the same. The copies played equally well at that moment. Over the next few steps the original did better on average if the source kept turning. The other copy did slightly better if it turned back.
+
+Here is one possible interpretation. **The continuity of a subject might reside partly in how it changes.** Something of the tune so far might survive in the way I am prepared to follow you.
+
+We supplied the motion of the source. Now suppose you are listening to me too. Each of us helps to produce the regularity the other hears. Could we each learn a consistent account of the duet that includes the part we play in it?
+
+### Can two listeners learn the same duet?
+
+We tried [two separate Equus loops](four-beats/reciprocal.md). Give Alice and Bob four possible notes each and a random note to start. Alice uses her own rule in two ways. What should I sing in reply to Bob’s last note? What would I expect Bob to sing in reply to mine? Bob does the same with his rule. Both commit before either hears the new notes. Each population learns from its own mistakes.
+
+We supplied that symmetry and the beat. We gave them no tune, no moving source and no reward for moving.
+
+After 192 beats we stopped the learning and let them carry on. In 508 of 512 runs both players could predict every reply from then on. **Most had very little left to predict.** The duet settled on a single pair of notes in 346 of the 512 runs. In 56 runs both players kept changing notes through a cycle of at least three beats and predicted one another perfectly. [Listen to the first of these](four-beats/reciprocal.wav). Without search momentum 55 pairs passed that test. A simple count of past replies gave 78.
+
+I like the duet in run 60020. They play six beats over and over. Neither has ever sung note 0. Now let Alice sing it in place of her last note. She expects Bob to answer with 1. He answers with 2.
+
+**How much can we disagree about a duet we play perfectly together?**
+
+When each occasionally tried a fresh reply during practice, the number of pairs that could predict one another from all 16 starting pairs rose from 95 to 382. We gave them the chance to experiment. Could they learn for themselves when it is worth risking a wrong note to find out more about the other player?
+
+### When is it worth trying a fresh reply?
+
+We let [Alice and Bob learn when to experiment](four-beats/explore.md). Each had a second population of rules. Before hearing what a fresh candidate would sing, the player had to decide whether to let it sing. We supplied no probability of saying yes.
+
+What should count as a good decision? First we counted the replies each listener predicted correctly during practice. On new duets they asked for a fresh reply on just 0.12% of their turns. Both forecasts were right on 96% of the beats. Yet only 18% of the pairs could predict one another from all 16 starting pairs.
+
+**If I help choose the questions, I can be right almost all the time and find out very little.**
+
+Then we gave each of the four notes equal weight. If I never tried a note, I got no credit for knowing how you would answer it. The listeners now chose to experiment. Across 16 runs of the search, about 80% of the resulting duets passed the test on all 16 starting pairs. Give each player exactly as many chances to experiment in each duet, but shuffle the times, and that fell to 69%. Our old one-in-eight rule gave 75%.
+
+We supplied a reason to care about the missing note. The listeners could learn when to take a chance on a fresh reply. Could the experience of getting an unexpected answer ever give them a reason to care about the missing note for themselves?
+
+### Can a missing note come to matter?
+
+In the [next experiment](four-beats/curiosity.md) we gave each listener one point for each correct prediction. Nothing for trying a new note. After 96 beats of practice we fixed their reply rules. In performance a key could slip and sound the next note up. The instrument knew nothing about which notes they had tried.
+
+Suppose I can choose my questions today, but tomorrow I may have to answer for what I failed to ask.
+
+In one duet Bob had just predicted Alice’s reply correctly. His usual next note was 2. He tried 0 instead. It was missing from his last 32 completed exchanges. Alice answered 3. Later, in performance, Bob’s instrument slipped onto 0 and he correctly predicted 3. Replay the same music, hiding just that earlier answer while Bob learns, and his score falls from 348 to 334 out of 384.
+
+**Could a tendency to ask a useful question survive because of mistakes it prevents later?**
+
+With a performance as short as practice, the later gains barely covered the earlier mistakes. When we trained them for a performance four times as long, they gained overall against never experimenting. The share of duets in which both could predict every reply from all 16 starting pairs rose from 17% without exploration to 62%. The overall score was close to what they got by making as many changes at random.
+
+When only one note was missing, some pairs favoured it and others avoided it.
+
+I would call this evidence that the listeners could learn to use the answers to questions they helped bring about. Whether they could reliably learn which question was worth asking remains open.
+
+### Can I hear a disagreement in my own population?
+
+We [took away the familiarity counts](four-beats/disagreement.md). Before I sing a note I can ask the members of my own population what they expect you to sing in reply. How often would two of them disagree? We gave each listener that reading for the usual note and for a fresh proposal. They had to learn what to do with it.
+
+Before beat 52 of one duet Alice had heard Bob answer each of her four notes exactly eight times in the last 32 exchanges. All 22 of her voting tables agreed about his answer to 3. For note 0, ten expected 2 and twelve expected 3.
+
+She tried 0. Exchange just the two disagreement readings and she would have stayed with her usual 2. Bob answered 2. Her leader had been among the ten. Hide that answer while she learns and she gets just as many predictions right in the recorded performance.
+
+**Where might I be wrong? Which mistake would it be worth putting right?**
+
+We could try the other questions too. At each of 114,409 changes we kept the past fixed and let the duet continue from each possible choice. Looking back, the leading table was wrong about 32% of the answers to the most disputed questions and 27% of the answers to the least disputed ones.
+
+The listeners did use answers they obtained. Other questions would have served them about as well. Even when we let them compare all three alternatives, they did no better overall than when we shuffled which note each disagreement belonged to.
+
+Could curiosity depend partly on learning which of my disagreements, if resolved, would change a prediction I will need again?
+
+### What difference will your answer make?
+
+We [let each listener replay a duet](four-beats/answer-value.md). Suppose I had heard everything except your answer to that question. How many of my later predictions would change? How many more would I get wrong?
+
+There are three possibilities worth keeping apart. Your answer might settle a disagreement among my tables. It might change what I predict. It might help me predict you better. An answer can do the first two and leave me worse off on the third.
+
+Alice and Bob each learned from the difference their own past answers had made. On new duets we tried all three alternative questions at the same moment. When we told them to pick the answer they expected to help most, hiding it cost them 1.12 correct predictions later, against 0.85 for a random alternative. With fresh training and test duets the figures were 1.23 and 0.96. Picking the answer expected to change the most predictions worked about as well.
+
+Then we let them learn for themselves whether to favour those estimates. Their only reward was a point for each correct prediction. They did about as well as when we shuffled the estimates. Always taking the highest estimate actually cost them a little over the whole duet.
+
+**What I learn from your answer depends on the question. What I shall need to know may depend on my having asked it.**
+
+We found some evidence that the listeners could learn which answers they would make use of. We supplied the means of looking back and kept their earlier rules for when to experiment. Whether curiosity itself can emerge from the consequences remains open.
+
+### What do you want me to play?
+
+We gave [Alice and Bob](four-beats/answer-value.md) separate populations, but each earned a point for the same thing, predicting the other’s next note. Both could do well by settling on a very small part of the possible duet.
+
+Suppose Bob tries three different phrases. Each time I answer with a 2 he tries again. When I answer with a 3 he moves on. I might learn something that survives all three changes of phrase. Perhaps he was trying to get me to sing 3.
+
+**Could what you want be my strongest clue to what is worth finding out next?**
+
+By *desire* here I mean a preference for an outcome that I might infer from what you keep trying to bring about. I can be wrong about it. We could change which reply pays Bob, without telling Alice, and see whether she learns to redirect her questions. How much would she lose by ignoring what she thinks Bob wants, compared with ignoring [disagreement in her own population](four-beats/disagreement.md)?
+
+There is a second possibility. Several listeners pursuing different ends might explore more of the same space than one listener working alone. Or they might all copy the first success. Give one listener 96 phrases to try on an unfamiliar instrument, then give three listeners 32 each on a fresh copy. Let them hear one another’s trials. Compare shared and different aims. How many distinct exchanges do they uncover? How well can each predict the instrument’s replies to fresh phrases?
+
+Perhaps your persistence could lead me to a question I would never have thought to ask.
+
 ## A question for 2027
 
 **Could what looks like memory in the smaller space be geometry in the larger one?**
@@ -376,6 +472,98 @@ So after two silent beats $p'_{t+2}=1-p'_t$. Once I have two successive readings
 We could hide several rotors and let the listener hear only a mixture of their projections. This time we would supply neither the pairs nor the turns. Could the listener predict a phrase starting at unfamiliar phases? With the same allowance for memory, how well would it do against a listener that simply kept recent samples?
 
 The two descriptions of the circle give the same predictions. A good forecast alone would leave the geometry open. Could we find a pair of coordinates in the learner, hold the shadow still at zero and reverse its tendency? Which of the later replies would change?
+
+### What if Alice can nod back?
+
+**Does the representation an observer needs depend on what they can do to the other system?**
+
+Imagine Alice and Bob each running an Equus loop. What would Alice need to keep in her own loop to predict Bob’s replies? Let her see just Bob’s three readings $(p,p',\tau)$. She misses his first cue. If she could see the signed mean position she could tell a nod from a wink straight away.
+
+Alice can mark those three readings as a point on the sphere. With axes $(1-2p',2\tau,2p-1)$ she has the familiar [Bloch sphere coordinates](https://linqs.stanford.edu/EducationalModules/2026_QuantumHardware/m6.html). This is a comparison of the geometry of the readings. I make no claim about quantum mechanics.
+
+Start Bob at rest with no damping. A unit nod leaves him at $(a,b)=(1,1)$ and a unit wink at $(-1,-1)$. Alice sees $(1/2,0,0)$ either way. Reversing both arrows together preserves their lengths, their dot product and their signed area. As long as Alice waits, the arrows in one version of the duet stay exactly opposite their counterparts in the other. **Alice can predict every reading through the silence without ever finding out which gesture Bob received.**
+
+Go back to the beat just after that first gesture. This time Alice gives Bob a unit nod on the very next beat. Bob turns his two arrows through 45° and 135° and adds one to each real part.
+
+| First cue to Bob | Alice’s three readings before she acts | Squared lengths after her nod | New direct reading $p$ |
+|---|---|---|---:|
+| Nod | $(1/2,0,0)$ | $2+\sqrt 2,\ 2-\sqrt 2$ | $(2+\sqrt 2)/4\approx 0.8536$ |
+| Wink | $(1/2,0,0)$ | $2-\sqrt 2,\ 2+\sqrt 2$ | $(2-\sqrt 2)/4\approx 0.1464$ |
+
+The total is four in both cases. Alice’s nod supplies a reference. For a unit arrow $z$, $|1+z|^2=2+2\operatorname{Re}(z)$. The common sign that disappeared from all three readings now matters.
+
+The [Lean counterexample](lean/Equus/Intervention.lean) gives Alice every reading she would ever see if she waited. Even with that whole sequence, she cannot always predict the result of nodding instead. Once she has nodded and seen the reply she can tell which cue came first.
+
+For a learning experiment, let Alice glimpse the first cue and then take it away. If she only needs to forecast the silence, she can afford to forget its sign. If she may have to predict the effect of her own nod, that one bit earns its keep. Could inertial VSR learn which distinctions to retain as we change what the two players can do to one another?
+
+### What can Alice and Bob observe together?
+
+**What one observer can represent and what two observers can jointly observe are different questions.**
+
+Now Alice and Bob both watch my experiment. They can agree every time simply by both saying “nod”. What happens if I sometimes need them to disagree?
+
+Let’s play the [CHSH game](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game). Alice and Bob can practise together, share a history and keep whatever transformations they like. On each trial I toss two independent fair coins. The tosses are independent of the players’ preparation. I show Alice only the first result $x$ and Bob only the second $y$. Each gives a nod or a wink using their own question and what they brought to the trial. No signal can pass between them until both have replied. Every trial counts.
+
+They win if their replies agree, except when both questions are 1. Then they must disagree.
+
+Fix their history and the random bits the players will use. Alice has two possible replies $A_0,A_1$ and Bob has two, $B_0,B_1$. To win on the first three question pairs they need
+
+$$
+A_1=B_0=A_0=B_1.
+$$
+
+So they agree on the very pair where they had to disagree. **They can win at most three times in four on average.** Always nodding achieves exactly that. Mixing the 16 possible plans in any proportions leaves the bound intact, provided the same mixture applies to all four question pairs.
+
+Write $P_{xy}$ for the chance that they agree given questions $x,y$, and $E_{xy}=2P_{xy}-1$. The [classical CHSH bound](lean/Equus/CHSH.lean) and the chance of winning are
+
+$$
+S=E_{00}+E_{01}+E_{10}-E_{11},\qquad
+|S|\leq 2,\qquad
+P(\text{win})=\tfrac12+\tfrac18 S\leq\tfrac34.
+$$
+
+Now borrow the two readings from Alice’s nod, $p_\pm=(2\pm\sqrt 2)/4$. Could we use them as chances of agreement?
+
+| | Bob sees 0 | Bob sees 1 |
+|---|---:|---:|
+| Alice sees 0 | $p_+$ | $p_+$ |
+| Alice sees 1 | $p_+$ | $p_-$ |
+
+This proposed table gives $S=2\sqrt 2$ and a win rate of $p_+\approx 85.36\%$. Lean checks that **no mixture of the local plans gives this table**. One listener could produce each number after two successive gestures. The table asks two listeners to coordinate their replies when each sees only one question.
+
+That gives us a control for inertial VSR. With fresh independent questions, even a population that learns between trials faces the same bound on its next expected score. A short run can score higher by chance. What if a shared field carries Alice’s current question to Bob before he replies? Then we have changed the game. Alice can always nod and Bob can wink just when both questions are 1. They win every time.
+
+This is a limit on the classical experiment described here. I make no claim about quantum mechanics.
+
+### Can Alice and Bob learn to use the field?
+
+We tried [inertial VSR on the game](four-beats/chsh.md). The field was a single bit. If Alice and Bob saw the same coin toss before the questions, 255 of 256 final leaders won exactly three times in four. Every opening population already contained a pair that could do that.
+
+Now let Alice write to the field after seeing her question. Bob can read the bit before he replies. We gave them a joint score and left them to discover what to write and how to use it. Only 12 opening populations contained a perfect pair. **After 96 generations, 174 of 256 leaders won every time.** In 86 of those pairs Alice wrote her question into the field. In the other 88 she wrote its opposite.
+
+I like the following test. Keep the players and their rules exactly as they are. Let Alice answer her own question, but give her a fresh, unrelated question just for writing to the field. Across all 256 final leaders the mean win rate fell from **95.65% to 75%**. The bit still arrived. What mattered was which question it was about.
+
+Communication changes the game. We also have to be careful about what we credit to inertia. Without search momentum, 191 pairs finished with a perfect code. Keeping the six leaders and drawing fresh challengers each time gave 249. There are only 4,096 possible plans here.
+
+### Can they find the measurement angles?
+
+Take the live bit away. Give Alice and Bob a fresh simulated entangled pair on each play. Each has two questions and a direction in which to measure for each question. We supplied the state, the measurement rule and a plane in which to turn. **All four angles started at random.** Between batches of games we selected Alice and Bob together on a single score.
+
+In the [first run with exact expected feedback](four-beats/bell-pair.md), turn the picture afterwards so that Alice’s first direction is at 0° and her second is on the positive side. Her second direction was at 89.998°. Bob’s were at 44.988° and −44.996°. The population found the relative angles.
+
+How much can they discover just by winning and losing? With 262,144 simulated plays per team score, **120 of 256** inertial VSR runs finished within 0.01 percentage points of Tsirelson’s bound of 85.35534%. With exact feedback all 256 did. The same search without momentum did better on sampled feedback and about as well on exact feedback.
+
+Keep the angles from the exact runs and replace the entangled pair with an equal mixture of 00 and 11. Alice and Bob still see fair bits individually. Together their mean falls to **67.68%**. Let fresh populations learn on the mixture and they get back to 75%. What the population learned was how to use the correlations the simulator supplied.
+
+### Can they follow a turn they cannot see?
+
+After 96 generations we [turned Bob’s half of the simulated pair](four-beats/turn.md) by one degree per generation. After 90 turns we turned it back. We told neither player. At each step we scored yesterday’s settings on today’s pair, before the population got any new feedback.
+
+With 4,096 plays per team and a variation scale of 1.09°, **inertia cut the mean tracking error from 13.52° to 6.06°**. We measured how far the source had turned from the orientation best suited to each team’s four settings. The expected win rate rose from 84.04% to 84.96%. Inertia helped on all 256 paired runs at that setting. With larger variations the search without inertia scored slightly better.
+
+Here is the part I find interesting. Take two copies of the same population when the source has turned through 90°. Leave every measurement angle alone. In one copy reverse the direction of change the six parents pass on. The two copies play equally well now.
+
+Let the source keep turning and the original does better over the next ten affected decisions. Let the source turn back and the copy with the reversed tendencies does slightly better. **The same settings can be equally good today and differently prepared for tomorrow.** We made the intervention. Could the population learn when to preserve its direction and when to let it go?
 
 ### Which agreements survive learning?
 
@@ -413,6 +601,12 @@ The [complementarity proof](lean/Equus/Complementarity.lean) checks how the same
 | `tension_identity`, `tension_sphere` | The signed area completes the R-rule identity and turns the complementarity bound into an equality. |
 | `silent_products`, `next_beat` | With common positive retention, the 45° and 135° turns carry today’s tension into the next silent beat’s difference reading. |
 | `opposite_tensions` | Both rows of the tension table hold for every common positive retention. |
+| `silent_update`, `predict_silence` | The three readings predict their own evolution through any number of silent beats with common positive retention. |
+| `initial_readings`, `silent_agreement` | From rest, a unit nod and a unit wink give identical readings throughout the undamped silence. |
+| `common_nod`, `no_passive_predictor` | The same new nod gives two different exact readings. Even the entire silent sequence cannot always predict the effect of that nod. |
+| `fixed_chsh`, `classical_chsh` | Every fixed local plan has $S=2$ or $S=-2$. Mixing plans independently of the questions keeps $S$ between those limits. |
+| `win_formula`, `classical_win`, `attainable` | For four equally likely question pairs the greatest classical win probability is $3/4$. |
+| `proposed_chsh`, `proposed_win`, `no_local_table` | Using the two nod readings as proposed agreement probabilities gives $S=2\sqrt 2$ and a win probability of $p_+$. No local mixture realises that table. |
 | `r_rule_max`, `triangle_max` | The greatest scaled displacement is the R-rule gain and agrees with the value triangle. |
 | `gesture_values`, `reply_entry` | The three rows of the gesture table are exact. The half-threshold choice follows from the four-beat reply. |
 

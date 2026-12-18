@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 556" role="img" aria-labelledby="title desc">
+<title id="title">Does the timing of exploration matter?</title>
+<desc id="desc">Four original and twelve repeat searches. In fourteen of sixteen, learned rules produced more pairs with perfect predictions from all sixteen starting positions than randomly timed requests at the same count.</desc>
+<rect width="1060" height="556" fill="#fafbf9"/>
+<g font-family="system-ui, sans-serif">
+<text x="28" y="38" font-size="26" fill="#203346" font-weight="650" text-anchor="start">When does a fresh reply help?</text>
+<text x="28" y="67" font-size="17" fill="#203346" font-weight="400" text-anchor="start">Share of 512 duets in which both players predicted correctly from all 16 starting pairs after practice.</text>
+<circle cx="36" cy="98" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="52" y="103" font-size="16" fill="#006b62" font-weight="600" text-anchor="start">Learned timing</text>
+<circle cx="236" cy="98" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<text x="252" y="103" font-size="16" fill="#8050a5" font-weight="600" text-anchor="start">Same requests, shuffled times</text>
+<path d="M552 98L589 98" stroke="#203346" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="599" y="103" font-size="16" fill="#203346" font-weight="600" text-anchor="start">One in eight at random</text>
+<path d="M78 446.0L1030 446.0" stroke="#d2dcde" stroke-width="1" stroke-dasharray="none"/>
+<text x="65" y="451.0" font-size="15" fill="#203346" font-weight="400" text-anchor="end">50%</text>
+<path d="M78 392.5L1030 392.5" stroke="#d2dcde" stroke-width="1" stroke-dasharray="none"/>
+<text x="65" y="397.5" font-size="15" fill="#203346" font-weight="400" text-anchor="end">60%</text>
+<path d="M78 339.0L1030 339.0" stroke="#d2dcde" stroke-width="1" stroke-dasharray="none"/>
+<text x="65" y="344.0" font-size="15" fill="#203346" font-weight="400" text-anchor="end">70%</text>
+<path d="M78 285.5L1030 285.5" stroke="#d2dcde" stroke-width="1" stroke-dasharray="none"/>
+<text x="65" y="290.5" font-size="15" fill="#203346" font-weight="400" text-anchor="end">80%</text>
+<path d="M78 232.0L1030 232.0" stroke="#d2dcde" stroke-width="1" stroke-dasharray="none"/>
+<text x="65" y="237.0" font-size="15" fill="#203346" font-weight="400" text-anchor="end">90%</text>
+<path d="M78 178.5L1030 178.5" stroke="#d2dcde" stroke-width="1" stroke-dasharray="none"/>
+<text x="65" y="183.5" font-size="15" fill="#203346" font-weight="400" text-anchor="end">100%</text>
+<path d="M316 128L316 480" stroke="#afc0c6" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="197.0" y="149" font-size="16" fill="#203346" font-weight="600" text-anchor="middle">Initial searches</text>
+<path d="M81.0 311.21L313.0 311.21" stroke="#203346" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M103.75 335.24L111.75 330.01" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="103.75" cy="335.24" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="111.75" cy="330.01" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="107.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">1</text>
+<path d="M163.25 342.55L171.25 302.85" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="163.25" cy="342.55" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="171.25" cy="302.85" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="167.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">2</text>
+<path d="M222.75 340.46L230.75 256.87" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="222.75" cy="340.46" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="230.75" cy="256.87" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="226.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">3</text>
+<path d="M282.25 324.79L290.25 394.8" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="282.25" cy="324.79" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="290.25" cy="394.8" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="286.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">4</text>
+<text x="673.0" y="149" font-size="16" fill="#203346" font-weight="600" text-anchor="middle">Fresh searches and new duets</text>
+<path d="M319.0 313.29L1027.0 313.29" stroke="#203346" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M341.75 337.33L349.75 269.41" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="341.75" cy="337.33" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="349.75" cy="269.41" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="345.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">5</text>
+<path d="M401.25 335.24L409.25 227.61" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="401.25" cy="335.24" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="409.25" cy="227.61" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="405.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">6</text>
+<path d="M460.75 340.46L468.75 279.86" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="460.75" cy="340.46" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="468.75" cy="279.86" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="464.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">7</text>
+<path d="M520.25 415.7L528.25 286.13" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="520.25" cy="415.7" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="528.25" cy="286.13" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="524.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">8</text>
+<path d="M579.75 324.79L587.75 219.25" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="579.75" cy="324.79" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="587.75" cy="219.25" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="583.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">9</text>
+<path d="M639.25 324.79L647.25 263.14" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="639.25" cy="324.79" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="647.25" cy="263.14" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="643.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">10</text>
+<path d="M698.75 324.79L706.75 312.25" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="698.75" cy="324.79" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="706.75" cy="312.25" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="702.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">11</text>
+<path d="M758.25 326.88L766.25 424.06" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="758.25" cy="326.88" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="766.25" cy="424.06" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="762.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">12</text>
+<path d="M817.75 338.37L825.75 237.02" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="817.75" cy="338.37" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="825.75" cy="237.02" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="821.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">13</text>
+<path d="M877.25 370.77L885.25 245.38" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="877.25" cy="370.77" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="885.25" cy="245.38" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="881.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">14</text>
+<path d="M936.75 336.28L944.75 299.71" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="936.75" cy="336.28" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="944.75" cy="299.71" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="940.75" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">15</text>
+<path d="M996.25 369.72L1004.25 262.09" stroke="#a0afb6" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="996.25" cy="369.72" r="6" fill="#8050a5" stroke="#fafbf9"/>
+<circle cx="1004.25" cy="262.09" r="6" fill="#006b62" stroke="#fafbf9"/>
+<text x="1000.25" y="473" font-size="15" fill="#203346" font-weight="400" text-anchor="middle">16</text>
+<text x="553" y="506" font-size="16" fill="#203346" font-weight="550" text-anchor="middle">Pair of learned rules, in training order</text>
+<text x="28" y="538" font-size="15" fill="#203346" font-weight="400" text-anchor="start">Each note counted equally in training. Shuffling preserves each player’s number of requests in each duet.</text>
+</g>
+</svg>

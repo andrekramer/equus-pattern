@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc">
+<title id="title">Four local measurement settings found by inertial VSR</title>
+<desc id="desc">For display, put Alice’s first setting at the top. With more shots Alice’s second setting converges to 90 degrees and Bob’s two settings to plus and minus 45 degrees.</desc>
+<rect width="1080" height="480" fill="#fafbf9"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#203346">
+<text x="28" y="37" font-size="25" font-weight="650">Where did the four settings settle?</text>
+<text x="28" y="66">Inertial VSR after 96 generations · 256 runs per panel · Alice’s first setting aligned to 0° after training</text>
+<path d="M28 86H1052 M28 408H1052" stroke="#ccd7d9"/>
+<g transform="translate(150 256)" text-anchor="middle">
+<text y="-136" font-weight="650" font-size="19">32 shots</text>
+<circle r="86" fill="white" stroke="#cfd8db" stroke-width="1.5"/>
+<path d="M-86 0H86 M0 -86V86" stroke="#dfe6e8" stroke-dasharray="3 4"/>
+<path d="M0 0L0.000 -86.000" stroke="#006b66" stroke-width="3"><title>A0 median 0.0000°</title></path>
+<path d="M0.000 -90.000L0.000 -97.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(0.000 -112.000)" y="5" fill="#006b66" font-weight="650">A0</text>
+<path d="M0 0L76.315 -39.650A86 86 0 0 1 74.340 43.239Z" fill="#006b66" fill-opacity=".23"/>
+<path d="M0 0L86.000 -0.125" stroke="#006b66" stroke-width="3"><title>A1 median 89.9164°</title></path>
+<path d="M90.000 -0.000L97.000 -0.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(112.000 -0.000)" y="5" fill="#006b66" font-weight="650">A1</text>
+<path d="M0 0L31.396 -80.064A86 86 0 0 1 81.630 -27.064Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L59.141 -62.437" stroke="#7949a7" stroke-width="3"><title>B0 median 43.4473°</title></path>
+<path d="M63.640 -63.640L68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B0</text>
+<path d="M0 0L-80.713 -29.687A86 86 0 0 1 -35.658 -78.259Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L-60.135 -61.480" stroke="#7949a7" stroke-width="3"><title>B1 median -44.3661°</title></path>
+<path d="M-63.640 -63.640L-68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(-79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B1</text>
+<circle r="4" fill="#203346"/>
+<text y="129" font-weight="650" font-size="21">18.180°</text></g>
+<g transform="translate(410 256)" text-anchor="middle">
+<text y="-136" font-weight="650" font-size="19">4,096 shots</text>
+<circle r="86" fill="white" stroke="#cfd8db" stroke-width="1.5"/>
+<path d="M-86 0H86 M0 -86V86" stroke="#dfe6e8" stroke-dasharray="3 4"/>
+<path d="M0 0L-0.000 -86.000" stroke="#006b66" stroke-width="3"><title>A0 median -0.0000°</title></path>
+<path d="M0.000 -90.000L0.000 -97.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(0.000 -112.000)" y="5" fill="#006b66" font-weight="650">A0</text>
+<path d="M0 0L85.388 -10.245A86 86 0 0 1 85.121 12.267Z" fill="#006b66" fill-opacity=".23"/>
+<path d="M0 0L85.990 1.329" stroke="#006b66" stroke-width="3"><title>A1 median 90.8853°</title></path>
+<path d="M90.000 -0.000L97.000 -0.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(112.000 -0.000)" y="5" fill="#006b66" font-weight="650">A1</text>
+<path d="M0 0L54.141 -66.819A86 86 0 0 1 68.059 -52.574Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L61.437 -60.179" stroke="#7949a7" stroke-width="3"><title>B0 median 45.5927°</title></path>
+<path d="M63.640 -63.640L68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B0</text>
+<path d="M0 0L-67.043 -53.863A86 86 0 0 1 -52.555 -68.073Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L-60.072 -61.542" stroke="#7949a7" stroke-width="3"><title>B1 median -44.3073°</title></path>
+<path d="M-63.640 -63.640L-68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(-79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B1</text>
+<circle r="4" fill="#203346"/>
+<text y="129" font-weight="650" font-size="21">5.162°</text></g>
+<g transform="translate(670 256)" text-anchor="middle">
+<text y="-136" font-weight="650" font-size="19">262,144 shots</text>
+<circle r="86" fill="white" stroke="#cfd8db" stroke-width="1.5"/>
+<path d="M-86 0H86 M0 -86V86" stroke="#dfe6e8" stroke-dasharray="3 4"/>
+<path d="M0 0L-0.000 -86.000" stroke="#006b66" stroke-width="3"><title>A0 median -0.0000°</title></path>
+<path d="M0.000 -90.000L0.000 -97.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(0.000 -112.000)" y="5" fill="#006b66" font-weight="650">A0</text>
+<path d="M0 0L85.896 -4.232A86 86 0 0 1 85.900 4.145Z" fill="#006b66" fill-opacity=".23"/>
+<path d="M0 0L86.000 0.184" stroke="#006b66" stroke-width="3"><title>A1 median 90.1223°</title></path>
+<path d="M90.000 -0.000L97.000 -0.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(112.000 -0.000)" y="5" fill="#006b66" font-weight="650">A1</text>
+<path d="M0 0L58.380 -63.149A86 86 0 0 1 63.492 -58.007Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L60.966 -60.656" stroke="#7949a7" stroke-width="3"><title>B0 median 45.1463°</title></path>
+<path d="M63.640 -63.640L68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B0</text>
+<path d="M0 0L-63.372 -58.137A86 86 0 0 1 -58.148 -63.363Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L-60.810 -60.812" stroke="#7949a7" stroke-width="3"><title>B1 median -44.9992°</title></path>
+<path d="M-63.640 -63.640L-68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(-79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B1</text>
+<circle r="4" fill="#203346"/>
+<text y="129" font-weight="650" font-size="21">1.917°</text></g>
+<g transform="translate(930 256)" text-anchor="middle">
+<text y="-136" font-weight="650" font-size="19">Exact feedback</text>
+<circle r="86" fill="white" stroke="#cfd8db" stroke-width="1.5"/>
+<path d="M-86 0H86 M0 -86V86" stroke="#dfe6e8" stroke-dasharray="3 4"/>
+<path d="M0 0L-0.000 -86.000" stroke="#006b66" stroke-width="3"><title>A0 median -0.0000°</title></path>
+<path d="M0.000 -90.000L0.000 -97.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(0.000 -112.000)" y="5" fill="#006b66" font-weight="650">A0</text>
+<path d="M0 0L86.000 -0.021A86 86 0 0 1 86.000 0.020Z" fill="#006b66" fill-opacity=".23"/>
+<path d="M0 0L86.000 -0.000" stroke="#006b66" stroke-width="3"><title>A1 median 89.9998°</title></path>
+<path d="M90.000 -0.000L97.000 -0.000" stroke="#203346" stroke-width="2"/>
+<text transform="translate(112.000 -0.000)" y="5" fill="#006b66" font-weight="650">A1</text>
+<path d="M0 0L60.798 -60.825A86 86 0 0 1 60.825 -60.797Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L60.811 -60.812" stroke="#7949a7" stroke-width="3"><title>B0 median 44.9995°</title></path>
+<path d="M63.640 -63.640L68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B0</text>
+<path d="M0 0L-60.824 -60.798A86 86 0 0 1 -60.797 -60.825Z" fill="#7949a7" fill-opacity=".23"/>
+<path d="M0 0L-60.810 -60.813" stroke="#7949a7" stroke-width="3"><title>B1 median -44.9987°</title></path>
+<path d="M-63.640 -63.640L-68.589 -68.589" stroke="#203346" stroke-width="2"/>
+<text transform="translate(-79.196 -79.196)" y="5" fill="#7949a7" font-weight="650">B1</text>
+<circle r="4" fill="#203346"/>
+<text y="129" font-weight="650" font-size="21">0.010°</text></g>
+<text x="28" y="436">Lines show median angles. Shading covers the middle 90% of runs for each setting. Ticks mark the optimum.</text>
+<text x="28" y="461">Below each circle is the median of each team’s largest angular error.</text>
+</g>
+</svg>
