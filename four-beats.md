@@ -437,6 +437,32 @@ There is a second possibility. Several listeners pursuing different ends might e
 
 Perhaps your persistence could lead me to a question I would never have thought to ask.
 
+### What constitutes my continuation?
+
+What Alice sings can change what Bob sings back. We can still record both parts of the duet, beat by beat. We have taken for granted that the listener we call Alice on one beat is Alice on the next.
+
+Suppose I am Alice. At the bar line my Equus loop divides into two. Each copy inherits the whole population, including the teams sitting out, their tendencies and the rules for bringing them back. One copy sees a nod. The other sees a wink.
+
+You can tell me in advance exactly what both copies will see. **What should I expect to see on the other side of the bar line?** If I give the nod and the wink an equal chance, what justifies that choice?
+
+Now let the copies learn separately and merge again. Suppose the reunited listener inherits its leading team from the one that saw the nod and its rule for recalling old teams from the one that saw the wink. If my continuity lies partly in how I change, could both histories be mine?
+
+I see a possible connection with [Caroline L. Jones and Markus P. Müller’s Restriction A](https://arxiv.org/pdf/2402.08727#page=15). They ask whether, even with a complete description of an experiment, a theory supplies a joint probability distribution for what all the agents will observe. For a single agent the question becomes what I can expect to observe myself.
+
+In this thought experiment we could follow every copy. The open question is whether tracing what each copy inherits would also tell me what counts as *my* continuation.
+
+### When should we compare notes?
+
+Give the two copies one more cue. One has now seen a nod followed by a wink, the other a wink followed by a nod. If the two updates do not commute, the order can leave the copies with different tendencies. They could agree on exactly what happened to each of them and still be ready to answer the next nod differently.
+
+The [CAP theorem](https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf#page=3) offers an analogy. Suppose two replicas of a shared register lose contact indefinitely. If both must keep answering requests, a write can finish on one side before a read begins on the other. How could the second replica guarantee it returns the new value?
+
+In the duet we might choose to keep the listeners apart. If they compare notes after every beat, an early success might persuade both to explore the same few phrases. Leave them apart too long and each might spend the whole rehearsal making a mistake the other has already learnt to avoid.
+
+**Could the listeners learn when to seek consistency and when to preserve a partition?**
+
+We could use inertial VSR to learn a rule for when to share a promising reply. Let other pairs share after every beat, at fixed intervals or only at the end. After the same number of beats of practice, which pairs best predict the replies to fresh phrases?
+
 ## A question for 2027
 
 **Could what looks like memory in the smaller space be geometry in the larger one?**
@@ -616,3 +642,21 @@ After the [first-time setup](lean/README.md#check-the-general-memory-theorem), r
 cd lean
 lake build Equus
 ```
+
+## Whose question is it?
+
+I started with a nod and a wink. Could a listener remember, four beats later, when to come in?
+
+What surprises me is how often a decision we made on the listener’s behalf came back to us as a question. We chose the angles. Could the listener find them? We kept the past winners. Could the population decide for itself which losing teams were worth keeping? We gave the players a reason to try a different note. Could they find a reason of their own?
+
+In the [memory theorem](lean/README.md#the-theorem) we knew in advance which questions the listener might have to answer. That let us put a price on remembering enough to answer them.
+
+I keep coming back to [beat 72](four-beats/curiosity.md#a-question-bob-had-reason-to-ask). Bob had just predicted Alice correctly. His usual next note was 2. He sang 0.
+
+*What would Alice sing if I tried 0?*
+
+I can put that question into words for Bob. I wonder how much of it I have put there myself.
+
+We set out to see whether curiosity could emerge in a learner. What strikes me now is how much curiosity a few notes and a handful of rules have stirred in us.
+
+**What would it take for one of our questions to become the learner’s own?**

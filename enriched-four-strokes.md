@@ -1,0 +1,213 @@
+# The enriched four strokes
+
+*Work in progress · 18 December 2026*
+
+**Sense → Lift → Retain → Squeeze**
+
+A nod means come in. A wink means wait. Give me the cue a bar early and I have to keep something of it until my turn. Now change the order of the four beats. The rule I learnt yesterday starts losing me points. Should I throw it away?
+
+In the [original Equus essay](equus-pattern-post.txt) I asked what a learner could carry from one encounter to the next. [Four beats and two turns](four-beats.md) left me with a second question. **Can the learner discover which ways of responding are worth carrying through a spell when they are losing?**
+
+There are two kinds of memory here. A listener can remember a gesture. A population can remember a way of listening.
+
+## The four strokes, provisionally
+
+1. **Sense.** Compare what arrived with what you expected. Notice when a way of responding that used to work begins to fail.
+2. **Lift.** Let several transformations interpret the encounter. They may agree about what to do now and differ about what to do next.
+3. **Retain.** Carry forward the states and tendencies that may matter later. Keep some alternatives available even when they lose. The rules for keeping them and bringing them back can themselves be learned.
+4. **Squeeze.** Make one prediction or take one action. The other possibilities can survive the choice. What you do may change what you encounter next.
+
+## One possible update
+
+In the original example a single tracker kept a position, a running direction of correction and an estimate of the size of recent corrections. Here a tracker like that could be one member of a population. Deciding which trackers get another turn becomes part of the update.
+
+My shorthand for the widths of the four strokes is now
+
+$$
+N \longrightarrow M \longrightarrow D \longrightarrow N.
+$$
+
+I have used the same number of channels in and out for convenience. The temporary workspace has $M$ real coordinates, so a complex number takes two places. With one real coordinate for each subset of $N$ features we would have $M=2^N$.
+
+The record that has to survive has $D$ real coordinates. If it consists entirely of $K$ pairs of position and tendency then $D=2K$. Taking $K=N$ gives the familiar $2N$. We have to count any other state we carry too.
+
+### Sense
+
+Suppose a listener receives a reading $x_t$ and a payoff $r_t$ for its previous choice. Two differences it might use are
+
+$$
+e_t=x_t-\hat{x}_t,\qquad \Delta r_t=r_t-r_{t-1}.
+$$
+
+The first asks how far the reading missed the forecast. The second asks whether we are doing better or worse. A fall in payoff alone cannot tell us whether an old arrangement has returned.
+
+### Lift
+
+Give the listener a population $\mathcal P_t$ of $P$ candidates. For candidate $i$ keep parameters $\theta_{i,t}$, a direction of variation $v_{i,t}$, a working state $s_{i,t}$ and a record $h_{i,t}$. The record might include its best and latest payoffs and whether it is sitting out.
+
+$$
+\begin{aligned}
+\mathcal P_t &= \big((\theta_{i,t},v_{i,t},s_{i,t},h_{i,t})\big)_{i=1}^{P},\\
+z_{i,t} &= \Phi_{\theta_{i,t}}(s_{i,t},x_t,e_t),\qquad i\in I_t .
+\end{aligned}
+$$
+
+Here $I_t$ indexes the active candidates. Gather their proposals into a temporary workspace $Z_t$. A proposal might contain a new state and a forecast. A candidate sitting out can survive without making a proposal.
+
+### Retain
+
+One possible way to vary a parent is to give its offspring some of the parent's direction of change and a random contribution $\xi$.
+
+$$
+v'=\beta v+\sigma\xi,\qquad \theta'=\theta+\eta v'.
+$$
+
+Here $v$ is the velocity of the search over transformations. A rotating pair inside $s$ can still carry a gesture through the silence when $\beta=0$. These are two different places to put inertia.
+
+Write the population update as
+
+$$
+\mathcal P_{t+1}=\mathcal R_\omega
+(\mathcal P_t,Z_t,r_t,\Delta r_t,\xi_t).
+$$
+
+The rule has to decide who stays, who varies and who leads next. In a population with a fixed number of places, keeping an inactive candidate costs an opportunity to try something new.
+
+The parameter $\omega$ gives us a second timescale of learning. Across practice duets we can vary the rule itself and score each version by what its chosen leaders earn on subsequent batches. Then freeze $\omega$ and try it on fresh populations. The rule stays fixed while the membership changes.
+
+### Squeeze
+
+A leader can speak for the population. Another possible forecast is a weighted mean,
+
+$$
+\hat{x}_{t+1}=\sum_i w_{i,t+1} f_{\theta_{i,t+1}}(s_{i,t+1}),
+\qquad w_{i,t+1}\geq 0,\qquad \sum_i w_{i,t+1}=1.
+$$
+
+Giving one member all the weight selects its forecast. A rule $a_t=\pi(\mathcal P_{t+1})$ can turn the population’s judgement into an action, such as entering or waiting. The partner may respond differently to each. We keep the forecast and the current payoff for the next comparison.
+
+These equations describe one candidate mechanism. The memory budget includes the surviving parameters, velocities, records and any saved feedback as well as the working states. A fixed rule also has an implementation cost. Counting the output channels alone tells us little about either cost.
+
+## What did the population learn?
+
+In the [retention experiment](four-beats/retention.md) we asked the population to make two decisions. Which teams should it keep? When should it recall one? We also supplied nine adjustable weights and the information they could use. Four independent searches learnt rules that favoured keeping a formerly successful team when it lost its place and responded differently from the new leader. A sudden fall in the leader’s payoff could bring a resting team back.
+
+After the original order of the beats returned without warning, the population had one batch of feedback before the next choice of leader.
+
+| Method | Correct on fresh choices after that batch |
+|---|---:|
+| Inertial variation, selection and retention (VSR) | 68.12% |
+| Six previous winners kept separately | 89.78% |
+| Learned retention and recall within 24 places | 93.51% |
+| Same idle places and recall times, occupants chosen by lottery | 47.68% |
+
+Of the 353 teams recalled to lead, 207 had never led before. The lottery suggests that *who* survived mattered. Over the first 24 selections the learned rule and the fixed archive performed about equally well. The learned rule cost some accuracy on the first encounter with the changed order. We have tested only two recurring orders.
+
+That is evidence for a candidate learning mechanism in this task. It leaves open how much we owe to search momentum, which forms of representation are worth keeping and whether the rule transfers to unfamiliar changes.
+
+## How much of today will tomorrow need?
+
+Here is a narrower question we can answer exactly. Stop learning. Let a state evolve through silence under a known linear rule. The only thing we hear is a linear reading of that state.
+
+$$
+s_{k+1}=F s_k,\qquad y_k=C s_k,\qquad
+s_0\in\mathbb R^n,\quad F\in\mathbb R^{n\times n},\quad C\in\mathbb R^{c\times n}.
+$$
+
+Take a positive horizon $H$. Give me the **whole** initial state to examine once. I can save a continuous record of it in $m$ real coordinates. After I have saved it, you choose a beat $0\leq k<H$ and one of the $c$ output channels. I must give the sign of that reading from the record, the beat and the channel. Either answer is allowed at zero. The decoder can be arbitrary. I must succeed for every real initial state.
+
+Since $y_k=CF^k s_0$, each possible question selects one row of the [finite-horizon observability matrix](https://ee263.stanford.edu/archive/263lectures_slides.pdf#page=242).
+
+$$
+\mathcal O_H =
+\begin{pmatrix}
+C\\
+CF\\
+CF^2\\
+\vdots\\
+CF^{H-1}
+\end{pmatrix}.
+$$
+
+**The minimum number of continuous real coordinates for this record is**
+
+$$
+\boxed{D_{\min}=\operatorname{rank}(\mathcal O_H).}
+$$
+
+The usual observability question asks whether the readings determine the initial state. Here we start with the state and ask how much we can forget while preserving every allowed decision.
+
+For sufficiency, keep the scores of a basis of independent rows. Every requested score is a linear combination of those scores. Necessity is the [Equus memory theorem](lean/README.md#the-theorem) applied to this particular list of questions. Even if we only owe one sign, and the continuous encoder is nonlinear, fewer coordinates cannot handle every possible later choice.
+
+### A quarter turn
+
+Take one pair $(q,p)$, turn it by a quarter turn on each beat and read only the first coordinate.
+
+$$
+F=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+C=\begin{pmatrix}1&0\end{pmatrix},\qquad
+\mathcal O_2=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
+Today I hear $q$. Tomorrow I hear $-p$. If you only ever ask about today, one real coordinate suffices. If you can ask about either beat, I need two. A third beat gives me $-q$ and a fourth gives me $p$. Neither adds a new independent question.
+
+What if I only hear today’s reading when I make the record? The states $(0,1)$ and $(0,-1)$ sound identical now. Tomorrow they require opposite answers. No amount of storage can supply the missing observation.
+
+In general, today’s reading alone suffices exactly when every difference hidden today stays hidden throughout the horizon,
+
+$$
+Cd=0 \quad\Longrightarrow\quad CF^k d=0
+\quad\text{for every }0\leq k<H.
+$$
+
+If this fails, $d$ and $-d$ give the same reading today and strictly opposite signs on some later channel. If it holds, every pair with the same reading today has the same readings throughout the horizon.
+
+### What Lean checks
+
+The [proof](lean/Equus/Observability.lean) starts with a recurrence and a decoder that receives a beat and a channel separately.
+
+| Theorem in `Equus.Observability` | What it establishes |
+|---|---|
+| `matrix_reading` | The corresponding row of the stacked matrix evaluates to the reading obtained by stepping the recurrence. |
+| `memory` | An exact continuous record of size $m$ exists if and only if $\operatorname{rank}(\mathcal O_H)\leq m$. |
+| `rank_mono` | Allowing more beats cannot reduce the minimum. |
+| `current_reading_iff` | The condition above is necessary and sufficient for a decoder given only the current reading. |
+| `one_beat`, `two_or_more` | The quarter-turn example costs one coordinate for the present and two for any horizon of at least two beats. |
+
+After the [Lean setup](lean/README.md#check-the-general-memory-theorem), run `lake build Equus` from the `lean` directory.
+
+This gives *Retain* a precise job in the linear example. Two states can share a record if their difference lies in $\ker\mathcal O_H$. For the quarter turn, throwing away the tendency is safe for one beat and loses a possible answer as soon as we include the next.
+
+The proof measures the record needed for a known family of sign questions. It gives no bound on the cost of discovering $F$ or $C$, learning a retention policy or running a population. That brings us back to the duet.
+
+**If the listener has to decide what to keep before it knows how the duet will change, which differences can it afford to forget?**
+
+## Future experiments with layers and nested loops
+
+### One observer and a physical environment
+
+Go back to the pendulum in the [original essay](equus-pattern-post.txt). Start with a single Equus loop watching a simulated pendulum. On each tick the observer sees the position of the bob, checks its last forecast and predicts the next position. We give it neither the velocity nor the length of the pendulum.
+
+This is our base case. The forecast from **Squeeze** comes back into **Sense** on the next tick. The pendulum swings independently of the forecast. The observer’s loop closes even when the other side of the encounter has nothing to learn.
+
+Let the bob pass through the middle going left on one occasion and right on another. Give the observer the same reading at the crossing, first with its memory intact and then with it cleared. Can it tell which way the bob will go? In the theorem we gave the encoder the whole initial state. Here the observer has to pick up the missing tendency from successive glimpses.
+
+### What passes between layers?
+
+Let the **Squeeze** of one layer supply the **Sense** of the next. The first could estimate the motion from successive positions. The second could use those estimates to predict where the bob will be several ticks ahead. Try passing position alone, then position and estimated tendency. Finally, let the population learn which two numbers to pass.
+
+The second layer may have a memory of its own. If it receives every position it might recover the tendency for itself. What happens if we sample a steady swing every half period, starting at the middle? Now every position it receives is zero. Could the first layer, still watching every tick, pass on what the second would otherwise miss?
+
+### What makes a loop nested?
+
+Now let a slower loop observe the fast tracker. Every few ticks it receives a summary of the tracker’s recent errors and the disagreement among its candidates. It keeps its own record, predicts whether the tracker will recover and can ask it to recall a resting candidate. The consequences of that choice come back to the slower loop in the next batch of errors.
+
+In the [retention experiment](four-beats/retention.md) a rule learnt across practice duets could already bring a resting team back when the leader stumbled. What would we gain by giving the rule its own memory of how earlier interventions turned out? Could inertial VSR learn when to intervene and when to leave the tracker alone?
+
+Use the small-angle model. Change the length of the pendulum without warning, then change it back. On other trials give it a single push. Both can spoil a forecast. In this model the push leaves the period alone and the change of length alters it.
+
+Give all three arrangements the same stream of positions and the same total allowance for memory and computation. Compare their errors at the same forecast horizon on fresh trials after each disturbance and on the return to the old length. Let the outer loop watch with its influence on the tracker disconnected. Then give it the same number of interventions as in the original run, at shuffled times. Does it matter *when* it steps in?
+
+Finally, let the observer give the bob a small push of its own. One of its choices can now change what it will see next. We can try that step before replacing the pendulum with another learner.
+
+**Can an observer learn when the world has changed enough to change how it learns?**
