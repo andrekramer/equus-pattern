@@ -182,6 +182,74 @@ The proof measures the record needed for a known family of sign questions. It gi
 
 **If the listener has to decide what to keep before it knows how the duet will change, which differences can it afford to forget?**
 
+## What can a finite observer afford to forget?
+
+### Dimensions, bits and population slots
+
+Take the same quarter turn. This time I can add one unit to the position after the turn. You see the whole pair $(q,p)$ once and must save a single record before I tell you which question to answer.
+
+$$
+y_0=q,\qquad y_1=-p+u,\qquad u\in\{0,1\}.
+$$
+
+I can ask for the sign of the position now, or for its sign after the turn. If I ask about the turn I tell you $u$. You get no further reading. As before, either answer will do at zero.
+
+Try $p=1/2$ and $p=3/2$ with the same positive $q$. Both positions start positive and go negative on the passive turn. A nudge sends the first to $1/2$ and the second to $-1/2$. A record of the two passive signs has already lost the difference.
+
+| Questions the record must cover | Minimum continuous real coordinates | Minimum distinct records in a finite code | Minimum fixed-length bits |
+|---|---:|---:|---:|
+| Now | 1 | 2 | 1 |
+| Now or after the passive turn | 2 | 4 | 2 |
+| Now or after the turn with either choice of $u$ | 2 | 6 | 3 |
+
+**Dimensions.** Require the saved real coordinates to vary continuously with the initial pair. Keeping $(q,p)$ answers every question. Even with the nudge available I can still ask the two old questions. The earlier lower bound therefore still applies. This argument works even though the unit offset makes the new score affine.
+
+**Bits.** Now allow any encoder into a fixed-length binary word, including one that jumps at a threshold. There are two strict signs of $q$. For each, try $p<0$, $0<p<1$ and $p>1$. The pairs of later signs, with $u=0$ first and $u=1$ second, are $(+,+)$, $(-,+)$ and $(-,-)$. All six combinations must be distinguished. Six records also suffice. Keep the sign of $q$ and count how many of the thresholds $0,1$ lie strictly below $p$. A later sign is negative if the chosen threshold was counted and positive otherwise. This assigns a permitted answer at a tie. Two bits give us four records and three give us eight.
+
+**Population slots.** In the duet, a slot holds a candidate that might play again. We have to say how its parameters, velocity, working state and scores are represented before we can put a price in bits on that slot. The 24 places in the experiment describe a limit on membership. They tell us neither the minimum number of places needed nor the memory cost of the whole learner.
+
+The [Lean proof](lean/Equus/InterventionMemory.lean) checks the table in `Equus.InterventionMemory.quarter_turn`. In the proof, $k$ counts the allowed offsets. The rows use $k=0$ (present only), $k=1$ (offset zero) and $k=2$ (offset zero or one). Run `lake build Equus` from `lean` to check both encoding models.
+
+Here **the option to intervene costs one more bit and no more continuous dimensions**. Timing matters. If I withhold the value of $u$ even when you answer, $p=1/2$ forces opposite replies from the same initial state. Even perfect memory cannot tell you which intervention I chose. The same file checks this case in `hidden_offset`.
+
+## A plan for 2027
+
+**Can a finite observer learn what it can afford to forget before it knows what it will need to remember?**
+
+[Müller](https://link.springer.com/article/10.1007/s10701-026-00913-1) asks what I should expect to experience next. His bit model keeps adding to the history. He also asks what might survive in a model that allows forgetting, provided the observer retains enough evidence for the world it has come to expect. I would like to try a small version of that question. Can the listener keep a regularity of its history, discard the history itself and still recognise when the regularity returns?
+
+### 1. What does it cost to keep two possibilities open?
+
+Start with two known linear regimes on the same state space. Suppose the observer can examine the whole initial state and the decoder will be told which regime governed the interval. Write $O_A$ and $O_B$ for their finite-horizon observability matrices. If we already keep the scores $O_A s_0$, how many extra continuous coordinates must we save while we still have $s_0$?
+
+$$
+\Delta D =
+\operatorname{rank}\begin{pmatrix}O_A\\O_B\end{pmatrix}
+-\operatorname{rank}(O_A).
+$$
+
+This follows from the existing [supplement theorem](lean/Equus/ChangingQuestions.lean) (`canSupplement_iff`). If every row of $O_B$ is a linear combination of rows of $O_A$, the extra cost is zero. The intervention example shows why I would still check the bit count.
+
+Next, allow a switch during the interval. The order can matter. A turn under $A$ followed by one under $B$ gives $F_B F_A s_0$. Use [switched linear systems theory](https://www.sciencedirect.com/science/article/pii/S0005109816303259) to write down the questions for the permitted sequences. Check the resulting memory bound in Lean when the decoder knows the sequence. Then hide the sequence and let the observer make measurements or act. Use [observation and forgetting](lean/Equus/Observation.lean) to ask whether a missed distinction was ever available to keep.
+
+### 2. Does learned retention help with unfamiliar changes?
+
+The four [retention rules](four-beats/retention-rules.json) learnt on two orders of the beats, A and B. Keep their weights frozen. Test a third order, a return to a familiar one and a separate task with gradual drift. How quickly does each population recover? How much does it lose by making room for old candidates when the change is new?
+
+Compare learned retention with ordinary inertial VSR, the fixed archive, a small Bayesian mixture of predictors and a version that gives shorter descriptions more prior weight. Specify the finite model list and the code used for those descriptions. Count stored bits at a stated precision, including parameters, velocities, dormant candidates, records and learned rule weights. Report slots, fixed implementation costs, training effort and computation per step separately. Give each method the same observations and the same storage budget in bits. Report the original six-winner archive separately if its extra places take it over budget.
+
+Measure the first choice after feedback, cumulative errors over the first 24 choices and performance over the whole run on fresh trials. The duet gave us a reason to keep these measures separate. The learned rules averaged 3.72 percentage points more than the archive after one batch on the return to A, but only 0.08 points on average over the first 24 selections. We also paid for it in accuracy on the first encounter with B.
+
+Move on to the [pendulum](#one-observer-and-a-physical-environment), first watching it and then allowing the observer to push it. For the active trials match the starting conditions, disturbances and cost of acting. Each observer can then bring about a different stream of readings.
+
+### 3. What could we report?
+
+Aim for a short open paper, the Lean checks and a reproducible benchmark small enough to run on a laptop. Compare with [predictive rate-distortion](https://arxiv.org/abs/1412.2859) when we allow errors. Report where a simple archive does as well, where the cost of retaining alternatives outweighs the benefit and which results survive a change of task.
+
+[Müller’s Algorithmic Idealism](https://mpmueller.net/aid/), [QBism](https://arxiv.org/abs/1311.5253) and [relational quantum mechanics](https://arxiv.org/abs/quant-ph/9609002) offer different questions about prediction, action and the observer. Our experiments concern a candidate learning mechanism in classical simulations. They cannot decide between interpretations of quantum mechanics.
+
+Once we understand one observer, let two observers act on the same pendulum. What can each predict from its own record when the other can also give it a push? For layers and nested loops I would also compare the information available to a loop with the observer windows and policies proposed in [Recursive Trace Logic](https://traceinstitute.org/research/). Whether the two descriptions pick out the same distinctions is an open question.
+
 ## Future experiments with layers and nested loops
 
 ### One observer and a physical environment
