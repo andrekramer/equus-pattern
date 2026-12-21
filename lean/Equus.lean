@@ -3,11 +3,13 @@ import Equus.ChangingQuestions
 import Equus.Observation
 import Equus.Observability
 import Equus.InterventionMemory
+import Equus.GeometricAllowance
 import Equus.Advaita
 import Equus.TwoListeners
 import Equus.ResponseTriangle
 import Equus.FourBeats
 import Equus.Complementarity
+import Equus.OrientedDifference
 import Equus.Intervention
 import Equus.CHSH
 import Equus.TurnIdentification

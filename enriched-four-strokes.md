@@ -232,6 +232,102 @@ This follows from the existing [supplement theorem](lean/Equus/ChangingQuestions
 
 Next, allow a switch during the interval. The order can matter. A turn under $A$ followed by one under $B$ gives $F_B F_A s_0$. Use [switched linear systems theory](https://www.sciencedirect.com/science/article/pii/S0005109816303259) to write down the questions for the permitted sequences. Check the resulting memory bound in Lean when the decoder knows the sequence. Then hide the sequence and let the observer make measurements or act. Use [observation and forgetting](lean/Equus/Observation.lean) to ask whether a missed distinction was ever available to keep.
 
+#### What would it cost to notice the other light?
+
+In [The Cost of a Difference](The-Cost-of-a-Difference.md) I can be wrong about when the next flash is due. I can also be wrong about how many lights I am watching. I would try these separately.
+
+**A missing flash.** At one place in a learnt rhythm let $p$ be my forecast of a flash. Score it against what arrives *before* I turn the hand. Give the observer an isolated missed flash, then on separate trials a lasting change of rhythm. How quickly does it recover from each? What does a readiness to revise cost on clear nights?
+
+The essay suggests a variation on the R-rule. In the [tensor geometry paper](https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) the price of sharing a binary label at three sites is half their triangle’s perimeter. On the essay’s unit baseline, fixing the extra price at $\epsilon>0$ gives an ellipse with foci at the two ends. Its horizontal and vertical semiaxes are $a=1/2+\epsilon$ and $b=\sqrt{\epsilon(1+\epsilon)}$. I would scale the allowed height $y_{\max}(p)$ to match the original gain at $p=1/2$. The ellipse then gives
+
+$$
+\tilde p=\frac{p+\epsilon}{1+2\epsilon},\qquad
+g_\epsilon(p)=\frac{y_{\max}(p)}{2b}
+=\frac12\sqrt{1-\frac{(p-1/2)^2}{a^2}}
+=\sqrt{\tilde p(1-\tilde p)}.
+$$
+
+We can check the allowance directly. For $0\leq p\leq1$, at height $y_{\max}(p)$ the distances to the two ends are $\epsilon+\tilde p$ and $\epsilon+1-\tilde p$. Their sum is $1+2\epsilon$, so the extra half-perimeter is exactly $\epsilon$. Go any higher and both distances increase. This works all the way to the ends of the baseline.
+
+**Can I revise a certainty?** Suppose I am certain the light will flash. It stays dark. With the original R-rule, $g_0(1)=0$ and my hand never moves. The same difficulty arises if I am certain of darkness and the light flashes.
+
+The proposed scaling keeps $g_\epsilon(1/2)=1/2$. At the two ends it gives
+
+$$
+g_\epsilon(0)=g_\epsilon(1)
+=\frac{\sqrt{\epsilon(1+\epsilon)}}{1+2\epsilon}>0.
+$$
+
+I draw $p$ towards half **only when computing the gain**. I still compare the incoming impression $\alpha$ with the expectation $\theta$ that made the forecast $p=\cos^2\theta$. One turn gives
+
+$$
+\theta'=\theta+\eta\,g_\epsilon(p)\sin(\alpha-\theta),
+\qquad p'=\cos^2\theta'.
+$$
+
+Start at $\theta=0$ or $\pi/2$. For $\epsilon>0$ and $0<\eta\leq1$, any different impression $\alpha\in[0,\pi/2]$ takes the forecast **strictly inside the interval** in one turn, $0<p'<1$. If the impression agrees, the hand stays still. I can be certain when I make the forecast and still be able to revise it when the next observation arrives.
+
+The [Lean proof](lean/Equus/GeometricAllowance.lean) starts from the extra half-perimeter in the essay. In `Equus.GeometricAllowance`, `affordable_iff` checks the exact budget, `normalized_height` and `geometric_update` connect it to the turn, and `original_stuck`, `agreement` and `revises_certainty` check what happens at certainty. Run `lake build Equus` from `lean` to check the proofs.
+
+Using this geometric allowance to set the gain is a modelling choice. The proof gives no conversion between geometric price, stored bits and prediction errors. Whether the change improves forecasts is a separate question.
+
+Compare $g_\epsilon$ with the original $g_0(p)=\sqrt{p(1-p)}$ and a simpler floor $\max\{g_0(p),g_\epsilon(0)\}$ at the same learning rate. Start some trials exactly certain and others nearly certain. Compare squared forecast errors through the change and over the whole run. Does the shape of the curve help beyond letting a stuck hand move?
+
+**A second light.** On each trial choose with equal probability between two histories with identical flash times and at least two flashes. In one every flash comes from the left. In the other the flashes alternate left and right, starting on the left. Once the lights go out I sometimes ask whether the bearing changed. A perfect clock cannot answer. Compare an observer given only times, one that saw the bearings and discarded them, and one that kept a single flag for a flash on the right.
+
+Before the first flash, let the observer pay $c$ points to keep the flag for that trial, with $0<c<1/2$. Otherwise only timing survives. Ask the question independently with probability $f$ and charge one point for a wrong answer. Without the flag the best guess is wrong half the time when asked. With it the answer is certain. The expected saving after paying for the bit is $f/2-c$. **Can inertial VSR learn when that bit earns its keep?** Vary $f$ across the break-even point $f=2c$ without announcing the change. Compare the learner’s total cost with always keeping the flag and always discarding it. We supply the flag and the possible question. Discovering that bearing is worth attending to in the first place would be a further experiment.
+
+#### Can two learners be equally certain yet retain different ways of being persuaded otherwise?
+
+Reading [Pusey, Barrett and Rudolph](https://arxiv.org/abs/1111.3328) left me with two questions. What does an observer need to keep to predict the experiments I let it perform? What distinctions must survive in the system it is trying to predict? Here I can try both questions on the two classical rotors in [Four Beats](four-beats.md#where-the-r-rule-enters).
+
+**What the gain leaves out.** Let $a,b$ be the two complex scores, with $T=|a|^2+|b|^2>0$. I keep the first share $p$ and the oriented difference $z$ together.
+
+$$
+p=\frac{|a|^2}{T},\qquad
+z=\frac{a\overline b}{T}=\sqrt{p(1-p)}\,e^{i\phi}.
+$$
+
+Here $\phi$ is the argument of $a\overline b$ when the product is nonzero. The original R-rule uses $\lambda=\eta|z|$. Call the second reading $d=|a-b|^2/(2T)$. With the two turns of the duet, equal positive retention and no new gesture, we get
+
+$$
+d_t=\tfrac12-\operatorname{Re}z_t,\qquad
+d_{t+1}=\tfrac12-\operatorname{Im}z_t.
+$$
+
+For example, take $a=2$ and $b=i$ or $-i$. In both cases $p=0.8$, $|z|=0.4$ and $d_t=0.5$. The next readings are $0.9$ and $0.1$. The sign of the tension, $-\operatorname{Im}z$, mattered one beat later.
+
+**What happens at certainty?** The pair $(p,z)$ fits into a matrix whose determinant is easy to check.
+
+$$
+M(p,z)=\begin{pmatrix}p&z\\ \overline z&1-p\end{pmatrix},
+\qquad \det M=p(1-p)-|z|^2.
+$$
+
+Since $|z|^2=p(1-p)$, the determinant is zero for every relative phase. At $p=0$ or $1$, $z$ vanishes. No orientation survives in it.
+
+Could I put the modified gain $g_\epsilon(p)$ in place of $|z|$ and keep the same diagonal? For $\epsilon>0$ the determinant becomes
+
+$$
+\det M\bigl(p,g_\epsilon(p)e^{i\phi}\bigr)
+=-\frac{\epsilon(1+\epsilon)(2p-1)^2}{(1+2\epsilon)^2}.
+$$
+
+It is zero at $p=1/2$ and strictly negative everywhere else in $[0,1]$. A positive semidefinite matrix cannot have a negative determinant. That gives me a reason to use $g_\epsilon$ to set the size of a revision while leaving $z$ to describe the present distinction.
+
+**Where could a difference survive?** Start two copies of the duet from rest with retention $\rho=1/\sqrt2$. Play opposite phrases. Both end with $p=1$ and $z=0$. Now give each the same gesture $+1/2$.
+
+| Phrase | Scores $(a,b)$ before the gesture | Scores after it | New $p$ |
+|---|---|---|---:|
+| $(-1,-1/2,0,1/4)$ | $((1-i)/2,0)$ | $(1,1/2)$ | $4/5$ |
+| $(1,1/2,0,-1/4)$ | $((-1+i)/2,0)$ | $(0,1/2)$ | $0$ |
+
+The first rotor kept a sign that the matrix discarded. The incoming gesture gave that sign a reference. If I had saved only the matrix I would have had to give the same prediction in both cases.
+
+The [Lean proof](lean/Equus/OrientedDifference.lean) checks the determinant, the failed substitution and the two readings in silence. The theorem `equally_certain` follows both phrases through the existing Four Beats update. Both copies use the same fixed rotor rule. The difference comes from the states they retained. The scalar R-rule above, given the same expectation, impression and parameters, would make the same turn in both cases.
+
+The question for 2027 is whether a population can learn to keep such a difference. Give two learners the same storage budget. Train one to predict only during silence and the other sometimes to predict the effect of a fresh gesture. Test both on new pairs of histories with identical $(p,z)$. Can either predict which history will lead to the larger revision when the same gesture arrives? This is a question about learning. I make no claim about quantum mechanics.
+
 ### 2. Does learned retention help with unfamiliar changes?
 
 The four [retention rules](four-beats/retention-rules.json) learnt on two orders of the beats, A and B. Keep their weights frozen. Test a third order, a return to a familiar one and a separate task with gradual drift. How quickly does each population recover? How much does it lose by making room for old candidates when the change is new?
