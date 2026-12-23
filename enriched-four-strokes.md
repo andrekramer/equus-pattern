@@ -375,3 +375,63 @@ Give all three arrangements the same stream of positions and the same total allo
 Finally, let the observer give the bob a small push of its own. One of its choices can now change what it will see next. We can try that step before replacing the pendulum with another learner.
 
 **Can an observer learn when the world has changed enough to change how it learns?**
+
+## Two ideas from the Hypercube of Opposites
+
+I would like to bring two ideas from the earlier hypercube work into the 2027 experiments. How can a learner try a change without losing a reply it can already rely on? How can it keep a reply alive when each of the processes carrying it would fade away on its own?
+
+### Can a useful mutation get a hearing?
+
+One use for the larger workspace $M$ is redundancy. I can make several copies of a transformation and allow them to vary independently. Let three copies forecast whether the light will flash. Two still give the old answer. A small change in the third makes it disagree. If the majority speaks for the observer, a mistake by the third copy does no harm to this reply.
+
+But suppose the third copy is the only one to get it right. **The same vote that protects me from a mistake can hide a discovery.**
+
+Keep each forecast until the observation arrives. Score each copy against what actually happened, including the one I overruled. Could inertial VSR select a useful mutation and let it spread while the other copies carry on doing their job? Count any forecasts, scores and changed transformations carried into the next tick against the memory budget $D$.
+
+A majority can be wrong too. Try independent errors in several copies, then give them all the same error. Compare majority voting alone, voting with selection on the individual forecasts, and spending the same space on different transformations from the start. Count the previously correct replies we lose and the time it takes a better reply to reach the output after the rhythm changes.
+
+### Can two fading signals keep each other alive?
+
+Take the active impression $A$ and the normative expectation $N$ from [The Cost of a Difference](The-Cost-of-a-Difference.md), an unpublished draft for 2027. Here $N$ means what I have learnt to expect. Suppose that in silence each signal loses a quarter of its value on every tick. For this first example I give them the same rate of decay. Now let each pass a quarter of its present value to the other.
+
+$$
+A_{t+1}=\tfrac34 A_t+\tfrac14 N_t,\qquad
+N_{t+1}=\tfrac14 A_t+\tfrac34 N_t.
+$$
+
+Each process is dissipative in isolation. Once they reinforce each other, adding and subtracting the two equations gives
+
+$$
+A_{t+1}+N_{t+1}=A_t+N_t,\qquad
+A_{t+1}-N_{t+1}=\tfrac12(A_t-N_t).
+$$
+
+Let the two signals run for $n$ ticks without another observation. With both links cut, each becomes $(3/4)^n$ times its original value and tends to zero. With mutual reinforcement the two equations give
+
+$$
+A_n+N_n=A_0+N_0,\qquad
+A_n-N_n=2^{-n}(A_0-N_0).
+$$
+
+Both signals approach the initial average $(A_0+N_0)/2$. If they started equal, both keep that value indefinitely. If they started with equal and opposite values, both tend to zero.
+
+Suppose I expected a flash and saw darkness. Start the clock at that instant with $A_0=0$ and $N_0=1$. After four ticks of silence I have
+
+$$
+A_4=\frac{15}{32},\qquad N_4=\frac{17}{32},\qquad
+|A_4-N_4|=\frac1{16}.
+$$
+
+Suppose I only register a difference of at least $1/10$. If I compare the signals after three ticks, the gap is $1/8$ and I still notice it. Wait one more tick and I miss it. In exact arithmetic an initial disagreement remains nonzero at every finite tick, yet eventually falls below any fixed positive threshold.
+
+**A trace of my expectation can survive while the difference that challenged it fades.** The expectation itself has changed. In this example it tends to half.
+
+The [Lean proof](lean/Equus/MutualReinforcement.lean) checks the isolated and coupled dynamics, their limits and the missed flash. In `Equus.MutualReinforcement`, `gap_nonzero` and `below_threshold` distinguish an exact difference from one the detector can still register. Run `lake build Equus` from `lean` to check the proofs.
+
+I chose the coupling to balance the loss exactly. With equal links and three quarters retained on each side, `balance_iff` shows that only a quarter on each link preserves a nonzero sum.
+
+Could a population learn how much reinforcement to keep? Try a faster impression and a slower expectation, disturb the coupling and cut each link in turn. Test whether the listener can still report a missing flash after a long silence and whether it can let go of an expectation that has ceased to be useful.
+
+### What would this explain?
+
+A loop might keep a distinction alive. Another might learn when to change the way the first one does it. Even if I build a model of a model, or include the observer in the account as in second-order cybernetics, I don’t think I have explained consciousness. I can describe how the observer comes to register a missing flash. Why there should be anything it feels like to miss one remains open.
