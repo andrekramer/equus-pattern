@@ -1,3 +1,5 @@
+DRAFT not published on substack - for 2027 work
+
 # The Cost of a Difference
 
 *What must I keep in order to notice that something has changed?*
