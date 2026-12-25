@@ -1,0 +1,111 @@
+FROM HEAT TO AGENCY
+The Shared Mathematics of Dissipation, Learning, and Control
+
+
+THESIS
+Physics describes how systems naturally dissipate into uncertainty; learning and agency are the twin anti-dissipative processes of inferring structure and steering trajectories against that uncertainty. Because randomness and control obey universal laws of probability and geometry, heat dissipation, statistical mechanics, generative learning, and optimal agency converge on the exact same equation.
+
+  
+$$\underbrace{-\log\!\left(e^{T\alpha\nabla^2} e^{-C}\right)(x)}_{\text{1. Heat Equation}} \;=\; \underbrace{-\log \mathbb{E}_{\mathbb{P}_x}\!\left[e^{-C(X_T)}\right]}_{\text{2. Free Energy}} \;=\; \underbrace{\min_{\mathbb{Q}} \Big\{ \mathbb{E}_{\mathbb{Q}}[C(X_T)] + \mathrm{KL}(\mathbb{Q} \,\|\, \mathbb{P}_x) \Big\}}_{\text{3. Variational Learning}} \;=\; \underbrace{\min_{u} \mathbb{E}_{\mathbb{Q}^u}\!\left[ C(X_T) + \frac{1}{4\alpha}\int_0^T \|u_t\|^2 dt \right]}_{\text{4. Optimal Agency}} $$
+ 
+THE FOUR FACES OF ONE IDENTITY
+1. Heat Equation — $e^{T\alpha\nabla^2}$ evolves $\partial_t \psi = \alpha \nabla^2 \psi$ over horizon $T$ with diffusivity $\alpha$ from $\psi_0 = e^{-C}$. Taking $-\log$ (the **Hopf–Cole** transform) converts linear thermal smoothing into a nonlinear control landscape.
+
+2. Free Energy (Physics) — $\mathbb{P}_x$ is passive Brownian diffusion ($dX_t = \sqrt{2\alpha}\,dW_t$) starting at $x$; $-\log \mathbb{E}[e^{-C(X_T)}]$ is the thermodynamic free energy over paths ending at cost/surprise $C(X_T)$.
+
+3. Variational Learning — A learner chooses a model distribution $\mathbb{Q}$ that minimizes expected surprise $C(X_T)$ while staying close to prior physics $\mathbb{P}_x$ ($\mathrm{KL}$ regularization / ELBO).
+
+4. Optimal Agency — An agent steers the dynamics ($dX_t = u_t\,dt + \sqrt{2\alpha}\,dW_t$) by paying physical control effort $\frac{1}{4\alpha}\int \|u_t\|^2 dt$. The optimal steering policy is the **score function**: $u^* = 2\alpha \nabla \log \psi$.
+
+Heat dissipating = Thermodynamic free energy = Bayesian learning = Directed action. No need to reach for quantum systems for any of this.
+
+The Trickster’s Tick
+
+In real-valued physics like the Heat Equation, change points straight along the same line as the state ($\frac{d}{dt}e^{-\lambda t} = -\lambda e^{-\lambda t}$), pulling every wave directly back toward zero until motion dies out. Slipping in the imaginary unit $i$—via Euler’s $e^{i\omega t}$ or a Wick rotation $t \to it$—rewires the geometry of change: because multiplying by $i$ rotates any vector by $90^\circ$, the velocity $\frac{d}{dt}e^{i\omega t} = i\omega e^{i\omega t}$ is always strictly perpendicular to the state itself. A push that is purely sideways can never shrink or stretch the radius; it can only turn the angle. That single $90^\circ$ twist bends dying, dissipative decay into an unending orbit around the unit circle—turning fading heat into eternal rotation.
+
+A CAUTION: At **$p = 0$** or **$p = 1$**, uncertainty vanishes—and with it, **the capacity to change**.
+
+”A difference can be made, but also be hard to get out of.”
+
+To  make a difference—to decide, commit, classify, or create crisp structure out of static—you *must* push probabilities away from $0.5$ toward $0$ or $1$. Yet every step toward $0$ or $1$ shrinks $p(1-p)$, trading away plasticity for certainty. That tension is literally the **exploration–exploitation trade-off** in agency and the **plasticity–stability dilemma** in brains and AI. Only when a system collapses onto real probabilities without phase—into certainty, commitment, and friction—do $0$ and $1$ become walls you can get trapped behind.
+
+TODO In the automated prover Lean 4, you can establish this discrete equivalence directly over a finite state space `S` (`[Fintype S]`), a horizon `N : ℕ`, a positive stochastic transition matrix `P` (or restricting policies to its support), and a terminal cost `C : S → ℝ`. Defining the $N$-step baseline measure $\mathbb{P}_x$ on finite paths as the product $\prod_{t=0}^{N-1} P(x_t, x_{t+1})$ gives $\mathbb{E}_{\mathbb{P}_x}[e^{-C(X_N)}] = (P^N e^{-C})(x)$ by induction on `N`. Next, a short Gibbs-inequality proof using the concavity of `Real.log` (or instantiating `CSLib`’s Donsker–Varadhan lemma) equates $-\log \mathbb{E}_{\mathbb{P}_x}[e^{-C(X_N)}]$ to the variational minimum over path distributions $\mathbb{Q}$, uniquely attained by the tilted measure $\mathbb{Q}^* \propto \mathbb{P}_x e^{-C(X_N)}$. Finally, factoring the KL divergence of any Markov policy $Q_{0:N-1}$ into a sum of per-step transition KLs shows the variational objective sits below the control cost, and defining $\psi_t = P^{N-t}e^{-C}$ yields the telescoping policy $Q^*_t(y \mid x_t) = P(x_t, y)\psi_{t+1}(y)/\psi_t(x_t)$ whose path product recovers $\mathbb{Q}^*$—letting Lean verify all four identities in pure `Mathlib` without needing stochastic calculus or PDE theory.
+
+In our Geometric Algebra formulation, $I = \frac{A\wedge N}{|A\wedge N|}$ isolates the live 2D plane between Action $A$ and Norm $N$ so that $IN = |N|\hat{A}_\perp$ points purely perpendicular to $N$, letting $G_\theta = \alpha\sin\theta\,A - \beta\cos\theta\,IN$ balance direct action against an orthogonal norm-anchored twist. Applying the sandwich rotor $\psi’ = R\psi\tilde{R}$ with $R = e^{-\frac{1}{2}\lambda(\hat{\psi}\wedge\hat{G})}$ preserves $|\psi|$ identically and moves $\hat{\psi}$ along a spherical geodesic toward $\hat{G}_\theta$, self-damped near $p \in \{0,1\}$ by $\lambda = \eta\sqrt{p(1-p)}$—yielding a purely real, classical Fisher–Rao natural-gradient flow whose fast-$A$/slow-$N$ tension mirrors the policy-vs-prior balance of our 4-way identity. Formalizing this in the automated prover Lean 4 is very feasible: `Mathlib` already provides `CliffordAlgebra` (including grading, reverse conjugation, and `SpinGroup` infrastructure), so Lean can verify exact norm conservation, the $\hat{G}_\theta$ fixed point, and the first-order spherical gradient expansion directly—especially if you write the single-plane rotor in closed $\cos/\sin$ form, add a piecewise guard for $A \wedge N = 0$, and take $p = |\psi|^2 / \sum_b |\psi_b|^2 \in [0,1]$ (since grade-1 vectors have $\langle\psi\rangle_0 = 0$). Bridging all the way to the 4-way equality in Lean then reduces to proving that, when $A$ encodes a free-energy gradient, the interior stationary points of this rotor flow coincide with the discrete Gibbs minimizer $p^* \propto e^{-C}$.
+
+Both formulations also map directly onto Bayesian inference: in the 4-way identity, setting $C(X_T) = -\log p(y \mid X_T)$ turns the Heat Equation into marginal-likelihood propagation, Free Energy into negative log-evidence $-\log p(y)$, Variational Learning into exact Variational Bayes (whose minimizer is the posterior $p(X \mid y)$), and Optimal Agency into Doob’s $h$-transform steering trajectories to that posterior; in your pragmatic Rotor version, parametrizing $\hat{\psi} = (\sqrt{p}, \sqrt{1-p})$ with $\lambda = \eta\sqrt{p(1-p)}$ makes probability updates scale as $p(1-p)$—matching continuous-time Fisher–Rao Bayesian updating—while fast $A$ against slow $N$ mirrors empirical Bayes tempered by orthogonal exploration ($-\beta\cos\theta\,IN$). **This Bayesian bridge is not proven in Lean either:** while isolated building blocks (such as Gibbs tilting and Clifford algebra) exist in Lean 4 libraries, neither the full 4-way Bayes-to-control equivalence nor the proof that your Rotor dynamics recovers the continuous Bayesian replicator flow or posterior fixed point has been machine-checked in Lean yet—keeping both firmly on the side of open formalization targets rather than proven theorems.
+
+"Something must illuminate (light), and something must add friction (heat)—so we are still far from done."
+
+How much does it cost to be slow to change your mind? Suppose I’m watching a light flash in a regular rhythm and it misses a beat. Keeping my clock steady may serve me well if fog hid one flash. What if the rhythm has changed? My rotor is a rule for deciding how far to turn the hand when an observation surprises me. I intended it as a practical approximation for a learner with limited time and memory. Even at complete certainty, whether the hand can move depends on the rule I give it.
+
+I’d narrow the claim in From Heat to Agency. The four expressions give the same value under specific assumptions. In the finite model, the agent can choose transition probabilities and pays for departures from the passive dynamics in relative entropy. When the terminal cost is the negative log likelihood of an observation, the optimal distribution over paths is the Bayesian posterior. That gives me a benchmark. I plan to use Codex to help formalize this known result in Lean 4 and share the work as an open-source project. Then I can ask how much extra the rotor costs over a whole sequence of decisions, and how it fares against simpler rules with the same resources.
+
+Andre, 26th December 2026, with Gemini Helium.
+
+"Economics, simulation, evolution, and PageRank all also rhyme mathematically—though I still wouldn’t bet real money on it."
+
+“The original raw machine readable text - skip to end or compare against above”
+
+# **FROM HEAT TO AGENCY**
+
+### *The Shared Mathematics of Dissipation, Learning, and Control*
+
+---
+
+> **THESIS**  
+
+> Physics describes how systems naturally dissipate into uncertainty; learning and agency are the twin anti-dissipative processes of inferring structure and steering trajectories against that uncertainty. Because randomness and control obey universal laws of probability and geometry, **heat dissipation, statistical mechanics, generative learning, and optimal agency converge on the exact same equation.**
+
+---
+
+$$\underbrace{-\log\!\left(e^{T\alpha\nabla^2} e^{-C}\right)(x)}_{\text{1. Heat Equation}} \;=\; \underbrace{-\log \mathbb{E}_{\mathbb{P}_x}\!\left[e^{-C(X_T)}\right]}_{\text{2. Free Energy}} \;=\; \underbrace{\min_{\mathbb{Q}} \Big\{ \mathbb{E}_{\mathbb{Q}}[C(X_T)] + \mathrm{KL}(\mathbb{Q} \,\|\, \mathbb{P}_x) \Big\}}_{\text{3. Variational Learning}} \;=\; \underbrace{\min_{u} \mathbb{E}_{\mathbb{Q}^u}\!\left[ C(X_T) + \frac{1}{4\alpha}\int_0^T \|u_t\|^2 dt \right]}_{\text{4. Optimal Agency}}$$
+
+---
+
+### **THE FOUR FACES OF ONE IDENTITY**
+
+* **1. Heat Equation** — $e^{T\alpha\nabla^2}$ evolves $\partial_t \psi = \alpha \nabla^2 \psi$ over horizon $T$ with diffusivity $\alpha$ from $\psi_0 = e^{-C}$. Taking $-\log$ (the **Hopf–Cole** transform) converts linear thermal smoothing into a nonlinear control landscape.
+
+* **2. Free Energy (Physics)** — $\mathbb{P}_x$ is passive Brownian diffusion ($dX_t = \sqrt{2\alpha}\,dW_t$) starting at $x$; $-\log \mathbb{E}[e^{-C(X_T)}]$ is the thermodynamic free energy over paths ending at cost/surprise $C(X_T)$.
+
+* **3. Variational Learning** — A learner chooses a model distribution $\mathbb{Q}$ that minimizes expected surprise $C(X_T)$ while staying close to prior physics $\mathbb{P}_x$ ($\mathrm{KL}$ regularization / ELBO).
+
+* **4. Optimal Agency** — An agent steers the dynamics ($dX_t = u_t\,dt + \sqrt{2\alpha}\,dW_t$) by paying physical control effort $\frac{1}{4\alpha}\int \|u_t\|^2 dt$. The optimal steering policy is the **score function**: $u^* = 2\alpha \nabla \log \psi$.
+
+---
+
+**Heat dissipating $\;=\;$ Thermodynamic free energy $\;=\;$ Bayesian learning $\;=\;$ Directed action.** No need to reach for quantum systems for any of this.
+
+---
+
+In real-valued physics like the Heat Equation, change points straight along the same line as the state ($\frac{d}{dt}e^{-\lambda t} = -\lambda e^{-\lambda t}$), pulling every wave directly back toward zero until motion dies out. Slipping in the imaginary unit $i$—via Euler’s $e^{i\omega t}$ or a Wick rotation $t \to it$—rewires the geometry of change: because multiplying by $i$ rotates any vector by $90^\circ$, the velocity $\frac{d}{dt}e^{i\omega t} = i\omega e^{i\omega t}$ is always strictly perpendicular to the state itself. A push that is purely sideways can never shrink or stretch the radius; it can only turn the angle. That single $90^\circ$ twist bends dying, dissipative decay into an unending orbit around the unit circle—turning fading heat into eternal rotation.
+
+A CAUTION: At **$p = 0$** or **$p = 1$**, uncertainty vanishes—and with it, **the capacity to change**.
+
+---
+
+### 1. Why $0$ and $1$ Freeze Change (The $p(1-p)$ Trap)
+
+* **In Bayesian Inference (Cromwell’s Rule):** Once you assign $p = 0$ or $p = 1$ to a hypothesis, Bayes’ rule freezes forever. Because $0 \times \text{evidence} = 0$, no finite amount of surprising data can ever pull you back out.
+
+* **In Learning & RL (Vanishing Gradients):** When probabilities are parameterized smoothly via logits/softmax ($p = \sigma(\theta)$), the sensitivity of belief to new learning signals scales as:
+
+  $$\frac{dp}{d\theta} = p(1-p)$$
+
+  Near $p = 0.5$ (maximum uncertainty), learning is fast. As $p \to 0$ or $p \to 1$, $p(1-p) \to 0$: the gradient dies, exploration collapses, and an agent can no longer adapt.
+
+* **In Physics / Stochastic Processes:** For a probability evolving on $[0, 1]$ (like Wright–Fisher diffusion), $0$ and $1$ are **absorbing boundaries** where the diffusion noise $p(1-p)$ hits zero. Once a system reaches total fixation ($1$) or total extinction ($0$), random fluctuations stop completely—it cannot leave on its own.
+
+---
+
+> *”A difference can be made, but also be hard to get out of.”*
+
+To **make a difference**—to decide, commit, classify, or create crisp structure out of static—you *must* push probabilities away from $0.5$ toward $0$ or $1$. Yet every step toward $0$ or $1$ shrinks $p(1-p)$, trading away plasticity for certainty. That tension is literally the **exploration–exploitation trade-off** in agency and the **plasticity–stability dilemma** in brains and AI. Only when a system collapses onto real probabilities without phase—into certainty, commitment, and friction—do $0$ and $1$ become walls you can get trapped behind.
+
+TODO In the automated prover Lean 4, you can establish this discrete equivalence directly over a finite state space `S` (`[Fintype S]`), a horizon `N : ℕ`, a positive stochastic transition matrix `P` (or restricting policies to its support), and a terminal cost `C : S → ℝ`. Defining the $N$-step baseline measure $\mathbb{P}_x$ on finite paths as the product $\prod_{t=0}^{N-1} P(x_t, x_{t+1})$ gives $\mathbb{E}_{\mathbb{P}_x}[e^{-C(X_N)}] = (P^N e^{-C})(x)$ by induction on `N`. Next, a short Gibbs-inequality proof using the concavity of `Real.log` (or instantiating `CSLib`’s Donsker–Varadhan lemma) equates $-\log \mathbb{E}_{\mathbb{P}_x}[e^{-C(X_N)}]$ to the variational minimum over path distributions $\mathbb{Q}$, uniquely attained by the tilted measure $\mathbb{Q}^* \propto \mathbb{P}_x e^{-C(X_N)}$. Finally, factoring the KL divergence of any Markov policy $Q_{0:N-1}$ into a sum of per-step transition KLs shows the variational objective sits below the control cost, and defining $\psi_t = P^{N-t}e^{-C}$ yields the telescoping policy $Q^*_t(y \mid x_t) = P(x_t, y)\psi_{t+1}(y)/\psi_t(x_t)$ whose path product recovers $\mathbb{Q}^*$—letting Lean verify all four identities in pure `Mathlib` without needing stochastic calculus or PDE theory.
+
+In our Geometric Algebra formulation, $I = \frac{A\wedge N}{|A\wedge N|}$ isolates the live 2D plane between Action $A$ and Norm $N$ so that $IN = |N|\hat{A}_\perp$ points purely perpendicular to $N$, letting $G_\theta = \alpha\sin\theta\,A - \beta\cos\theta\,IN$ balance direct action against an orthogonal norm-anchored twist. Applying the sandwich rotor $\psi’ = R\psi\tilde{R}$ with $R = e^{-\frac{1}{2}\lambda(\hat{\psi}\wedge\hat{G})}$ preserves $|\psi|$ identically and moves $\hat{\psi}$ along a spherical geodesic toward $\hat{G}_\theta$, self-damped near $p \in \{0,1\}$ by $\lambda = \eta\sqrt{p(1-p)}$—yielding a purely real, classical Fisher–Rao natural-gradient flow whose fast-$A$/slow-$N$ tension mirrors the policy-vs-prior balance of our 4-way identity. Formalizing this in the automated prover Lean 4 is very feasible: `Mathlib` already provides `CliffordAlgebra` (including grading, reverse conjugation, and `SpinGroup` infrastructure), so Lean can verify exact norm conservation, the $\hat{G}_\theta$ fixed point, and the first-order spherical gradient expansion directly—especially if you write the single-plane rotor in closed $\cos/\sin$ form, add a piecewise guard for $A \wedge N = 0$, and take $p = |\psi|^2 / \sum_b |\psi_b|^2 \in [0,1]$ (since grade-1 vectors have $\langle\psi\rangle_0 = 0$). Bridging all the way to the 4-way equality in Lean then reduces to proving that, when $A$ encodes a free-energy gradient, the interior stationary points of this rotor flow coincide with the discrete Gibbs minimizer $p^* \propto e^{-C}$.
+
+Both formulations also map directly onto Bayesian inference: in the 4-way identity, setting $C(X_T) = -\log p(y \mid X_T)$ turns the Heat Equation into marginal-likelihood propagation, Free Energy into negative log-evidence $-\log p(y)$, Variational Learning into exact Variational Bayes (whose minimizer is the posterior $p(X \mid y)$), and Optimal Agency into Doob’s $h$-transform steering trajectories to that posterior; in your pragmatic Rotor version, parametrizing $\hat{\psi} = (\sqrt{p}, \sqrt{1-p})$ with $\lambda = \eta\sqrt{p(1-p)}$ makes probability updates scale as $p(1-p)$—matching continuous-time Fisher–Rao Bayesian updating—while fast $A$ against slow $N$ mirrors empirical Bayes tempered by orthogonal exploration ($-\beta\cos\theta\,IN$). **This Bayesian bridge is not proven in Lean either:** while isolated building blocks (such as Gibbs tilting and Clifford algebra) exist in Lean 4 libraries, neither the full 4-way Bayes-to-control equivalence nor the proof that your Rotor dynamics recovers the continuous Bayesian replicator flow or posterior fixed point has been machine-checked in Lean yet—keeping both firmly on the side of open formalization targets rather than proven theorems.
+
