@@ -45,6 +45,8 @@ Andre, 26th December 2026, with Gemini Helium.
 
 "Economics, simulation, evolution, and PageRank all also rhyme mathematically—though I still wouldn’t bet real money on it."
 
+The github for this work is: https://github.com/andrekramer/equus-pattern/tree/main/four-equations
+
 “The original raw machine readable text - skip to end or compare against above”
 
 # **FROM HEAT TO AGENCY**

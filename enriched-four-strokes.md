@@ -218,6 +218,22 @@ Here **the option to intervene costs one more bit and no more continuous dimensi
 
 [Müller](https://link.springer.com/article/10.1007/s10701-026-00913-1) asks what I should expect to experience next. His bit model keeps adding to the history. He also asks what might survive in a model that allows forgetting, provided the observer retains enough evidence for the world it has come to expect. I would like to try a small version of that question. Can the listener keep a regularity of its history, discard the history itself and still recognise when the regularity returns?
 
+**25 December 2026 · A first look at Emad Mostaque**
+
+I’ve started reading [*Intelligent Epistemology*](https://github.com/emad-ii/tfp/blob/main/manuscript/Intelligent%20Epistemology.pdf) and [*The First Principle*](https://tfp.ii.inc/books/the-first-principle-2026-12-10.pdf#page=115). I haven’t read either in full. I’m putting Mostaque alongside Müller here to record a question for Equus.
+
+What caught my attention in §3 of the paper is that a whole family of possibilities can be a complete answer. I may have to act on one of them while the evidence still leaves the others open. In chapter 18 of the book Mostaque also asks where the hypotheses worth testing come from. His account of how to weigh them leaves that step open.
+
+Suppose I think I’m watching one fixed light. [Two lights flashing in turn](#what-would-it-cost-to-notice-the-other-light) could keep exactly the same rhythm. I could predict every flash correctly and still be wrong about how many lights there are. If all I keep is the timing, how would I tell whether I never saw a change of bearing or saw one and forgot it?
+
+**Can a finite observer learn to preserve the conditions under which its own beliefs could be overturned?**
+
+Could a population using inertial VSR learn when to spend a bit remembering that a flash came from the other direction, even though that bit buys it nothing on the next timing prediction?
+
+Mostaque’s discussion of reliability (§16) makes me wonder whether memory could help me judge how much to trust a new reading and how much to trust my own forecast. Could the same inertia keep me refining *early or late* long after it would pay to ask *left or right*?
+
+**Can a finite observer learn when to refine an existing difference and when to make a new one?**
+
 ### 1. What does it cost to keep two possibilities open?
 
 Start with two known linear regimes on the same state space. Suppose the observer can examine the whole initial state and the decoder will be told which regime governed the interval. Write $O_A$ and $O_B$ for their finite-horizon observability matrices. If we already keep the scores $O_A s_0$, how many extra continuous coordinates must we save while we still have $s_0$?
