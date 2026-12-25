@@ -1,80 +1,154 @@
 # From heat to agency
 
-**The finite identity is worth formalizing in Lean. The rotor is worth testing against it.** The first is established mathematics. The second needs a precise account of what the rotor observes and what it controls. This is a feasibility review. No new proofs were attempted.
+Given a clue about where a random walk ended, which paths probably led there? Now give the same clue to someone steering a new walk. How should they bias each step?
 
-> Given a passive random process and a terminal observation, what is the least costly way to make the process behave as if it had seen that observation? When the controller can choose transition probabilities and pays relative entropy for changing them, the optimal path distribution is exactly the Bayesian posterior.
+**Our thesis** is that propagation, free energy, variational inference and optimal control give the same value when the controller can choose transition probabilities and pays relative entropy for changing them. In the Brownian case, the propagation is heat flow. When the terminal cost is the negative log-likelihood of the clue, the optimal controller generates exactly the Bayesian posterior over paths.
 
-## What the four expressions share
+This is an established identity. We plan to [formalize the finite case in Lean 4](#what-we-hope-to-prove-in-lean-4) and use it to test a [simple rotor](#what-is-still-speculative) as a practical approximation. This takes us back to a question at the heart of [Equus](../README.md). **How much must a learner remember to act nearly as well as the optimal controller?**
 
-Take a finite Markov chain with a fixed starting state $x$, horizon $N$, strictly positive transition matrix $P$ and real terminal cost $C$. Write $\mathbb P_x$ for its path law. Use natural logs and unit inverse temperature. The common value is
+## Why the path matters
+
+Draw a ball from an urn, replace it and draw again. Each draw gives red with probability $0.8$ and blue with probability $0.2$. A sensor looks only at the second ball. It flashes with probability $0.2$ for red and $0.8$ for blue. We see a flash. Given the flash, the second ball was equally likely to have been either colour. The first is still 80% likely to have been red.
+
+To generate new pairs consistent with the flash, we can change the odds before each draw. Each change has a price, measured by [relative entropy](#4-optimal-control).
+
+| Policy | Red on draw 1 | Red on draw 2 | Cost above the optimum |
+| --- | ---: | ---: | ---: |
+| Leave the first draw alone | 80% | 50% | 0 |
+| Make both draws fair | 50% | 50% | 0.2231 nats |
+
+Both policies get the final distribution right. The second pays to change a draw the sensor tells us nothing about. The example also shows how learning something can **increase** uncertainty about the second ball.
+
+## The four equations
+
+Start at $x$ and take $N$ steps on a finite state space. The passive transition matrix $P$ describes what happens without intervention. Every entry is positive and each row sums to one. Write $X_t$ for the state at step $t$, $\mathbb{P}_x$ for the resulting distribution over paths and $C(z)$ for a real-valued terminal cost at $z$. We use natural logarithms and measure costs in nats. Each equation gives the same number $F(x)$.
+
+### 1. Propagation
+
+Give each endpoint weight $e^{-C(z)}$. Average those weights back through the possible steps, then take the negative logarithm. This is the finite analogue of heat propagation.
 
 $$
-F(x)=-\log (P^N e^{-C})(x)
-    =-\log \mathbb E_{\mathbb P_x}[e^{-C(X_N)}].
+F(x)=-\log\!\left((P^N e^{-C})(x)\right).
 $$
 
-| Reading | What is exact | Where it stops |
-| --- | --- | --- |
-| Propagation | $P^N$ averages the terminal weight over possible futures. | An arbitrary Markov matrix gives a discrete analogue of heat propagation. The heat PDE needs its own generator. |
-| Free energy | $F$ is the negative log normalizing constant relative to the passive law. | Identifying it with a physical free energy or work in joules requires a physical model and units. |
-| Inference | Over all path laws $Q$ starting at $x$, the minimum of $\mathbb E_Q C(X_N)+D_{\rm KL}(Q\Vert\mathbb P_x)$ is $F(x)$. | A restricted model family can miss the optimum. |
-| Control | Time-dependent Markov policies attain the same minimum with expected terminal cost plus the expected sum of transition KLs. | A controller with a fixed menu of actions may be unable to realize those transitions. |
+### 2. Free energy
 
-The **unique optimal path law** $Q^*$ weights each passive path by $e^{-C(X_N)}$ and renormalizes. Its final distribution is $q^*(z)\propto P^N(x,z)e^{-C(z)}$. The passive probability matters. With $C(z)=-\log L(y\mid z)$ for positive likelihoods, $F(x)=-\log p(y\mid x)$ and the entire optimal path law is the posterior given $x,y$.
+Average the same weight over whole walks under the passive dynamics. The negative log of this average is the dimensionless free energy relative to that process.
 
-This is the setting of [Todorov's linearly solvable control](https://proceedings.neurips.cc/paper/2006/file/d806ca13ca3449af72a1ea5aedbed26a-Paper.pdf) and [Kappen, Gómez and Opper, §2](https://link.springer.com/article/10.1007/s10994-012-5278-7). The latter already connects control, path inference and the log normalizer.
+$$
+F(x)=-\log \mathbb{E}_{\mathbb{P}_x}\!\left[e^{-C(X_N)}\right].
+$$
 
-## The most useful Lean target
+### 3. Variational inference
 
-Ask how much **any** approximate controller costs above the optimum. Let $K_t$ be its transition probabilities, $Q^K$ its path law and $J(K)$ its expected terminal cost plus the expected sum of KLs relative to $P$. The benchmark policy is the Doob transform
+Choose any probability distribution $Q$ over paths starting at $x$. Pay the expected terminal cost plus the Kullback–Leibler divergence (KL) from the passive path distribution. For finite distributions we use $D_{\mathrm{KL}}(q\Vert r)=\sum_{i:q_i>0}q_i\log(q_i/r_i)$ with positive reference probabilities $r_i$.
+
+$$
+F(x)=\min_Q\left\{
+\mathbb{E}_Q[C(X_N)]+D_{\mathrm{KL}}(Q\Vert\mathbb{P}_x)
+\right\}.
+$$
+
+### 4. Optimal control
+
+Choose a transition row $K_t(\cdot\mid s)$ at each time $t$ and state $s$. Write $Q^K$ for the resulting path distribution. The controller pays for changing the odds at the states it actually visits.
+
+$$
+\begin{aligned}
+F(x)&=\min_K J(K),\\
+J(K)&=\mathbb{E}_{Q^K}\!\left[
+C(X_N)+\sum_{t=0}^{N-1}
+D_{\mathrm{KL}}\!\left(K_t(\cdot\mid X_t)\Vert P(\cdot\mid X_t)\right)
+\right].
+\end{aligned}
+$$
+
+Equation 3 allows a choice over whole histories. In equation 4, the controller can use just the time and current state. That is enough to attain the same minimum. Restricting the available actions or the family of distributions can break the equality.
+
+## What is already known
+
+[Todorov](https://proceedings.neurips.cc/paper/2006/file/d806ca13ca3449af72a1ea5aedbed26a-Paper.pdf) showed how a KL control cost makes the transformed control problem linear. [Kappen, Gómez and Opper](https://link.springer.com/article/10.1007/s10994-012-5278-7) describe the connection to probabilistic inference over paths.
+
+The Gibbs variational principle gives a unique optimal path distribution $Q^\star$. It reweights each passive path $\omega$ according to its endpoint. Write $Z(x)=e^{-F(x)}$.
+
+$$
+Q^\star(\omega)=\frac{\mathbb{P}_x(\omega)e^{-C(\omega_N)}}{Z(x)}.
+$$
+
+For a positive likelihood $L(y\mid z)$, set $C(z)=-\log L(y\mid z)$. Then $Z(x)$ is the evidence for $y$ given $x$, and $Q^\star$ is the posterior. A policy that generates it is the **Doob $h$-transform**.
 
 $$
 h_t=P^{N-t}e^{-C},\qquad
-K_t^*(z\mid s)=P(s,z)\frac{h_{t+1}(z)}{h_t(s)}.
+K_t^\star(z\mid s)=P(z\mid s)\frac{h_{t+1}(z)}{h_t(s)}.
 $$
 
-The target statement combines the Gibbs variational identity with the [chain rule for relative entropy](https://sites.stat.columbia.edu/liam/teaching/neurostat-spr11/papers/EM/Cover%26Thomas-Ch2.pdf#page=12).
+Here $h_t(s)$ tells us how much weight to expect at the end if we start from $s$ with $N-t$ steps left. A possible next step gets more weight when it leads to promising continuations.
+
+### Where heat enters
+
+For passive Brownian motion $dX_t=\sqrt{2\alpha}\,dW_t$ starting at $x$ in $\mathbb{R}^d$, propagation solves the heat equation $\partial_\tau\psi=\alpha\Delta\psi$ with $\psi(0,z)=e^{-C(z)}$. Take $\alpha,T>0$ and a bounded smooth cost with bounded first and second derivatives. With $\mathbb{P}_x$ now the Brownian path law, the four expressions become
 
 $$
-J(K)-F(x)=D_{\rm KL}(Q^K\Vert Q^*)
-=\sum_{t=0}^{N-1}\mathbb E_{Q^K}
-D_{\rm KL}\!\left(K_t(\cdot\mid X_t)\Vert K_t^*(\cdot\mid X_t)\right).
+\begin{aligned}
+F_T(x)
+&=-\log\!\left((e^{T\alpha\Delta}e^{-C})(x)\right) \\
+&=-\log \mathbb{E}_{\mathbb{P}_x}\!\left[e^{-C(X_T)}\right] \\
+&=\min_{Q\ll\mathbb{P}_x}\left\{\mathbb{E}_Q[C(X_T)]+D_{\mathrm{KL}}(Q\Vert\mathbb{P}_x)\right\} \\
+&=\inf_u\mathbb{E}\!\left[C(X_T^u)+\frac{1}{4\alpha}\int_0^T\lVert u_t\rVert^2\,dt\right].
+\end{aligned}
 $$
 
-It measures error in nats on states the candidate actually visits. Here $Q^*$ is the path law of $K^*$. A zero gap identifies that law. Policy choices at unreachable states can differ.
+The drift $u$ can use information available up to the current time and must have finite expected energy. It steers $dX_t^u=u_t\,dt+\sqrt{2\alpha}\,dW_t$ from $x$. The optimal drift $2\alpha\nabla\log\psi(T-t,z)$ uses the **time remaining**. The coefficient of the effort term is tied to the noise level. Interpreting this cost as physical work requires a further model.
 
-**Why a posterior fixed point is too weak.** Imagine two draws. Every passive row is $(0.8,0.2)$ and only the last draw supplies evidence, with likelihoods $(0.2,0.8)$. The optimal controller leaves the first draw alone and makes the last one fair. Making both draws fair produces exactly the same final posterior and costs an extra **0.2231 nats**. This is the distinction between getting the answer right and taking an unnecessarily expensive route.
+See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variational formula and [Lehec, §2.5](https://arxiv.org/pdf/1006.3028#page=9) for the drift. The continuous case is background for the finite project.
 
-## Does the rotor approximate Bayes?
+## What we hope to prove in Lean 4
 
-The [square-root coordinates of categorical probabilities](https://arxiv.org/pdf/2304.14885#page=13) give genuine Fisher–Rao geometry up to scale. The choice of direction and speed still determines which objective, if any, the update follows.
+We plan to develop the proofs in public, using Codex to help write them and Lean to check them. The following goals cover any finite number of steps. All four are still open in this project.
 
-**A stress test independent of the evidence encoding.** Take the original [scalar rule](../lean/Equus/GeometricAllowance.lean) with $\epsilon=0$ and $0<\eta\leq 1$. Start at $p=0.99$ and observe likelihoods $(0.01,0.99)$. Bayes gives $0.50$. The hand needs a turn of about $0.685$ radians to get there. Its maximum angular budget is only $0.0995$ radians, leaving the forecast above $0.96$ for any target angle. A multi-step approximation is still plausible.
+- [ ] Check that matrix propagation and the sum over weighted paths agree.
+- [ ] Establish the variational minimum and uniqueness of the optimal path distribution, including the Bayesian special case.
+- [ ] Check that the Doob transition rows sum to one, generate $Q^\star$ and attain the same minimum.
+- [ ] Account for the excess cost of **every** candidate Markov policy, including policies that assign zero probability to some transitions.
 
-**A test of what the impression means.** Start at $p=\cos^2\theta=0.8$, take $\epsilon=0$ and $\eta=1$, and use first-quadrant angles. For this test only, encode an observation by $\cos^2 a=L_1/(L_1+L_2)$. The draft leaves that encoding open. Compare one turn $\theta'=\theta+\sqrt{p(1-p)}\sin(a-\theta)$ with one Bayesian update.
+The last result gives us a way to evaluate an approximation. In the urn example, all 0.2231 nats of excess cost come from the first draw.
 
-| Likelihoods $(L_1,L_2)$ | Bayes | Rotor $\cos^2\theta'$ | Excess cost in nats |
-| --- | ---: | ---: | ---: |
-| $(0.8,0.2)$ | 0.9412 | 0.8000 | 0.1147 |
-| $(0.5,0.5)$ | 0.8000 | 0.6903 | 0.0336 |
-| $(0.2,0.8)$ | 0.5000 | 0.5814 | 0.0133 |
+$$
+\begin{aligned}
+J(K)-F(x)
+&=D_{\mathrm{KL}}(Q^K\Vert Q^\star)\\
+&=\sum_{t=0}^{N-1}\mathbb{E}_{Q^K}
+\left[D_{\mathrm{KL}}\!\left(K_t(\cdot\mid X_t)\Vert K_t^\star(\cdot\mid X_t)\right)\right].
+\end{aligned}
+$$
 
-The first row is the telling one. The hand already points at the impression, so changing the learning rate cannot make it turn. Bayes treats the observation as fresh evidence. The second row tests whether uninformative evidence leaves the belief alone. The third shows that learning from an observation can **increase** uncertainty. The table assesses one encoding.
+This tells us where along the walk the controller paid too much. It combines the Gibbs variational identity with the [chain rule for relative entropy](https://sites.stat.columbia.edu/liam/teaching/neurostat-spr11/papers/EM/Cover%26Thomas-Ch2.pdf#page=12). [CSLib Frontier](https://www.cslib.io/cslib-frontier/CslibFrontier/Probability/DonskerVaradhan.html) and [Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/InformationTheory/KullbackLeibler/ChainRule.html) document related results. Those modules are outside the [existing project’s dependencies](../lean/lake-manifest.json), pinned for [Lean 4.28.0](../lean/lean-toolchain).
 
-Three questions decide whether a stronger claim is plausible.
+## What is still speculative
 
-1. **What moves?** Rotating each branch separately preserves every squared branch norm and freezes probabilities defined by their ratios. A joint rotation of the binary square-root vector can redistribute weight between its two components.
-2. **Which dynamics?** For a binary prior $r$ and positive likelihoods, likelihood tempering $q_s\propto r L^s$ reaches the posterior at $s=1$. Continuing reuses the evidence. Fisher–Rao descent on KL to a fixed posterior instead treats it as an equilibrium. A shared $p(1-p)$ factor cannot select between them. See [Chopin, Crucinio and Korba](https://proceedings.mlr.press/v235/chopin24a.html).
-3. **What happens at the optimum?** The combined direction must produce no tangential motion there. The twist $IN$ is perpendicular to the norm vector $N$ when defined. It can still move the state away from the optimum. Normalizing $G$ also discards magnitude and needs a rule at $G=0$. Even a correct equilibrium leaves descent, convergence and finite-step error to assess separately.
+**How much does it cost to be slow to change your mind?** A light misses a beat. Keeping our clock steady may be sensible if fog hid one flash. What if the rhythm has changed?
 
-## What Lean changes
+The rotor uses the angle $\theta$ of a clock hand to forecast the probability $p$ of a flash. An observation supplies a target angle $a$ and $\eta$ sets the learning rate. The simplest update is
 
-- **Good first project.** Finite sums, arbitrary finite horizon, positive passive rows, real costs and a fixed start. The substantive work is relating path laws to transition costs and checking the explicit policy realizes the optimum. Keep zero-mass terms explicit. For sparse passive rows require support inclusion, since `Real.log 0 = 0` in Lean.
-- **Library check.** The [local project](../lean/lean-toolchain) pins Lean 4.28.0. Its [Mathlib revision](../lean/lake-manifest.json) includes KL divergence, tilted measures and `spinGroup`. [CSLib Frontier](https://www.cslib.io/cslib-frontier/CslibFrontier/Probability/DonskerVaradhan.html) documents Gibbs optimality and the exact excess KL. [Current Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/InformationTheory/KullbackLeibler/ChainRule.html) documents a joint-measure chain rule. Those latter modules are outside the inspected local pin. No claim of a first formalization is warranted.
-- **Separate, much larger project.** For Brownian noise $\sqrt{2\alpha}$ on $\mathbb R^d$, $\alpha>0$, finite horizon, smooth bounded cost with bounded first two derivatives and adapted finite-energy controls, the draft's $1/(4\alpha)$ is correct. The feedback is $2\alpha\nabla\log h(t,z)$ with $h(t,z)=(e^{(T-t)\alpha\Delta}e^{-C})(z)$. This uses time remaining and the propagated weight. The general variational formula uses an infimum. Attainment needs hypotheses. See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876), [Lehec, §2.5](https://arxiv.org/pdf/1006.3028#page=9) and the [Lean Brownian motion project](https://github.com/RemyDegenne/brownian-motion).
+$$
+p=\cos^2\theta,\qquad
+\theta'=\theta+\eta\sqrt{p(1-p)}\sin(a-\theta).
+$$
 
-## How far the analogies go
+The [existing Lean results](../lean/Equus/GeometricAllowance.lean) show when this hand freezes at certainty (`original_stuck`) and when a modified gain lets it move again (`revises_certainty`). We use Bayes as a benchmark for the approximation. The point $(\sqrt{p},\sqrt{1-p})$ lies on a circle, as in [Fisher–Rao geometry](https://arxiv.org/pdf/2304.14885#page=13). Whether a particular turn reduces the cost we care about is a separate question.
 
-Keep the rotation analogy to [individual heat modes](https://www.math.toronto.edu/mpugh/simple_pde_examples.html). Different modes decay at different rates and a constant mode can survive. Likewise, absorbing endpoints depend on the update law. The repository's `original_stuck` and `revises_certainty` already distinguish two such rules. In [`equally_certain`](../lean/Equus/OrientedDifference.lean), two retained states with the same certain reading even respond differently to the same input.
+A first experiment could compare an isolated missed flash with a lasting change of rhythm. Does the rotor adapt faster than a running average after a change, at the same level of error on steady nights? We would record each forecast before the next observation and score it against what arrives.
 
-**The research question for Equus** is how much information a rotor must retain to stay within a given excess cost over several steps. Compare it with a simple controller given the same observations, memory and computation. Supplying the exact posterior or optimal policy as the aim would hide the work of inference.
+To test **control**, we also need to specify how the hand selects transition probabilities and account for any memory it retains beyond the current state. Then we can measure excess cost over whole paths. A fair comparison would give competing rules the same observations, storage and computation.
+
+### When one question settles, can we open another?
+
+We suspect that learning can alternate between **settling a distinction** and **opening a new one**. A detector might pass one bit per beat to the next layer, *flash* or *no flash*. That record acts as a ratchet. The next layer can learn a rhythm without reconsidering every flicker, even while the detector remains free to revise its judgement on future beats.
+
+For a binary forecast, entropy and the original rotor gain $\sqrt{p(1-p)}$ both vanish at $0$ and $1$. Both peak at $p=1/2$, where entropy is $\log 2$ nats and the gain is $1/2$. A given signed discrepancy has its greatest influence on the hand there. Whether noise or an extra orthogonal turn keeps a belief near that point depends on the dynamics.
+
+Now ask [whether there are two lights](../The-Cost-of-a-Difference.md#the-other-light). With neither answer favoured, we could start a second hand at $1/2$. But it cannot recover the bearing of a flash we failed to record. At a fixed memory budget, could we keep just one bit for each flash decision and spend the bits saved on bearing? Would we notice the second light sooner? How often would we imagine one on a foggy night?
+
+**Committing to an action has a measurable price.** If we always take a step the optimal policy would choose with probability $q$, the excess cost at that state and time is $-\log q$ nats per visit. That is about $0.0101$ at $q=0.99$ and $0.6931$ at $q=0.5$. This measures the cost of forcing a transition. We still have to measure what we save by storing a decision as a bit.
+
+[Original post, including the earlier claims](4eq-thesis-post.txt) · [Project note](project-note.md) · [Feasibility review and numerical checks](feasibility-review.md)
