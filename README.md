@@ -12,3 +12,4 @@ A narrow encounter can open a large space of possibilities. What should a learne
 * [The Python prototype](equus-pattern.py) illustrates the loop using complex phase rotation, QR lifting and boundary projection.
 * [Two pitch changes](two-pitch-changes.md) introduces the [Lean proofs of the memory bound](lean/README.md) and a [standalone pitch exercise](lean/FirstSteps.lean).
 * [How Much Must an Agent Remember to Answer One Yes-or-No Question?](https://aixiv.online/abs/2612.11050) is a one-page paper on aiXiv that states and proves the memory bound.
+* [When Must a Neuron Learn Opposites?](https://aixiv.online/abs/2612.11053) shows when a neuron needs opposite weight signs and why a perfect score on a finite test can hide the worst possible loss on a pair of inputs. [Lean proofs](lean/Equus/PositiveWeights.lean)

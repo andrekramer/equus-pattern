@@ -1,0 +1,11 @@
+Andre Kramer asked when a single neuron would have to assign opposite signs to two mutually exclusive inputs. He also asked whether a requirement derived from the worst case would survive evaluation by average error. He chose a one-page paper and asked for a Lean proof and a clear account of how the claim differs from earlier work.
+
+The starting point was an existing formal result about two decisions. A scalar record is saved before the agent learns which of two thresholds applies. If two equally likely signals leave the same record, the agent must use the same action for both at a given threshold. The loss is the payoff it gives up even when it chooses the better common action for that pair.
+
+Continuity makes the test sharp. If both extreme signals move the record to the same side of its neutral value, allowing equality, one extreme shares a record with a signal from the other half of the interval. One of the two fixed thresholds then gives the largest possible pair loss. For an affine neuron on the two exclusive inputs, the loss drops to zero precisely when its weights have opposite signs.
+
+OpenAI Codex found a way to pass a finite test while retaining that worst-case failure. Give the inputs positive weights $1$ and $\epsilon$. For signals in $[-d,d]$, a decoder can recover the signal exactly outside $(0,\epsilon d]$. As $\epsilon$ decreases to zero, this interval eventually misses every fixed finite set. Its probability tends to zero under any fixed joint distribution of signals and admissible thresholds. The pair $-d$ and $\epsilon d$, however, continues to produce the same record. Which pair fails changes with the weights.
+
+Codex compared the result with prior work on feature reconstruction and sparse support recovery. The paper claims a sharp bound for this decision problem and shows why small mean regret and perfect finite tests cannot certify opposite weight signs. It assumes exact arithmetic and makes no prediction about training dynamics.
+
+Codex drafted the paper and wrote the new Lean proofs, including the exact maximum and the simultaneous guarantee for finite tests and mean regret. It checked the new module against the original project and rebuilt the standalone archive with Lean 4.28.0 and cached dependencies. All ten audited statements used only the standard Lean axioms.

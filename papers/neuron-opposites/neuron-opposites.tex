@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=28mm,top=22mm,bottom=20mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{link}{HTML}{14546A}
+\hypersetup{colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link,
+  pdftitle={When Must a Neuron Learn Opposites?},pdfauthor={Andre Kramer}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.025}
+\newcommand{\source}{https://github.com/andrekramer/equus-pattern/blob/38a93680e23d1b235b82fcf7c8e8b4bea8b40041/lean/Equus}
+\title{When Must a Neuron Learn Opposites?}
+\author{Andre Kramer}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begingroup\centering
+  {\LARGE\bfseries\@title\par}
+  \vspace{4pt}{\large \@author\par}\endgroup\vspace{8pt}}
+\makeatother
+\renewenvironment{abstract}{\begingroup\small\leftskip=12pt\rightskip=12pt
+  \textbf{Abstract.}\enspace\ignorespaces}{\par\endgroup\vspace{5pt}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An affine neuron encodes two mutually exclusive inputs for a later binary
+decision. With two fixed thresholds, opposite weight signs are necessary and
+sufficient to improve on a constant record in worst-pair loss. Yet two
+positive weights can pass any fixed finite test while giving arbitrarily small
+mean regret under any fixed distribution.
+\end{abstract}
+
+\textbf{Setup.}
+For \(d>0\) and \(x\in[-d,d]\), the inputs are \(x_+\) and \((-x)_+\),
+where \(u_+=\max(u,0)\). The agent stores one exact real \(E(x)\) before
+learning \(t\in\{-d/2,d/2\}\). Given \(E(x)\) and \(t\), any rule may choose
+between acting for \(2(x-t)\) and waiting for zero. Regret is the payoff
+lost relative to the better action.
+
+\textbf{Pair loss.}
+Suppose \(x,y\) are equally likely and \(E(x)=E(y)\). Even if told the
+pair, the decoder must take the same action for both at a fixed \(t\).
+Its least mean regret is
+\[
+ L_t(x,y)=(x-t)_++(y-t)_+-(x+y-2t)_+
+         =\frac{|x-t|+|y-t|-|x+y-2t|}{2}.
+\]
+This is zero unless the signals straddle \(t\), in which case it is the
+smaller distance to \(t\). Hence \(L_t\le d/2\). Write \(W(E)\) for the
+maximum over all such pairs and both thresholds. A constant record attains
+\(d/2\) on the endpoints.
+
+\textbf{Theorem 1.}
+For any continuous \(E\), \(W(E)<d/2\) forces \(E(0)\) to lie strictly
+between \(E(-d)\) and \(E(d)\). For an affine neuron the exact result is
+\[
+ E(x)=c+a x_+ + b(-x)_+
+ \qquad\Longrightarrow\qquad
+ W(E)=\begin{cases}0 & ab<0,\\ d/2 & ab\ge 0.\end{cases}
+\]
+\textit{Proof.}
+If both endpoint codes lie on the same side of \(E(0)\), allowing equality,
+the intermediate value theorem gives \(E(d)=E(y)\) for some \(y\le0\) or
+\(E(-d)=E(y)\) for some \(y\ge0\). The corresponding threshold \(d/2\) or
+\(-d/2\) gives loss \(d/2\). For the neuron this covers \(ab\ge0\).
+If \(ab<0\), the code is strictly monotone, so it never merges distinct
+signals.\hfill\(\square\)
+
+\textbf{Theorem 2.}
+Fix any finite test set of signals, any joint distribution of \((x,t)\)
+and any \(\delta>0\). Two strictly positive weights and one decoder suffice
+for exact answers on the test set at both thresholds and mean regret below
+\(\delta\), while \(W(E)=d/2\).
+
+\textit{Proof.}
+Take \(E_\epsilon(x)=x_++\epsilon(-x)_+\) with \(0<\epsilon<1\).
+For record \(z\), estimate \(x\) by \(-z/\epsilon\) if \(z\le\epsilon d\)
+and by \(z\) otherwise. Act if the estimate exceeds \(t\). The estimate is
+exact outside \((0,\epsilon d]\). As \(\epsilon\downarrow0\), this interval
+eventually misses every fixed finite set. Its probability tends to zero,
+even with an atom at zero. Regret is bounded by \(3d\), so its mean tends
+to zero. Yet \(-d\) and \(\epsilon d\) always share a code and incur pair
+loss \(d/2\) at \(t=-d/2\).\hfill\(\square\)
+
+\textbf{Scope and prior work.}
+Prior work studies opposite weights for reconstruction~\mbox{\cite{elhage,shi}}
+and worst-case recovery of sparse binary supports~\cite{ivan}.
+We give a sharp decision bound for two thresholds and show that small mean
+regret and perfect finite tests cannot certify opposite signs. We assume
+exact arithmetic and make no claim about training dynamics.
+
+\par\vspace{6pt}
+{\small
+\hrule
+\vspace{6pt}
+\textbf{Lean 4.28.0.}
+The archive includes the \href{\source/TwoListeners.lean\#L46-L94}{pair bound},
+\texttt{affine\_maximum} and \texttt{separation}.
+
+\textbf{AI assistance.} OpenAI Codex drafted the note, derived Theorem~2 and wrote its Lean proof.
+\par}
+\begingroup
+\footnotesize
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{3}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{elhage}
+N. Elhage et al. \textit{Toy Models of Superposition}.
+\href{https://arxiv.org/abs/2209.10652}{arXiv:2209.10652} (2022), p.~14.
+\bibitem{shi}
+D. Shi, X. Li, A. Han and J. M. Hernández-Lobato.
+\textit{Feature Superposition in Neural Networks: From Theory to Practice}.
+\href{https://arxiv.org/abs/2609.06862v2}{arXiv:2609.06862v2} (2026), Example~2.4.
+\bibitem{ivan}
+M. I. Ivanitskiy, J. Jasper, E. J. King and D. G. Mixon.
+\textit{Towards a mathematical theory of superposition}.
+\href{https://arxiv.org/abs/2608.27540}{arXiv:2608.27540} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
