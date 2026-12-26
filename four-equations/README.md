@@ -151,4 +151,20 @@ Now ask [whether there are two lights](../The-Cost-of-a-Difference.md#the-other-
 
 **Committing to an action has a measurable price.** If we always take a step the optimal policy would choose with probability $q$, the excess cost at that state and time is $-\log q$ nats per visit. That is about $0.0101$ at $q=0.99$ and $0.6931$ at $q=0.5$. This measures the cost of forcing a transition. We still have to measure what we save by storing a decision as a bit.
 
+### Can a population change its mind when every hand is stuck?
+
+Suppose one hand is certain of red and another is certain of blue. Neither moves under the original R-rule. Yet on the [second draw](#why-the-path-matters) a controller that chooses between them with equal probability gets the odds exactly right. The ability to change can live in **which hands we keep and how we choose among them**.
+
+**Within a learner**, the R-rule decides how far to turn the hand after each observation. **Across learners**, we can try different rules for turning it. Comparing a rotor with a running average is a benchmark. The comparison becomes part of **variation, selection and retention (VSR)** when the results help decide which learners survive and which variants we try next. In [inertial VSR](../enriched-four-strokes.md#retain), offspring also inherit part of a parent's last direction of change.
+
+Our [proposed Lean test](inertial-vsr.md) asks how the excess cost falls as the learner gets more chances to find and keep a missing response. Whether inherited momentum helps it do so sooner is a separate question.
+
+### Can VSR select its own rules?
+
+We took a first step in [Four Beats](../four-beats/retention.md#what-did-we-supply). One population learnt how to respond to the music. Across many practice duets, a second population evolved rules for deciding which teams to keep and when to bring them back.
+
+We could apply VSR **recursively**. Let the second population vary the rules for generating offspring as well as the rules for retention. How wide a variation should we try after a run of mistakes? How long should we keep a losing team? Score each set of rules by how well the populations it guides cope with later changes. We could then use the same process to select the second population's own rules for variation and retention.
+
+Does another level help on unfamiliar changes once we count the memory, trials and computation used at every level?
+
 [Original post, including the earlier claims](4eq-thesis-post.txt) · [Project note](project-note.md) · [Feasibility review and numerical checks](feasibility-review.md)
