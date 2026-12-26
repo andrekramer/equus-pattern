@@ -135,6 +135,19 @@ We can study [the geometry of the R-rule](#the-geometry-of-the-r-rule) independe
 
 These goals concern a single update in the interior. Whether it improves the cost of a whole path remains a separate question.
 
+### Price curvature and prediction loss
+
+For the [shared-bit example](shared-bit.md#the-connection-to-the-r-rule) in [Feng, Proposition 19.1](https://arxiv.org/pdf/2612.21913#page=127), let $s$ denote log radius. Use natural logs and Feng's choice of scale.
+
+$$
+U(s)=3\log(1+e^{2s}),\qquad
+p_s=\frac{e^{2s}}{1+e^{2s}},\qquad
+P_s=(1-p_s,p_s).
+$$
+
+- [ ] **Price curvature.** Show that $U''(s)=12p_s(1-p_s)=12g(p_s)^2$ for every real $s$, where $g(p)=\sqrt{p(1-p)}$ is the original R-rule gain.
+- [ ] **Tangent gap and KL divergence.** Show that $U(s+h)-U(s)-hU'(s)=3D_{\mathrm{KL}}(P_s\Vert P_{s+h})$ for all real $s,h$. Here $P_s$ generates the observations and $P_{s+h}$ supplies the forecast.
+
 ## The geometry of the R-rule
 
 **How much does it cost to be slow to change your mind?** A light misses a beat. Keeping our clock steady may be sensible if fog hid one flash. What if the rhythm has changed?
@@ -174,6 +187,14 @@ $$
 **The R-rule's gain is exactly how fast the forecast changes per unit of Fisher–Rao distance.** Using that gain to damp the turn is a modelling choice.
 
 For a fixed target angle $a$ in the first quadrant, the [squared Hellinger distance](https://cs.brown.edu/courses/csci1951-w/lec/lec%2011%20notes.pdf#page=3) to the target distribution is $1-\cos(\theta-a)$. At an interior angle the negative Fisher natural gradient of this loss is $\tfrac14\sin(a-\theta)$. The R-rule follows that direction with a step size of $4\eta\sqrt{p(1-p)}$.
+
+### What does it cost to share one bit?
+
+In [Euclidean tensor geometry](https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2), the spectral price of one binary label shared across several sites is the normalized mean width of their convex hull. For three sites it is half the perimeter of their triangle.
+
+[Feng's weighted example](https://arxiv.org/pdf/2612.21913#page=127) keeps the triangle fixed and varies the odds of the two labels. The [price curve](#price-curvature-and-prediction-loss) bends most where the R-rule gain is largest. Starting at even odds and moving to four-to-one, the gap above the tangent divided by three is $\log(5/4)$ nats. That is exactly the extra cost of making the first draw fair in [our urn example](#why-the-path-matters).
+
+Could we use this geometry to measure disagreement among State, Action and Norm? [The shared-bit note](shared-bit.md) explores that possibility and explains what we would need to establish before calling it a lower bound on the cost of synchronising them.
 
 ## What is still speculative
 
