@@ -1,0 +1,9 @@
+Andre Kramer asked for a one-page note about an agent that records a history before it knows which yes-or-no question it will face. He chose to focus on a single theorem, with a short proof, an example and a link to the Lean formalization. The question was whether asking for just one sign could reduce the memory needed to recover linear scores.
+
+OpenAI Codex wrote the Lean proof of the memory theorem and drafted the note. The formalization was already in the public repository when work on the paper began. It lets the encoder use any continuous function and the decoder use any rule. At a zero score, either answer is acceptable.
+
+The key step is to find two histories that require different decisions. Showing that a record loses a score’s magnitude would leave open the possibility that it preserves the sign. Instead, the Borsuk–Ulam theorem gives opposite histories with identical records when the memory dimension is too small. Choosing the sphere inside the row space ensures that at least one score is nonzero. That question forces opposite answers.
+
+Kramer asked how much of the result was already known. Codex compared the argument with Katende’s result on exact score recovery and with a reconstruction bound recorded by Krieg and coauthors. The latter gives a second way to obtain the lower bound. On the unit cube, knowing the signs lets a decoder estimate each coordinate by $1/2$ or $-1/2$. This would beat the known worst-case error bound if the encoder used fewer coordinates than the rank. The note identifies its contribution as the sign-only formulation and its Lean proof.
+
+Codex rebuilt the three memory modules with Lean 4.28.0 and checked the axiom dependencies of the theorem, the one-pass update and the imported Borsuk–Ulam theorem. All three reported only the standard Lean axioms. The source archive includes the pinned HamSandwich formalization of Borsuk–Ulam by akopjan, its license and instructions for repeating the checks.

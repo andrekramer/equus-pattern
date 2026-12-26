@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=30mm,top=25mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{link}{HTML}{14546A}
+\hypersetup{colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link,
+  pdftitle={How Much Must an Agent Remember to Answer One Yes-or-No Question?},
+  pdfauthor={Andre Kramer}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{6pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\source}{https://github.com/andrekramer/equus-pattern/blob/38a93680e23d1b235b82fcf7c8e8b4bea8b40041/lean}
+
+\title{How Much Must an Agent Remember to Answer One Yes-or-No Question?}
+\author{Andre Kramer}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begingroup\centering
+  {\LARGE\bfseries\leftskip=45pt plus 1fil\rightskip=45pt plus 1fil \@title\par}
+  \vspace{4pt}{\large \@author\par}\endgroup\vspace{8pt}}
+\makeatother
+\renewenvironment{abstract}{\begingroup\small\leftskip=12pt\rightskip=12pt
+  \textbf{Abstract.}\enspace\ignorespaces}{\par\endgroup\vspace{5pt}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Previous results establish the memory dimension required to recover linear scores
+exactly. We show that the same dimension is necessary even when an agent is
+required to make only a single binary decision, selected after compression.
+With continuous encoding, the minimum number of real coordinates is the rank
+of the score matrix.
+\end{abstract}
+
+\textbf{Problem.}
+The agent knows a matrix \(A\in\R^{q\times k}\), one row per possible question.
+It encodes a history \(x\in\R^k\) as \(E(x)\in\R^m\). Only then is a row \(i\)
+revealed. The encoder \(E\) must be continuous but may be nonlinear.
+The decoder \(D\) may use any rule. The pair is \emph{exact} if, for every \(x\)
+and \(i\), \(D(E(x),i)\) answers yes when \((Ax)_i>0\) and no when \((Ax)_i<0\).
+Either answer is valid at zero. Without continuity, one integer could encode all the answers.
+
+\textbf{Memory theorem.} For every such matrix \(A\) and integer \(m\ge 0\),
+\[
+   \text{an exact pair }(E,D)\text{ exists}
+   \quad\Longleftrightarrow\quad m \ge \rank A .
+\]
+\textit{Proof.}
+Let \(C\) consist of \(r=\rank A\) independent rows of \(A\).
+Store \(Cx\). Every requested score is a linear combination of these \(r\) numbers.
+Starting at zero, the agent adds \(x_j\) times column \(j\) of \(C\) as each input
+arrives. Any extra coordinates can stay zero.
+
+Conversely, suppose \(m<r\). The row space of \(A\) contains a subspace \(V\)
+of dimension \(m+1\). On its unit sphere, the Borsuk--Ulam theorem~\cite{borsuk}
+gives an \(x\) with \(E(x)=E(-x)\). Since \(V\) is orthogonal to \(\ker A\)
+and \(x\ne0\), we have \(Ax\ne0\). Some row therefore requires opposite answers
+on \(x\) and \(-x\), yet the decoder receives identical inputs.\hfill\(\square\)
+
+\textbf{Relation to prior work.}
+Katende~\cite[Thm.~2.2, \(K=1\)]{katende} obtains this rank for exact recovery
+of the requested score. Our contribution is the sign-only formulation and its
+Lean proof. The lower bound also follows from Krieg et al.~\cite[p.~4]{krieg}.
+On \([-1,1]^r\), fewer than \(r\) nonadaptive continuous measurements give
+worst-case reconstruction error at least \(1\) in the maximum norm. Choose a
+linear right inverse \(S\) of \(C\). For any \(y\) in the cube, \(CSy=y\), so
+from \(E(Sy)\) we can ask for the sign of each coordinate of \(y\). Decoding
+yes as \(1/2\) and no as \(-1/2\) gives error at most \(1/2\), so \(m\ge r\).
+
+\textbf{Application to route choice.}
+Let \((c,t)\in\R^2\) be the signed savings in monetary units and minutes from
+choosing one route over another. A user later picks a price \(\lambda\) per minute from a finite menu.
+The agent decides by the sign of \(c+\lambda t\). For example, \((3,-2)\) and
+\((1,0)\) both score \(1\) at \(\lambda=1\) but require opposite choices at
+\(\lambda=2\). Two distinct prices give independent rows \((1,\lambda)\).
+Two coordinates are therefore necessary, and keeping \(c,t\) covers the whole menu.
+
+\par\vspace{12pt}
+{\small
+\hrule
+\vspace{7pt}
+\textbf{Lean 4.28.0.} See
+\href{\source/Equus/Memory.lean\#L18-L27}{definitions},
+\href{\source/Equus/Dimension.lean\#L54-L57}{\texttt{canRetain\_iff\_rank\_le}}
+and \href{\source/Equus/Memory.lean\#L101-L106}{\texttt{retain\_stream}}
+at \href{\source/README.md}{commit \texttt{38a9368}}.
+The source archive includes the Borsuk--Ulam proof from \texttt{akopjan/HamSandwich}
+(\texttt{76202db}). In the archive's \texttt{lean/} directory, run
+\mbox{\texttt{lake exe cache get}} then \mbox{\texttt{lake build Equus.Dimension}}.
+
+\textbf{AI assistance.} OpenAI Codex drafted this note and wrote the Lean proof of the memory theorem.
+\par}
+
+\begingroup
+\footnotesize
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{borsuk}
+K. Borsuk.
+\href{https://doi.org/10.4064/fm-20-1-177-190}{Drei S\"atze \"uber die \(n\)-dimensionale euklidische Sph\"are}.
+\textit{Fund. Math.} \textbf{20} (1933), 177--190.
+\bibitem{katende}
+R. Katende.
+\textit{What Must Survive? Exact Task-Information--State Frontiers Under Partial Task Revelation}.
+\href{https://arxiv.org/abs/2609.21523}{arXiv:2609.21523v2} (2026).
+\bibitem{krieg}
+D. Krieg, E. Novak, L. Plaskota and M. Ullrich.
+\textit{Noisy nonlinear information and entropy numbers}.
+\href{https://arxiv.org/abs/2510.23213}{arXiv:2510.23213} (2025).
+\end{thebibliography}
+\endgroup
+\end{document}
