@@ -4,7 +4,7 @@ Given a clue about where a random walk ended, which paths probably led there? No
 
 **Our thesis** is that propagation, free energy, variational inference and optimal control give the same value when the controller can choose transition probabilities and pays relative entropy for changing them. In the Brownian case, the propagation is heat flow. When the terminal cost is the negative log-likelihood of the clue, the optimal controller generates exactly the Bayesian posterior over paths.
 
-This is an established identity. We plan to [formalize the finite case in Lean 4](#what-we-hope-to-prove-in-lean-4) and use it to test a [simple rotor](#what-is-still-speculative) as a practical approximation. This takes us back to a question at the heart of [Equus](../README.md). **How much must a learner remember to act nearly as well as the optimal controller?**
+This is an established identity. We plan to [formalize the finite case in Lean 4](#what-we-hope-to-prove-in-lean-4) and use it to test a [simple rotor](#the-geometry-of-the-r-rule) as a practical approximation. This takes us back to a question at the heart of [Equus](../README.md). **How much must a learner remember to act nearly as well as the optimal controller?**
 
 ## Why the path matters
 
@@ -104,7 +104,9 @@ See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variation
 
 ## What we hope to prove in Lean 4
 
-We plan to develop the proofs in public, using Codex to help write them and Lean to check them. The following goals cover any finite number of steps. All four are still open in this project.
+We plan to develop the proofs in public, using Codex to help write them and Lean to check them. The unchecked items below are open in this project.
+
+### The four equations for any finite number of steps
 
 - [ ] Check that matrix propagation and the sum over weighted paths agree.
 - [ ] Establish the variational minimum and uniqueness of the optimal path distribution, including the Bayesian special case.
@@ -124,7 +126,16 @@ $$
 
 This tells us where along the walk the controller paid too much. It combines the Gibbs variational identity with the [chain rule for relative entropy](https://sites.stat.columbia.edu/liam/teaching/neurostat-spr11/papers/EM/Cover%26Thomas-Ch2.pdf#page=12). [CSLib Frontier](https://www.cslib.io/cslib-frontier/CslibFrontier/Probability/DonskerVaradhan.html) and [Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/InformationTheory/KullbackLeibler/ChainRule.html) document related results. Those modules are outside the [existing project’s dependencies](../lean/lake-manifest.json), pinned for [Lean 4.28.0](../lean/lean-toolchain).
 
-## What is still speculative
+### Two goals for the binary R-rule
+
+We can study [the geometry of the R-rule](#the-geometry-of-the-r-rule) independently of the path problem. Use the existing [forecast and update](../lean/Equus/GeometricAllowance.lean) with $\epsilon=0$, $p=\cos^2\theta$ and $0<\theta<\pi/2$. Both goals use ordinary calculus in one angle.
+
+- [ ] **Fisher–Rao gain.** Starting from the Fisher information of the binary distribution $(p,1-p)$, show that the metric in the angle coordinate is $ds^2=4\,d\theta^2$. Check that the rate of change of the forecast per unit of Fisher–Rao length, $\left|dp/ds\right|$, equals the original gain $\sqrt{p(1-p)}$.
+- [ ] **Natural-gradient step for squared Hellinger loss.** Fix $a\in[0,\pi/2]$. Show that the squared Hellinger distance to $(\cos^2 a,\sin^2 a)$ is $1-\cos(\theta-a)$. Verify that `update 0 η θ a` takes exactly one step along the negative Fisher natural gradient of this loss with step size $4\eta\sqrt{p(1-p)}$ for $\eta>0$.
+
+These goals concern a single update in the interior. Whether it improves the cost of a whole path remains a separate question.
+
+## The geometry of the R-rule
 
 **How much does it cost to be slow to change your mind?** A light misses a beat. Keeping our clock steady may be sensible if fog hid one flash. What if the rhythm has changed?
 
@@ -135,7 +146,38 @@ p=\cos^2\theta,\qquad
 \theta'=\theta+\eta\sqrt{p(1-p)}\sin(a-\theta).
 $$
 
-The [existing Lean results](../lean/Equus/GeometricAllowance.lean) show when this hand freezes at certainty (`original_stuck`) and when a modified gain lets it move again (`revises_certainty`). We use Bayes as a benchmark for the approximation. The point $(\sqrt{p},\sqrt{1-p})$ lies on a circle, as in [Fisher–Rao geometry](https://arxiv.org/pdf/2304.14885#page=13). Whether a particular turn reduces the cost we care about is a separate question.
+The [existing Lean results](../lean/Equus/GeometricAllowance.lean) show when this hand freezes at certainty (`original_stuck`) and when a modified gain lets it move again (`revises_certainty`).
+
+### Why square the coordinates?
+
+For positive probabilities $p_b$ summing to one, let $\psi_b=\sqrt{p_b}$. The vector $\psi$ lies on the positive part of the unit sphere. Squaring each component recovers its probability. This Born-like rule has a classical explanation in [information geometry](https://arxiv.org/pdf/2304.14885#page=14).
+
+The squared length of a small displacement $v$ in a metric $g$ is $v^\top g v$. For a change in probabilities with $\sum_b dp_b=0$, the Fisher–Rao metric gives
+
+$$
+ds^2=\sum_b\frac{(dp_b)^2}{p_b}
+    =4\sum_b(d\psi_b)^2,\qquad \|\psi\|^2=1.
+$$
+
+We can measure lengths using Euclidean coordinates while the surface remains spherical. Fisher–Rao distance is twice the length of the shorter great-circle arc on this unit sphere. A unit rotor $R$ preserves the norm under $\psi'=R\psi\widetilde{R}$. A turn in a fixed plane containing $\psi$ traces a great-circle arc, a Fisher–Rao geodesic while it stays in the positive region. Successive turns in different planes can change course.
+
+### Where the gain comes in
+
+For two outcomes the hand is $\psi=(\cos\theta,\sin\theta)$ in the first quadrant. In the interior,
+
+$$
+ds^2=\frac{(dp)^2}{p(1-p)}=4(d\theta)^2,
+\qquad
+\left|\frac{dp}{ds}\right|=\sqrt{p(1-p)}.
+$$
+
+**The R-rule's gain is exactly how fast the forecast changes per unit of Fisher–Rao distance.** Using that gain to damp the turn is a modelling choice.
+
+For a fixed target angle $a$ in the first quadrant, the [squared Hellinger distance](https://cs.brown.edu/courses/csci1951-w/lec/lec%2011%20notes.pdf#page=3) to the target distribution is $1-\cos(\theta-a)$. At an interior angle the negative Fisher natural gradient of this loss is $\tfrac14\sin(a-\theta)$. The R-rule follows that direction with a step size of $4\eta\sqrt{p(1-p)}$.
+
+## What is still speculative
+
+The KL terms in [equation 3](#3-variational-inference) and [equation 4](#4-optimal-control) have the same [local geometry](https://www.jmlr.org/papers/volume18/14-467/14-467.pdf#page=7). For nearby distributions, KL is half the squared Fisher–Rao distance to second order. Moving closer to an observation in Hellinger distance gives no guarantee of reducing the cost of a whole path. We use Bayes as a benchmark for the approximation.
 
 A first experiment could compare an isolated missed flash with a lasting change of rhythm. Does the rotor adapt faster than a running average after a change, at the same level of error on steady nights? We would record each forecast before the next observation and score it against what arrives.
 
