@@ -16,5 +16,9 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 ## Experiments and open questions
 
-* [Four Beats](four-beats.md) asks how a listener learns when to come in. [Was that a false alarm?](four-beats/false-alarm.md) tests how soon it can tell a one-batch interruption from a lasting return.
+* [Four Beats](four-beats.md) asks how a listener learns when to come in.
+  * [Was that a false alarm?](four-beats/false-alarm.md) After 32 more phrases, both copies of the listener favoured the right rhythm in 255 of 256 pairs and 253 of 256 on a repeat with fresh seeds.
 * [Four Equations](four-equations/README.md) asks how much it costs a learner to be slow to change its mind.
+  * [What does it cost to forget one bit?](four-equations/forgetting-one-bit.md) When a fair cue swaps the odds, forgetting it costs at least $-\log(2g(p))$ nats, where $g(p)=\sqrt{p(1-p)}$ is the R-rule gain. [Lean proof](lean/Equus/ForgettingBit.lean)
+  * [R-rule geometry](four-equations/bayesian-evidence.md#what-geometry-gives-us) shows that the same gain measures how fast the forecast changes per unit of Fisher–Rao distance. [Lean proof](lean/Equus/RRuleGeometry.lean)
+  * [What evidence should turn the hand?](four-equations/bayesian-evidence.md) A signal of minus half the log likelihood ratio makes the R-rule agree with Bayes to first order whenever the target angle can encode it. [Lean proof](lean/Equus/BayesianEvidence.lean)
