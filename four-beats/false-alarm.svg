@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="title desc">
+<title id="title">One surprising batch, two possible futures</title>
+<desc id="desc">Mean held-out accuracy for the main schedule. Learned recall immediately helps if A lasts. When B resumes the learned rule recovers from 49 to 91 percent correct after one batch of feedback.</desc>
+<rect width="1120" height="600" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f3c">
+<text x="40" y="46" text-anchor="start" font-size="30" font-weight="700" fill="#172f3c">One surprising batch, two possible futures</text>
+<text x="40" y="78" text-anchor="start" font-size="19" font-weight="400" fill="#172f3c">After 96 batches of A and 96 of B, the partner plays A once. What happens next?</text>
+<path d="M42,112 L84,112" stroke="#006d60" stroke-width="4" stroke-dasharray="none"/>
+<text x="96" y="118" text-anchor="start" font-size="17" font-weight="700" fill="#006d60">Learned rule</text>
+<path d="M264,112 L310,112" stroke="#ae4425" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="322" y="118" text-anchor="start" font-size="17" font-weight="700" fill="#ae4425">Hold the old leader once</text>
+<text x="1080" y="118" text-anchor="end" font-size="17" font-weight="400" fill="#47616a">Mean accuracy on held-out phrases</text>
+<text x="87" y="169" text-anchor="start" font-size="23" font-weight="700" fill="#172f3c">A continues</text>
+<text x="538" y="169" text-anchor="end" font-size="16" font-weight="700" fill="#006d60">92.8% → 94.7% after one batch</text>
+<path d="M87,439.0 L538,439.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="444.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">40%</text>
+<path d="M87,398.5 L538,398.5" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="403.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">50%</text>
+<path d="M87,358.0 L538,358.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="363.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">60%</text>
+<path d="M87,317.5 L538,317.5" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="322.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">70%</text>
+<path d="M87,277.0 L538,277.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="282.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">80%</text>
+<path d="M87,236.5 L538,236.5" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="241.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">90%</text>
+<path d="M87,196.0 L538,196.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="201.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">100%</text>
+<text x="87.0" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">0</text>
+<text x="106.6086956521739" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">1</text>
+<text x="165.43478260869566" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">4</text>
+<text x="243.8695652173913" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">8</text>
+<text x="322.304347826087" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">12</text>
+<text x="400.7391304347826" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">16</text>
+<text x="479.17391304347825" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">20</text>
+<text x="538.0" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">23</text>
+<path d="M106.6086956521739,196.0 L106.6086956521739,439.0" stroke="#869b9f" stroke-width="1" stroke-dasharray="3 4"/>
+<polyline points="87.00,410.89 106.61,304.09 126.22,285.29 145.83,269.06 165.43,259.76 185.04,253.22 204.65,248.11 224.26,243.63 243.87,239.27 263.48,235.70 283.09,233.10 302.70,230.70 322.30,228.27 341.91,226.01 361.52,224.74 381.13,223.12 400.74,221.55 420.35,220.58 439.96,219.61 459.57,218.47 479.17,217.84 498.78,217.42 518.39,215.79 538.00,214.91" stroke="#ae4425" stroke-width="3.5" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<circle cx="87.00" cy="410.89" r="5" fill="#ae4425" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="106.61" cy="304.09" r="5" fill="#ae4425" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="538.00" cy="214.91" r="5" fill="#ae4425" stroke="#fcfbf7" stroke-width="1.5"/>
+<polyline points="87.00,225.32 106.61,217.53 126.22,216.58 145.83,214.84 165.43,213.39 185.04,212.30 204.65,211.43 224.26,211.22 243.87,210.46 263.48,209.98 283.09,209.33 302.70,209.19 322.30,209.01 341.91,208.72 361.52,208.55 381.13,208.12 400.74,208.12 420.35,207.91 439.96,207.67 459.57,207.91 479.17,208.16 498.78,207.30 518.39,207.36 538.00,207.24" stroke="#006d60" stroke-width="3.5" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="87.00" cy="225.32" r="5" fill="#006d60" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="106.61" cy="217.53" r="5" fill="#006d60" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="538.00" cy="207.24" r="5" fill="#006d60" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="626" y="169" text-anchor="start" font-size="23" font-weight="700" fill="#172f3c">B resumes</text>
+<text x="1077" y="169" text-anchor="end" font-size="16" font-weight="700" fill="#006d60">49.1% → 90.6% after one batch</text>
+<path d="M626,439.0 L1077,439.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="444.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">40%</text>
+<path d="M626,398.5 L1077,398.5" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="403.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">50%</text>
+<path d="M626,358.0 L1077,358.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="363.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">60%</text>
+<path d="M626,317.5 L1077,317.5" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="322.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">70%</text>
+<path d="M626,277.0 L1077,277.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="282.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">80%</text>
+<path d="M626,236.5 L1077,236.5" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="241.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">90%</text>
+<path d="M626,196.0 L1077,196.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="614" y="201.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">100%</text>
+<text x="626.0" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">0</text>
+<text x="645.6086956521739" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">1</text>
+<text x="704.4347826086956" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">4</text>
+<text x="782.8695652173913" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">8</text>
+<text x="861.304347826087" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">12</text>
+<text x="939.7391304347826" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">16</text>
+<text x="1018.1739130434783" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">20</text>
+<text x="1077.0" y="463" text-anchor="middle" font-size="15" font-weight="400" fill="#47616a">23</text>
+<path d="M645.6086956521739,196.0 L645.6086956521739,439.0" stroke="#869b9f" stroke-width="1" stroke-dasharray="3 4"/>
+<polyline points="626.00,225.20 645.61,225.42 665.22,225.38 684.83,225.68 704.43,225.00 724.04,225.41 743.65,224.20 763.26,223.97 782.87,223.71 802.48,223.54 822.09,223.24 841.70,223.18 861.30,222.73 880.91,222.38 900.52,222.33 920.13,222.11 939.74,222.03 959.35,221.67 978.96,221.76 998.57,221.72 1018.17,221.11 1037.78,220.95 1057.39,220.71 1077.00,220.72" stroke="#ae4425" stroke-width="3.5" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<circle cx="626.00" cy="225.20" r="5" fill="#ae4425" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="645.61" cy="225.42" r="5" fill="#ae4425" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="1077.00" cy="220.72" r="5" fill="#ae4425" stroke="#fcfbf7" stroke-width="1.5"/>
+<polyline points="626.00,401.95 645.61,234.21 665.22,234.30 684.83,232.96 704.43,231.40 724.04,230.25 743.65,229.18 763.26,228.04 782.87,227.81 802.48,226.95 822.09,226.93 841.70,227.71 861.30,225.42 880.91,224.99 900.52,225.21 920.13,223.94 939.74,223.29 959.35,223.19 978.96,223.05 998.57,222.43 1018.17,222.30 1037.78,222.11 1057.39,222.09 1077.00,222.60" stroke="#006d60" stroke-width="3.5" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="626.00" cy="401.95" r="5" fill="#006d60" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="645.61" cy="234.21" r="5" fill="#006d60" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="1077.00" cy="222.60" r="5" fill="#006d60" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="560" y="498" text-anchor="middle" font-size="18" font-weight="400" fill="#172f3c">Batches of feedback since the surprise  ·  32 phrases per batch</text>
+<rect x="0" y="521" width="1120" height="79" fill="#e2f0ed"/>
+<text x="40" y="553" text-anchor="start" font-size="19" font-weight="700" fill="#172f3c">After one batch, both copies favoured the right rhythm</text>
+<text x="40" y="578" text-anchor="start" font-size="16" font-weight="400" fill="#47616a">Each count covers 64 paired seeds and four frozen rules.</text>
+<text x="787" y="553" text-anchor="middle" font-size="24" font-weight="700" fill="#006d60">255 / 256</text>
+<text x="787" y="578" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">Main</text>
+<text x="989" y="553" text-anchor="middle" font-size="24" font-weight="700" fill="#006d60">253 / 256</text>
+<text x="989" y="578" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">Repeat</text>
+</g>
+</svg>

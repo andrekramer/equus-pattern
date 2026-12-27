@@ -72,7 +72,7 @@ class Teams:
         self.v[:, self.parents:][vacant] = v[vacant]
         self.peak[:, self.parents:][vacant] = -1.
 
-    def play(self, cues, reward):
+    def play(self, cues, reward, *, hold=False):
         """Return the incumbent's realised payoff and whether a sleeper took over."""
         if self.started:
             self.propose()
@@ -102,6 +102,13 @@ class Teams:
         parents = rank[:, :self.parents].copy()
         parents[recall, 1:] = parents[recall, :-1].copy()
         parents[recall, 0] = play.argmax(axis=1)[recall]
+        if hold:
+            # One selection only. Still score the incumbent and update its records.
+            # Fill the other places by active rank, excluding the incumbent.
+            recall.fill(False)
+            parents[:, 0] = 0
+            others = rank[rank != 0].reshape(self.n, TEAMS - 1)
+            parents[:, 1:] = others[:, :self.parents - 1]
 
         # All remaining members, including those already idle, compete to stay.
         keep = (c[0] + c[1]*(self.peak - self.last) + c[2]*self.peak

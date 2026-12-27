@@ -202,6 +202,14 @@ Keeping those alternatives cost the population some chances to try new turns. It
 
 The turns in each team still cooperate through their common score. What changes if one explorer's output can steer another's next turn? We could **exchange the tendencies while leaving the positions and the present output alone**, then predict which later entries will change. A fair comparison with independent turns, a delay line and a general recurrent learner would have to count the extra storage and work as well as the number of phrases played.
 
+### Was that a false alarm?
+
+Suppose my partner plays the old order again, just once. Do I bring back the team that knew how to play it?
+
+We [made two copies of the listener](four-beats/false-alarm.md) after that one surprising batch. For one copy the old order lasted. For the other it disappeared again. **One more batch of 32 phrases** was enough for both copies to favour the right order in 255 of 256 pairs. With fresh listeners and different lengths of practice, it was 253 of 256.
+
+It could still hurt to get it wrong. When the old order vanished again, accuracy went from 49.15% to 90.57% after that first feedback. Holding the previous leader for one more batch would have spared us most of the mistakes. When the old order lasted, waiting cost us more than one batch. Half the listeners took until the eighth batch of new feedback to begin a run of three tests at 90% or better, a mark half had reached straight away with the learned rule.
+
 ### Could the population learn how much inertia to preserve?
 
 A rotor carries a tendency from one beat to the next. A team can also pass on some of the direction in which its turns and retention rates have been changing. The first kind of inertia acts while we play. The second acts while we learn.
