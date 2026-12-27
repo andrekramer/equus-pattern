@@ -102,6 +102,18 @@ The drift $u$ can use information available up to the current time and must have
 
 See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variational formula and [Lehec, §2.5](https://arxiv.org/pdf/1006.3028#page=9) for the drift. The continuous case is background for the finite project.
 
+## Work in progress
+
+| Question | What we know | What to try next |
+| --- | --- | --- |
+| How did the R-rule land on the [Fisher–Rao sphere](#why-square-the-coordinates)? | Squaring the hand's coordinates gives probabilities. Its turn scales with $g(p)=\sqrt{p(1-p)}$ and its forecast changes at $2g(p)$ per radian in magnitude. | [Check the geometry in Lean](#two-goals-for-the-binary-r-rule). The first-order response contains $g(p)^2=p(1-p)$. What evidence signal would make it match a Bayesian update? |
+| Can [certainty act as a ratchet](#when-one-question-settles-can-we-open-another) and uncertainty as a hinge? | The original hand freezes at $0$ and $1$. Its gain peaks at $1/2$, a possible starting point for a new distinction. | Compare passing a settled bit to the next layer with freezing the detector itself. Count false alarms after a missed flash and measure recovery after a change of rhythm. |
+| Can a learner escape a bad commitment? | The [four equations](#the-four-equations) give us a benchmark. An [orthogonal turn](4eq-thesis-post.txt) $-\beta\cos\theta\,IN$ changes the proposed direction. [Inertial VSR](inertial-vsr.md) can change which hand acts. | Vary the turn, fresh trials, retention and inherited momentum one at a time. Compare recovery time and excess control cost at equal budgets. |
+
+**A first two-state test.** Let the optimal probability of red switch from $0.99$ to $0.01$. Start one hand at $0.99$ and another at $1$ in separate runs. If the turn still carries the original gain, changing its direction alone cannot move the second hand. Can the population recover by recalling a different hand? Record which hand moved and which one made the decision.
+
+A three-site extension could track [mean width](shared-bit.md#a-possible-benchmark-for-equus) as State, Action and Norm change. Does their disagreement predict the extra cost of the next decision?
+
 ## What we hope to prove in Lean 4
 
 We plan to develop the proofs in public, using Codex to help write them and Lean to check them. The unchecked items below are open in this project.
