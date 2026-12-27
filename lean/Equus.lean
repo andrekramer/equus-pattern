@@ -15,3 +15,5 @@ import Equus.MutualReinforcement
 import Equus.Intervention
 import Equus.CHSH
 import Equus.TurnIdentification
+import Equus.ForgettingBit
+import Equus.FourBeatsCost

@@ -528,6 +528,8 @@ The total is four in both cases. Alice’s nod supplies a reference. For a unit 
 
 The [Lean counterexample](lean/Equus/Intervention.lean) gives Alice every reading she would ever see if she waited. Even with that whole sequence, she cannot always predict the result of nodding instead. Once she has nodded and seen the reply she can tell which cue came first.
 
+**[What would that one bit be worth?](four-equations/forgetting-one-bit.md)** Suppose the first cue is equally likely to be a nod or a wink. Let the two readings in the table set the odds Alice should give to red in a one-step control problem. If she keeps the first cue she can set the odds exactly. If all she keeps is the silent trace, [Lean checks](lean/Equus/FourBeatsCost.lean) that her least extra cost is $\tfrac12\log 2$ nats.
+
 For a learning experiment, let Alice glimpse the first cue and then take it away. If she only needs to forecast the silence, she can afford to forget its sign. If she may have to predict the effect of her own nod, that one bit earns its keep. Could inertial VSR learn which distinctions to retain as we change what the two players can do to one another?
 
 ### What can Alice and Bob observe together?

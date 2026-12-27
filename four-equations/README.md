@@ -118,6 +118,11 @@ A three-site extension could track [mean width](shared-bit.md#a-possible-benchma
 
 We plan to develop the proofs in public, using Codex to help write them and Lean to check them. The unchecked items below are open in this project.
 
+### What does it cost to forget one bit?
+
+- [x] [One-step control](forgetting-one-bit.md). A fair cue selects the optimal red probability $p$ or $1-p$, with $0<p<1$. If both cues leave the same record, the unique best choice is $1/2$. The [least extra cost](../lean/Equus/ForgettingBit.lean) is $-\log(2g(p))$ nats, using the original R-rule gain $g(p)=\sqrt{p(1-p)}$. Keeping the cue eliminates this excess.
+- [x] [Four Beats](../lean/Equus/FourBeatsCost.lean). Taking the readings after a common nod as the two targets, the whole silent trace leaves an excess of $\tfrac12\log 2$ nats even for the best controller.
+
 ### The four equations for any finite number of steps
 
 - [ ] Check that matrix propagation and the sum over weighted paths agree.
