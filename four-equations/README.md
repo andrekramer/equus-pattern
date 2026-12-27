@@ -106,7 +106,7 @@ See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variation
 
 | Question | What we know | What to try next |
 | --- | --- | --- |
-| How did the R-rule land on the [Fisher–Rao sphere](#why-square-the-coordinates)? | Squaring the hand's coordinates gives probabilities. Its turn scales with $g(p)=\sqrt{p(1-p)}$ and its forecast changes at $2g(p)$ per radian in magnitude. | [Check the geometry in Lean](#two-goals-for-the-binary-r-rule). The first-order response contains $g(p)^2=p(1-p)$. What evidence signal would make it match a Bayesian update? |
+| How did the R-rule land on the [Fisher–Rao sphere](#why-square-the-coordinates)? | [Lean confirms](#two-goals-for-the-binary-r-rule) that the gain is the speed of the forecast per unit of Fisher–Rao length. [Half the log likelihood ratio, with a minus sign](bayesian-evidence.md), gives the Bayesian response to first order. | Can we bound the forecast error after $n$ equal turns that share one observation and recompute the target each time? |
 | Can [certainty act as a ratchet](#when-one-question-settles-can-we-open-another) and uncertainty as a hinge? | The original hand freezes at $0$ and $1$. Its gain peaks at $1/2$, a possible starting point for a new distinction. | Compare passing a settled bit to the next layer with freezing the detector itself. Count false alarms after a missed flash and measure recovery after a change of rhythm. |
 | Can a learner escape a bad commitment? | The [four equations](#the-four-equations) give us a benchmark. An [orthogonal turn](4eq-thesis-post.txt) $-\beta\cos\theta\,IN$ changes the proposed direction. [Inertial VSR](inertial-vsr.md) can change which hand acts. | Vary the turn, fresh trials, retention and inherited momentum one at a time. Compare recovery time and excess control cost at equal budgets. |
 
@@ -145,12 +145,16 @@ This tells us where along the walk the controller paid too much. It combines the
 
 ### Two goals for the binary R-rule
 
-We can study [the geometry of the R-rule](#the-geometry-of-the-r-rule) independently of the path problem. Use the existing [forecast and update](../lean/Equus/GeometricAllowance.lean) with $\epsilon=0$, $p=\cos^2\theta$ and $0<\theta<\pi/2$. Both goals use ordinary calculus in one angle.
+We use the existing [forecast and update](../lean/Equus/GeometricAllowance.lean) with $\epsilon=0$, $p=\cos^2\theta$ and $0<\theta<\pi/2$.
 
-- [ ] **Fisher–Rao gain.** Starting from the Fisher information of the binary distribution $(p,1-p)$, show that the metric in the angle coordinate is $ds^2=4\,d\theta^2$. Check that the rate of change of the forecast per unit of Fisher–Rao length, $\left|dp/ds\right|$, equals the original gain $\sqrt{p(1-p)}$.
-- [ ] **Natural-gradient step for squared Hellinger loss.** Fix $a\in[0,\pi/2]$. Show that the squared Hellinger distance to $(\cos^2 a,\sin^2 a)$ is $1-\cos(\theta-a)$. Verify that `update 0 η θ a` takes exactly one step along the negative Fisher natural gradient of this loss with step size $4\eta\sqrt{p(1-p)}$ for $\eta>0$.
+- [x] [Fisher–Rao gain](../lean/Equus/RRuleGeometry.lean). The binary Fisher information gives $ds^2=4\,d\theta^2$. The rate of change of the forecast per unit of Fisher–Rao length, $\left|dp/ds\right|$, equals the original gain $\sqrt{p(1-p)}$.
+- [x] [Natural-gradient step](../lean/Equus/RRuleGeometry.lean). For a fixed target $a\in[0,\pi/2]$, the squared Hellinger distance is $1-\cos(\theta-a)$. For $\eta>0$, `update 0 η θ a` takes one step along the negative Fisher natural gradient of this loss with step size $4\eta\sqrt{p(1-p)}$.
 
-These goals concern a single update in the interior. Whether it improves the cost of a whole path remains a separate question.
+### What signal matches Bayesian evidence?
+
+- [x] [First-order agreement](../lean/Equus/BayesianEvidence.lean). Let $\ell=\log(L_R/L_B)$ for positive red and blue likelihoods. When the step size is also the fraction of evidence applied, the original turn matches Bayes to first order exactly when $\sin(a-\theta)=-\ell/2$. A first-quadrant target exists exactly when $-2\sqrt p\leq\ell\leq 2\sqrt{1-p}$.
+
+The [derivation and urn example](bayesian-evidence.md) show why matching the initial slope can still leave an error after one full turn. Whether a given turn improves the cost of a whole path remains a separate question.
 
 ### Price curvature and prediction loss
 
