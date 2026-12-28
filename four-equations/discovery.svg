@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img" aria-labelledby="title desc">
+<title id="title">What survived the red interval?</title>
+<desc id="desc">Blue is favoured for twelve ticks, red for twelve and blue for twelve more. Protection preserves a blue majority in the reserve even when it is rarely selected. On return, blue actions recover sooner.</desc>
+<rect width="1160" height="560" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f3c">
+<text x="36" y="44" font-size="31" font-weight="700" text-anchor="start" fill="#172f3c">What survived the red interval?</text>
+<text x="1124" y="43" font-size="18" font-weight="400" text-anchor="end" fill="#47616a">Two local trials per tick  ·  90% reliable cues</text>
+<path d="M38,81 L84,81" stroke="#006d60" stroke-width="4" stroke-dasharray="none"/>
+<text x="94" y="87" font-size="18" font-weight="700" text-anchor="start" fill="#006d60">Protect the idle reserve</text>
+<path d="M364,81 L410,81" stroke="#ae4425" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="420" y="87" font-size="18" font-weight="700" text-anchor="start" fill="#ae4425">Allow replacement during red</text>
+<text x="92" y="137" font-size="23" font-weight="700" text-anchor="start" fill="#172f3c">Reserve favours blue</text>
+<rect x="245.0" y="153" width="153" height="252" fill="#f5e8df"/>
+<text x="168.5" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#47616a">Blue</text>
+<text x="321.5" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#47616a">Red</text>
+<text x="474.5" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#47616a">Blue returns</text>
+<path d="M92.0,405 L551.0,405" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="80" y="410" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">0%</text>
+<path d="M92.0,353.0 L551.0,353.0" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="80" y="358.0" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">25%</text>
+<path d="M92.0,301.0 L551.0,301.0" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="80" y="306.0" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">50%</text>
+<path d="M92.0,249.0 L551.0,249.0" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="80" y="254.0" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">75%</text>
+<path d="M92.0,197 L551.0,197" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="80" y="202" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">100%</text>
+<text x="92.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">0</text>
+<text x="168.5" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">6</text>
+<text x="245.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">12</text>
+<text x="321.5" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">18</text>
+<text x="398.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">24</text>
+<text x="474.5" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">30</text>
+<text x="551.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">36</text>
+<path d="M398.0,405 L398.0,197" stroke="#47616a" stroke-width="1.5" stroke-dasharray="3 4"/>
+<polyline points="92.00,405.00 104.75,405.00 117.50,405.00 130.25,405.00 143.00,390.07 155.75,357.45 168.50,321.12 181.25,288.86 194.00,263.19 206.75,243.85 219.50,229.75 232.25,219.67 245.00,212.59 257.75,221.93 270.50,221.88 283.25,222.87 296.00,222.87 308.75,223.01 321.50,223.04 334.25,223.09 347.00,223.12 359.75,223.16 372.50,223.20 385.25,223.23 398.00,223.27 410.75,222.25 423.50,214.02 436.25,209.53 449.00,205.54 461.75,202.93 474.50,201.04 487.25,199.77 500.00,198.90 512.75,198.31 525.50,197.91 538.25,197.64 551.00,197.46" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="398.0" cy="223.27" r="5.5" fill="#006d60" stroke="white" stroke-width="1.5"/>
+<polyline points="92.00,405.00 104.75,405.00 117.50,405.00 130.25,405.00 143.00,390.07 155.75,357.45 168.50,321.12 181.25,288.86 194.00,263.19 206.75,243.85 219.50,229.75 232.25,219.67 245.00,212.59 257.75,224.83 270.50,247.49 283.25,286.25 296.00,322.22 308.75,348.89 321.50,367.30 334.25,379.72 347.00,388.04 359.75,393.58 372.50,397.29 385.25,399.77 398.00,401.44 410.75,400.19 423.50,394.90 436.25,386.41 449.00,365.87 461.75,334.01 474.50,301.47 487.25,273.62 500.00,251.88 512.75,235.68 525.50,223.95 538.25,215.62 551.00,209.78" fill="none" stroke="#ae4425" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<circle cx="398.0" cy="401.44" r="5.5" fill="#ae4425" stroke="white" stroke-width="1.5"/>
+<text x="321.5" y="458" font-size="16" font-weight="400" text-anchor="middle" fill="#47616a">Decisions since the first switch</text>
+<text x="92" y="500" font-size="18" font-weight="400" text-anchor="start" fill="#172f3c">At the end of red</text>
+<text x="92" y="534" font-size="24" font-weight="700" text-anchor="start" fill="#006d60">87.4%</text>
+<text x="183" y="532" font-size="17" font-weight="400" text-anchor="start" fill="#47616a">versus</text>
+<text x="252" y="534" font-size="24" font-weight="700" text-anchor="start" fill="#ae4425">1.7%</text>
+<text x="660" y="137" font-size="23" font-weight="700" text-anchor="start" fill="#172f3c">Selected hand favours blue</text>
+<rect x="813.0" y="153" width="153" height="252" fill="#f5e8df"/>
+<text x="736.5" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#47616a">Blue</text>
+<text x="889.5" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#47616a">Red</text>
+<text x="1042.5" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#47616a">Blue returns</text>
+<path d="M660.0,405 L1119.0,405" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="648" y="410" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">0%</text>
+<path d="M660.0,353.0 L1119.0,353.0" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="648" y="358.0" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">25%</text>
+<path d="M660.0,301.0 L1119.0,301.0" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="648" y="306.0" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">50%</text>
+<path d="M660.0,249.0 L1119.0,249.0" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="648" y="254.0" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">75%</text>
+<path d="M660.0,197 L1119.0,197" stroke="#c7d4d4" stroke-width="1" stroke-dasharray="none"/>
+<text x="648" y="202" font-size="15" font-weight="400" text-anchor="end" fill="#47616a">100%</text>
+<text x="660.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">0</text>
+<text x="736.5" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">6</text>
+<text x="813.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">12</text>
+<text x="889.5" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">18</text>
+<text x="966.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">24</text>
+<text x="1042.5" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">30</text>
+<text x="1119.0" y="430" font-size="15" font-weight="400" text-anchor="middle" fill="#47616a">36</text>
+<path d="M991.5,405 L991.5,197" stroke="#47616a" stroke-width="1.5" stroke-dasharray="3 4"/>
+<polyline points="660.00,405.00 672.75,405.00 685.50,405.00 698.25,405.00 711.00,390.07 723.75,357.45 736.50,321.17 749.25,289.13 762.00,263.91 774.75,245.15 787.50,231.66 800.25,222.16 813.00,215.55 825.75,238.59 838.50,370.53 851.25,386.61 864.00,398.31 876.75,399.84 889.50,400.86 902.25,401.01 915.00,401.10 927.75,401.11 940.50,401.12 953.25,401.12 966.00,401.12 978.75,385.72 991.50,246.56 1004.25,227.69 1017.00,211.89 1029.75,208.05 1042.50,205.22 1055.25,203.93 1068.00,203.05 1080.75,202.51 1093.50,202.14 1106.25,201.91 1119.00,201.75" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="991.5" cy="246.56" r="5.5" fill="#006d60" stroke="white" stroke-width="1.5"/>
+<polyline points="660.00,405.00 672.75,405.00 685.50,405.00 698.25,405.00 711.00,390.07 723.75,357.45 736.50,321.17 749.25,289.13 762.00,263.91 774.75,245.15 787.50,231.66 800.25,222.16 813.00,215.55 825.75,238.59 838.50,370.52 851.25,386.61 864.00,398.36 876.75,400.10 889.50,401.57 902.25,402.26 915.00,402.89 927.75,403.39 940.50,403.79 953.25,404.10 966.00,404.34 978.75,402.42 991.50,395.41 1004.25,386.67 1017.00,366.01 1029.75,334.20 1042.50,301.81 1055.25,274.28 1068.00,253.02 1080.75,237.39 1093.50,226.22 1106.25,218.39 1119.00,212.96" fill="none" stroke="#ae4425" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<circle cx="991.5" cy="395.41" r="5.5" fill="#ae4425" stroke="white" stroke-width="1.5"/>
+<text x="889.5" y="458" font-size="16" font-weight="400" text-anchor="middle" fill="#47616a">Decisions since the first switch</text>
+<text x="660" y="500" font-size="18" font-weight="400" text-anchor="start" fill="#172f3c">Two ticks after blue returns</text>
+<text x="660" y="534" font-size="24" font-weight="700" text-anchor="start" fill="#006d60">76.2%</text>
+<text x="751" y="532" font-size="17" font-weight="400" text-anchor="start" fill="#47616a">versus</text>
+<text x="820" y="534" font-size="24" font-weight="700" text-anchor="start" fill="#ae4425">4.6%</text>
+</g>
+</svg>

@@ -41,6 +41,10 @@ $$
 
 At $\rho=0.2$, five trials would lower the upper bound from $0.6931$ to $0.2271$ nats. The policy randomises **at the draw**. If each search instead picks one permanent winner, each resulting deterministic policy pays $\log 2$ extra on the second draw, even if half the winners are blue. The bound counts control cost. We would report the trials and storage separately.
 
+## What the two-state test found
+
+In the [search experiment](discovery.md#does-the-search-rule-matter), the population starts with two red copies. With two local trials per tick, inheriting the last successful direction raised the probability of finding exact blue within 12 ticks from 69.58% to 92.28%. It also raised the cost of the reversal to red. Here a hand can propose a probability between zero and one. The retained-set formula above applies to definite responses.
+
 ## What would count as evidence for inertia?
 
 The bound allows correlated trials. It gives no special credit to momentum. A population that varies only the learning rate of a hand frozen at red has no way to reach blue. To test that idea, give variants an ordered parameter such as an angle. Compare inherited motion with zero inherited motion at the same mutation scale, fresh proposal rate, storage and number of evaluations. Separately switch off protection for the alternative.

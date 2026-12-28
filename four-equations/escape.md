@@ -36,7 +36,7 @@ $$
 N_1\big[D_{\rm KL}(p_0\Vert q)-D_{\rm KL}(0\Vert q)\big]
 $$
 
-on that cue string, since selection depends only on the cues. From certainty on a switch, each use saves $\log 99$ nats. This accounts for the entire 48.19-nat saving. The experiment supplies the alternative in advance. How a population discovers and retains it is [another question](inertial-vsr.md).
+on that cue string, since selection depends only on the cues. From certainty on a switch, each use saves $\log 99$ nats. This accounts for the entire 48.19-nat saving. The experiment supplies the alternative in advance. In the [follow-up](discovery.md), both hands start red and the population has to find and keep the alternative.
 
 ## Should we wait for confirmation?
 
