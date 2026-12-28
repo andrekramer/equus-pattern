@@ -1,0 +1,96 @@
+Starting from the idea that intelligence solves problems by other means and agency solves goals by other means, a single smooth layer of duals updated via 
+g
+(
+p
+)
+=
+p
+(
+1
+−
+p
+)
+g(p)= 
+p(1−p)
+​
+ 
+—which matches Bayes to first order (with 
+O
+(
+1
+/
+n
+)
+O(1/n)
+ subdivided convergence), measures Fisher–Rao speed, and sets the forgetting-one-bit cost 
+−
+log
+⁡
+(
+2
+g
+(
+p
+)
+)
+−log(2g(p))
+—exposes two blind spots that call for a second N (Norm/Executive) layer above the A (Action) layer: near 
+0
+0
+ and 
+1
+1
+, 
+g
+(
+p
+)
+→
+0
+g(p)→0
+ slows updates without cleanly executing a finite-time collapse, yet becomes an absorbing trap with diverging forgetting cost if it actually hits the edge; at 
+0.5
+0.5
+, 
+g
+(
+p
+)
+g(p)
+ peaks and forgetting cost hits zero (ideal for starting a new dual), yet the point is unstable under evidence and 
+p
+≈
+0.5
+p≈0.5
+ alone cannot distinguish a fresh dual from a deadlocked one. N resolves this through slower, boundary-gated interventions with three balancing roles—collapsing settled duals to 
+0
+/
+1
+0/1
+ to free capacity and form stable primitives, forcing new duals at 
+0.5
+0.5
+ on deadlock or goal failure, and preventing drift under noise—trading off rigidity against thrashing; framed strictly via timescale separation and gating (so the stack doesn't flatten into one slower rule), that A/N pattern can plausibly recurse from cells to societies without overclaiming that lower layers literally run Bayesian inference. The minimal test is a non-stationary toy task (like a regime-switching Four beats or cue-switching bandit) pitting a flat 1-layer 
+g
+(
+p
+)
+g(p)
+ learner against a 2-layer A/N stack—where A runs smooth 
+g
+(
+p
+)
+g(p)
+ updates and N gates collapse, reopening/spawning at 
+0.5
+0.5
+, and norm anchoring—to check whether the 2-layer agent avoids thrashing during noisy stationary periods while still escaping 
+0
+/
+1
+0/1
+ traps after regime shifts.
+
+Letting the discrete step changes live in a single node or a distributed collection of nodes removes the need for a central "homunculus" executive and lets **Variation–Selection–Retention (VSR)** sit directly on top of the Bayes approximation. Continuous-time Bernoulli Bayesian updating ($\dot{p} = p(1-p)\log\Lambda = g(p)^2\log\Lambda$) already has the exact form of the **replicator equation**—pure **Selection** driven by log-likelihood ratio—so adding dynamic step changes supplies the missing **Variation** (spawning fresh duals at $0.5$, where $g(p)$ is maximal) and **Retention** (collapsing settled duals to $0/1$ and anchoring against drift), turning local Bayesian updating into full VSR. In `r-equus-loop-agent`, this also sets up a clean architectural comparison between a single gate node and a small ensemble of nodes, testing whether consensus or competition across nodes handles the drift-versus-adaptation trade-off better by enabling partial updates instead of all-or-nothing resets.
+
