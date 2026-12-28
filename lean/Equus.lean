@@ -19,3 +19,4 @@ import Equus.ForgettingBit
 import Equus.FourBeatsCost
 import Equus.RRuleGeometry
 import Equus.BayesianEvidence
+import Equus.BayesianConvergence

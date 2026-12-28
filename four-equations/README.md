@@ -153,8 +153,9 @@ We use the existing [forecast and update](../lean/Equus/GeometricAllowance.lean)
 ### What signal matches Bayesian evidence?
 
 - [x] [First-order agreement](../lean/Equus/BayesianEvidence.lean). Let $\ell=\log(L_R/L_B)$ for positive red and blue likelihoods. When the step size is also the fraction of evidence applied, the original turn matches Bayes to first order exactly when $\sin(a-\theta)=-\ell/2$. A first-quadrant target exists exactly when $-2\sqrt p\leq\ell\leq 2\sqrt{1-p}$.
+- [x] [Convergence to Bayes](../lean/Equus/BayesianConvergence.lean). Split one observation across $n$ equal turns and recompute the target each time. Whenever all targets fit, the forecast error is at most $|\ell|(e^{|\ell|/2}-1)/(16n)$. If they fit for all sufficiently large $n$, the forecasts converge to the posterior.
 
-The [derivation and urn example](bayesian-evidence.md) show why matching the initial slope can still leave an error after one full turn. A [calculus argument](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes) bounds the error when several turns share one observation. Whether a given turn improves the cost of a whole path remains a separate question.
+In the [urn example](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes), Lean verifies that the targets always fit and that nine or more turns guarantee an error below one percentage point. Whether a given turn improves the cost of a whole path remains a separate question.
 
 ### Price curvature and prediction loss
 

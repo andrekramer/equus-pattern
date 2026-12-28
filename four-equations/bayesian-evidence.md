@@ -83,15 +83,15 @@ Five equal turns are the first to get within one percentage point of the posteri
 
 ## How fast do smaller turns approach Bayes?
 
-Keep one observation fixed and split its weight equally across $n\geq1$ turns. Recompute the target from the current angle before each turn. **Provided a first-quadrant target exists at every turn**, the final red probability $p_n$ satisfies
+Start at $0<\theta<\pi/2$. Keep one observation fixed and split its weight equally across $n\geq1$ turns. Recompute the target from the current angle before each turn. **Provided a first-quadrant target exists at every turn**, the final red probability $p_n$ satisfies
 
 $$
 |p_n-B(1)|\leq \frac{|\ell|}{16n}\left(e^{|\ell|/2}-1\right).
 $$
 
-This is a calculus argument. The Lean proofs below cover the single turn.
+[Lean proves this bound](../lean/Equus/BayesianConvergence.lean) for the original update with $\epsilon=0$. If every turn fits for all sufficiently large $n$, then $p_n$ converges to the ordinary posterior $B(1)$. The bound controls the size of the error. It does not require the error to decrease at every increase in $n$.
 
-Write $x(t)$ for the angle with $\cos^2 x(t)=B(t)$. Differentiating gives $B'(t)=\ell B(t)(1-B(t))$, so
+The tangent of the hand's angle is the square root of the blue-to-red odds. Applying a fraction $t$ of the evidence multiplies those odds by $e^{-t\ell}$. The exact Bayesian angle is therefore $x(t)=\arctan(\tan\theta\, e^{-t\ell/2})$. Lean checks that $\cos^2 x(t)=B(t)$ and that
 
 $$
 x'(t)=f(x(t)),\qquad f(x)=-\frac{\ell}{4}\sin(2x).
@@ -105,6 +105,8 @@ $$
 
 For $L>0$, summing the geometric series gives $e_n\leq |\ell|((1+L/n)^n-1)/(16n)$. Use $(1+L/n)^n\leq e^L$ and $|(\cos^2 x)'|\leq 1$ to get the forecast bound. At $L=0$ both forecasts stay put.
 
+**When do we know the targets will fit?** Lean gives a sufficient condition for evidence favouring blue. If $-\sqrt{2}\leq\ell\leq 0$ and the Bayesian posterior still gives red at least half the probability, every target fits for every $n\geq1$.
+
 **For the urn**, $x(t)$ increases to $\pi/4$. On $[0,\pi/4]$ the velocity $f$ is positive in the interior and increasing. A step from the exact angle uses the slowest velocity over the next interval. Since $x\mapsto x+f(x)/n$ is increasing there, induction gives $0<\theta_k\leq x(k/n)\leq\pi/4$. Every target fits because $\arcsin(\log 2)<\pi/4$. The bound is $(\log 4)/(16n)$, so nine turns guarantee an error below one percentage point. Five suffice in the table.
 
 **Why check every turn?** At the same prior with $\ell=-1.7$ and $n=2$, the first target fits. After one turn $p_1\approx0.6494$, so the lower admissible limit is about $-1.612$. The second target would leave the quadrant. The bound gives no guarantee for a clipped target.
@@ -113,10 +115,11 @@ For $L>0$, summing the geometric series gives $e_n\leq |\ell|((1+L/n)^n-1)/(16n)
 
 * [RRuleGeometry.lean](../lean/Equus/RRuleGeometry.lean) derives the Fisher information, the gain and the Hellinger step directly from the project's forecast and update.
 * [BayesianEvidence.lean](../lean/Equus/BayesianEvidence.lean) proves the two first-order equivalences, the natural gradient for the observation, both range bounds and the unique first-quadrant target. The two tables illustrate the formulas numerically.
+* [BayesianConvergence.lean](../lean/Equus/BayesianConvergence.lean) proves the finite bound in `bayesian_error_bound` and the limit in `bayesian_convergence`. For the urn, `Urn.targets_fit` checks feasibility, `Urn.one_percentage_point` proves the guarantee for nine or more turns and `Urn.convergence` proves convergence to $1/2$.
 
 After [setup](../lean/README.md#check-the-general-memory-theorem), run these commands from the repository root.
 
 ~~~sh
 cd lean
-lake build Equus.RRuleGeometry Equus.BayesianEvidence
+lake build Equus.BayesianConvergence
 ~~~
