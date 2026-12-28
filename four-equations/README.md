@@ -4,7 +4,7 @@ Given a clue about where a random walk ended, which paths probably led there? No
 
 **Our thesis** is that propagation, free energy, variational inference and optimal control give the same value when the controller can choose transition probabilities and pays relative entropy for changing them. In the Brownian case, the propagation is heat flow. When the terminal cost is the negative log-likelihood of the clue, the optimal controller generates exactly the Bayesian posterior over paths.
 
-This is an established identity. We plan to [formalize the finite case in Lean 4](#what-we-hope-to-prove-in-lean-4) and use it to test a [simple rotor](#the-geometry-of-the-r-rule) as a practical approximation. This takes us back to a question at the heart of [Equus](../README.md). **How much must a learner remember to act nearly as well as the optimal controller?**
+Lean 4 now checks this established identity [for every finite horizon](finite-horizon.md). We can use the optimum to test a [simple rotor](#the-geometry-of-the-r-rule) as a practical approximation. This takes us back to a question at the heart of [Equus](../README.md). **How much must a learner remember to act nearly as well as the optimal controller?**
 
 ## Why the path matters
 
@@ -122,7 +122,7 @@ A three-site extension could track [mean width](shared-bit.md#a-possible-benchma
 
 ## What we hope to prove in Lean 4
 
-We plan to develop the proofs in public, using Codex to help write them and Lean to check them. The unchecked items below are open in this project.
+We develop the proofs in public, using Codex to help write them and Lean to check them. The unchecked items below are open in this project.
 
 ### What does it cost to forget one bit?
 
@@ -139,10 +139,12 @@ We plan to develop the proofs in public, using Codex to help write them and Lean
 
 ### The four equations for any finite number of steps
 
-- [ ] Check that matrix propagation and the sum over weighted paths agree.
-- [ ] Establish the variational minimum and uniqueness of the optimal path distribution, including the Bayesian special case.
-- [ ] Check that the Doob transition rows sum to one, generate $Q^\star$ and attain the same minimum.
-- [ ] Account for the excess cost of **every** candidate Markov policy, including policies that assign zero probability to some transitions.
+[The finite-horizon proof](finite-horizon.md) covers every number of steps, including zero, for a strictly positive passive transition matrix.
+
+- [x] [Matrix propagation](../lean/Equus/Doob.lean) agrees with the sum over weighted paths.
+- [x] [The variational problem](../lean/Equus/FourEquations.lean) has a unique optimal path distribution. For a positive terminal likelihood it is the Bayesian posterior.
+- [x] The [Doob transition rows](../lean/Equus/Doob.lean) sum to one, generate $Q^\star$ and attain the same minimum using only the current state and time remaining.
+- [x] The [KL chain rule](../lean/Equus/FinitePaths.lean) accounts for the excess cost of **every** candidate Markov policy, including [deterministic choices](../lean/CheckFourEquations.lean).
 
 The last result gives us a way to evaluate an approximation. In the urn example, all 0.2231 nats of excess cost come from the first draw.
 

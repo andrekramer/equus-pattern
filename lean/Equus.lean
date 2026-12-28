@@ -19,6 +19,9 @@ import Equus.ForgettingBit
 import Equus.Gibbs
 import Equus.TwoStep
 import Equus.TwoDrawUrn
+import Equus.FinitePaths
+import Equus.Doob
+import Equus.FourEquations
 import Equus.FourBeatsCost
 import Equus.RRuleGeometry
 import Equus.BayesianEvidence
