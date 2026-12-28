@@ -16,6 +16,7 @@ import Equus.Intervention
 import Equus.CHSH
 import Equus.TurnIdentification
 import Equus.ForgettingBit
+import Equus.Gibbs
 import Equus.FourBeatsCost
 import Equus.RRuleGeometry
 import Equus.BayesianEvidence
