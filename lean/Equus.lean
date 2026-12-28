@@ -17,6 +17,8 @@ import Equus.CHSH
 import Equus.TurnIdentification
 import Equus.ForgettingBit
 import Equus.Gibbs
+import Equus.TwoStep
+import Equus.TwoDrawUrn
 import Equus.FourBeatsCost
 import Equus.RRuleGeometry
 import Equus.BayesianEvidence

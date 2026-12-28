@@ -64,6 +64,6 @@ The main declarations are in `Equus.Gibbs`.
 | `gibbs_minimum`, `optimal_iff` | The minimum is attained and the minimiser is unique. |
 | `bayes` | Negative log likelihood gives the posterior and minus the log evidence. |
 
-The same identity applies if the outcomes are whole finite paths. The next step is to show how to realise the optimum one transition at a time. In the [two-draw urn](README.md#why-the-path-matters), the flash concerns the second draw. Can we prove that changing the first draw to even odds wastes exactly $\log(5/4)$ nats?
+The same identity applies if the outcomes are whole finite paths. In the [two-draw urn](two-draw-urn.md), the flash concerns only the second draw. Lean verifies that making the first draw fair too wastes exactly $\log(5/4)$ nats.
 
 [Back to Four Equations](README.md#what-we-hope-to-prove-in-lean-4)

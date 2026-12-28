@@ -17,7 +17,7 @@ To generate new pairs consistent with the flash, we can change the odds before e
 | Leave the first draw alone | 80% | 50% | 0 |
 | Make both draws fair | 50% | 50% | 0.2231 nats |
 
-Both policies get the final distribution right. The second pays to change a draw the sensor tells us nothing about. The example also shows how learning something can **increase** uncertainty about the second ball.
+Both policies get the final distribution right. The [two-draw proof](two-draw-urn.md) shows that the entire $\log(5/4)$ penalty comes from changing the first draw. The example also shows how learning something can **increase** uncertainty about the second ball.
 
 ## The four equations
 
@@ -132,6 +132,10 @@ We plan to develop the proofs in public, using Codex to help write them and Lean
 ### One transition on a finite state space
 
 - [x] [Gibbs variational identity](gibbs.md). For any finite passive row $p$ and real costs $c$, the unique optimal row is $q_i^\star=p_i e^{-c_i}/Z$ with $Z=\sum_i p_i e^{-c_i}$. Every candidate $q$ pays $-\log Z+D_{\rm KL}(q\Vert q^\star)$. [Lean](../lean/Equus/Gibbs.lean) includes zero probabilities and the Bayesian special case. The [checks](../lean/CheckGibbs.lean) cover an impossible outcome and agreement with the binary KL formula.
+
+### Two draws with replacement
+
+- [x] [The two-draw urn](two-draw-urn.md). The unique optimum leaves the first draw alone and makes the second fair after either colour. The [two-step chain rule](../lean/Equus/TwoStep.lean) splits the excess cost between decisions. [Lean verifies](../lean/Equus/TwoDrawUrn.lean) that making both draws fair costs exactly $\log(5/4)$ extra nats, including the rounding to 0.2231.
 
 ### The four equations for any finite number of steps
 
