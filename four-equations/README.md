@@ -106,11 +106,11 @@ See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variation
 
 | Question | What we know | What to try next |
 | --- | --- | --- |
-| How did the R-rule land on the [Fisher–Rao sphere](#why-square-the-coordinates)? | [Lean confirms](#two-goals-for-the-binary-r-rule) that the gain is the speed of the forecast per unit of Fisher–Rao length. [Half the log likelihood ratio, with a minus sign](bayesian-evidence.md), gives the Bayesian response to first order. | Can we bound the forecast error after $n$ equal turns that share one observation and recompute the target each time? |
-| Can [certainty act as a ratchet](#when-one-question-settles-can-we-open-another) and uncertainty as a hinge? | The original hand freezes at $0$ and $1$. Its gain peaks at $1/2$, a possible starting point for a new distinction. | Compare passing a settled bit to the next layer with freezing the detector itself. Count false alarms after a missed flash and measure recovery after a change of rhythm. |
-| Can a learner escape a bad commitment? | The [four equations](#the-four-equations) give us a benchmark. An [orthogonal turn](4eq-thesis-post.txt) $-\beta\cos\theta\,IN$ changes the proposed direction. [Inertial VSR](inertial-vsr.md) can change which hand acts. | Vary the turn, fresh trials, retention and inherited momentum one at a time. Compare recovery time and excess control cost at equal budgets. |
+| How did the R-rule land on the [Fisher–Rao sphere](#why-square-the-coordinates)? | [Lean confirms](#two-goals-for-the-binary-r-rule) that the gain is the speed of the forecast per unit of Fisher–Rao length. [Half the log likelihood ratio, with a minus sign](bayesian-evidence.md), gives the Bayesian response to first order. | [The error falls at least as fast as $1/n$](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes) when all $n$ targets fit. What happens if the hand clips a target? |
+| Can [certainty act as a ratchet](#when-one-question-settles-can-we-open-another) and uncertainty as a hinge? | [Passing on a bit](escape.md#what-changed) left a 99% red detector able to revise its answer. Writing the bit back into the detector froze it. | Compare the rotor with a running average at matched steady error. |
+| Can a learner escape a bad commitment? | [Two fixed hands](escape.md) can recover by changing which hand acts. Waiting for confirmation cuts false alarms but delays a switch. | Test how often a [population](inertial-vsr.md) can find and keep the alternative under a fixed trial budget. |
 
-**A first two-state test.** Let the optimal probability of red switch from $0.99$ to $0.01$. Start one hand at $0.99$ and another at $1$ in separate runs. If the turn still carries the original gain, changing its direction alone cannot move the second hand. Can the population recover by recalling a different hand? Record which hand moved and which one made the decision.
+**[A first two-state test](escape.md).** When the optimal red probability fell from 0.99 to 0.01, we started the learner at 0.99 or 1. Starting at certainty, replacing a duplicate red hand with a blue one cut the expected excess cost from 55.26 to 7.07 nats over 12 decisions. The selector needed two contrary cues to switch. We supplied the second hand in advance.
 
 A three-site extension could track [mean width](shared-bit.md#a-possible-benchmark-for-equus) as State, Action and Norm change. Does their disagreement predict the extra cost of the next decision?
 
@@ -154,7 +154,7 @@ We use the existing [forecast and update](../lean/Equus/GeometricAllowance.lean)
 
 - [x] [First-order agreement](../lean/Equus/BayesianEvidence.lean). Let $\ell=\log(L_R/L_B)$ for positive red and blue likelihoods. When the step size is also the fraction of evidence applied, the original turn matches Bayes to first order exactly when $\sin(a-\theta)=-\ell/2$. A first-quadrant target exists exactly when $-2\sqrt p\leq\ell\leq 2\sqrt{1-p}$.
 
-The [derivation and urn example](bayesian-evidence.md) show why matching the initial slope can still leave an error after one full turn. Whether a given turn improves the cost of a whole path remains a separate question.
+The [derivation and urn example](bayesian-evidence.md) show why matching the initial slope can still leave an error after one full turn. A [calculus argument](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes) bounds the error when several turns share one observation. Whether a given turn improves the cost of a whole path remains a separate question.
 
 ### Price curvature and prediction loss
 
@@ -221,7 +221,7 @@ Could we use this geometry to measure disagreement among State, Action and Norm?
 
 The KL terms in [equation 3](#3-variational-inference) and [equation 4](#4-optimal-control) have the same [local geometry](https://www.jmlr.org/papers/volume18/14-467/14-467.pdf#page=7). For nearby distributions, KL is half the squared Fisher–Rao distance to second order. Moving closer to an observation in Hellinger distance gives no guarantee of reducing the cost of a whole path. We use Bayes as a benchmark for the approximation.
 
-A first experiment could compare an isolated missed flash with a lasting change of rhythm. Does the rotor adapt faster than a running average after a change, at the same level of error on steady nights? We would record each forecast before the next observation and score it against what arrives.
+The [two-state test](escape.md#should-we-wait-for-confirmation) compares an isolated false alarm with a lasting change using a noisy sensor. Does the rotor adapt faster than a running average after a change, at the same level of error on steady nights? The rates in that test were fixed in advance.
 
 To test **control**, we also need to specify how the hand selects transition probabilities and account for any memory it retains beyond the current state. Then we can measure excess cost over whole paths. A fair comparison would give competing rules the same observations, storage and computation.
 

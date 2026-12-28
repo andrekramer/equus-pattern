@@ -79,7 +79,35 @@ The table uses the unrounded target. The [earlier test](feasibility-review.md#do
 |---|---:|---:|---:|---:|---:|
 | Final red probability | 0.544433 | 0.521320 | 0.513854 | 0.510233 | 0.508104 |
 
-Five equal turns are the first to get within one percentage point of the posterior in this example. Every target stays in the first quadrant. This is a numerical check for one prior and one flash. A general error bound for repeated turns remains open here.
+Five equal turns are the first to get within one percentage point of the posterior in this example. Every target stays in the first quadrant. This is a numerical check for one prior and one flash.
+
+## How fast do smaller turns approach Bayes?
+
+Keep one observation fixed and split its weight equally across $n\geq1$ turns. Recompute the target from the current angle before each turn. **Provided a first-quadrant target exists at every turn**, the final red probability $p_n$ satisfies
+
+$$
+|p_n-B(1)|\leq \frac{|\ell|}{16n}\left(e^{|\ell|/2}-1\right).
+$$
+
+This is a calculus argument. The Lean proofs below cover the single turn.
+
+Write $x(t)$ for the angle with $\cos^2 x(t)=B(t)$. Differentiating gives $B'(t)=\ell B(t)(1-B(t))$, so
+
+$$
+x'(t)=f(x(t)),\qquad f(x)=-\frac{\ell}{4}\sin(2x).
+$$
+
+With the matching target the hand takes exactly the Euler step $\theta_{k+1}=\theta_k+f(\theta_k)/n$, starting at $\theta_0=x(0)$. Each turn stays between the current angle and its target because $g(p)/n\leq 1/2$ and $|\sin d|\leq|d|$. Here $|f'|\leq L=|\ell|/2$ and $x''(t)=(\ell^2/16)\sin(4x(t))$. Taylor's theorem bounds the error of one step from the exact angle by $\ell^2/(32n^2)$. For $e_k=|\theta_k-x(k/n)|$ the mean value theorem then gives
+
+$$
+e_{k+1}\leq (1+L/n)e_k+\frac{\ell^2}{32n^2},\qquad e_0=0.
+$$
+
+For $L>0$, summing the geometric series gives $e_n\leq |\ell|((1+L/n)^n-1)/(16n)$. Use $(1+L/n)^n\leq e^L$ and $|(\cos^2 x)'|\leq 1$ to get the forecast bound. At $L=0$ both forecasts stay put.
+
+**For the urn**, $x(t)$ increases to $\pi/4$. On $[0,\pi/4]$ the velocity $f$ is positive in the interior and increasing. A step from the exact angle uses the slowest velocity over the next interval. Since $x\mapsto x+f(x)/n$ is increasing there, induction gives $0<\theta_k\leq x(k/n)\leq\pi/4$. Every target fits because $\arcsin(\log 2)<\pi/4$. The bound is $(\log 4)/(16n)$, so nine turns guarantee an error below one percentage point. Five suffice in the table.
+
+**Why check every turn?** At the same prior with $\ell=-1.7$ and $n=2$, the first target fits. After one turn $p_1\approx0.6494$, so the lower admissible limit is about $-1.612$. The second target would leave the quadrant. The bound gives no guarantee for a clipped target.
 
 ## Check the proofs
 
