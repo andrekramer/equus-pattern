@@ -62,7 +62,7 @@ With protection throughout, inherited motion gives the last successful local dir
 | 2 | Fresh and local | 87.04% | 70.02% | 17.84 | 4.45 | 9.81 |
 | 2 | Fresh and local with motion | 94.69% | 71.05% | 16.14 | 4.57 | 9.63 |
 
-Motion helped on the first run of blue and made the red reversal more expensive at both fresh rates. The fixed red anchor makes the roles asymmetric. Would the effect survive if both hands had to learn their roles?
+Motion helped on the first run of blue and made the red reversal more expensive at both fresh rates. The fixed red anchor makes the roles asymmetric. In the [follow-up with both hands learning](roles.md#how-long-do-the-jobs-last), inherited motion made opposite certainties more common, but the two hands kept their roles for less time.
 
 In the main comparison, protection also lowered return cost at 75% and 95% sensor accuracy, saving 10.40 and 14.39 nats respectively. Starting at 0.99 with the 90% sensor saved 12.93 nats. Costs exclude the work of search.
 
