@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+<title id="title">Which colour makes way for even odds?</title>
+<desc id="desc">Among pairs with both colours present, the active hand usually changes to even odds. Starting with red active usually preserves blue. Starting with blue active usually preserves red.</desc>
+<rect width="1100" height="600" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f3c">
+<text x="38" y="48" font-size="32" font-weight="700" text-anchor="start" fill="#172f3c">Which colour makes way for even odds?</text>
+<text x="38" y="84" font-size="20" font-weight="400" text-anchor="start" fill="#172f3c">Replay the same pairs that stored both colours. Clear the pending vote and set the active hand once.</text>
+<polyline points="255,127 295,127" fill="none" stroke="#677582" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+<text x="306" y="133" font-size="18" font-weight="700" text-anchor="start" fill="#677582">Blue + red</text>
+<polyline points="471,127 511,127" fill="none" stroke="#00699b" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="491" cy="127.00" r="5" fill="#00699b"/>
+<text x="522" y="133" font-size="18" font-weight="700" text-anchor="start" fill="#00699b">Blue + even</text>
+<polyline points="687,127 727,127" fill="none" stroke="#b03f21" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="703" y="123.00" width="8" height="8" fill="#b03f21"/>
+<text x="738" y="133" font-size="18" font-weight="700" text-anchor="start" fill="#b03f21">Red + even</text>
+<text x="273" y="183" font-size="22" font-weight="700" text-anchor="middle" fill="#172f3c">Red starts active</text>
+<polyline points="93,468.0 453,468.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="80" y="474.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">0%</text>
+<polyline points="93,403.0 453,403.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="80" y="409.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">25%</text>
+<polyline points="93,338.0 453,338.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="80" y="344.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">50%</text>
+<polyline points="93,273.0 453,273.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="80" y="279.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">75%</text>
+<polyline points="93,208.0 453,208.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="80" y="214.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">100%</text>
+<text x="93" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">0</text>
+<text x="153" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">2</text>
+<text x="213" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">4</text>
+<text x="273" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">6</text>
+<text x="333" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">8</text>
+<text x="393" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">10</text>
+<text x="453" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">12</text>
+<text x="273" y="528" font-size="18" font-weight="700" text-anchor="middle" fill="#172f3c">Ticks of even odds</text>
+<polyline points="93,208.00 123,281.42 153,392.66 183,432.90 213,451.26 243,459.53 273,463.56 303,465.54 333,466.53 363,467.02 393,467.27 423,467.39 453,467.46" fill="none" stroke="#677582" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+<polyline points="93,468.00 123,462.17 153,388.64 183,325.27 213,291.12 243,274.80 273,267.14 303,263.61 333,262.01 363,261.33 393,261.10 423,261.07 453,261.14" fill="none" stroke="#00699b" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="93" cy="468.00" r="5" fill="#00699b"/>
+<circle cx="123" cy="462.17" r="5" fill="#00699b"/>
+<circle cx="153" cy="388.64" r="5" fill="#00699b"/>
+<circle cx="183" cy="325.27" r="5" fill="#00699b"/>
+<circle cx="213" cy="291.12" r="5" fill="#00699b"/>
+<circle cx="243" cy="274.80" r="5" fill="#00699b"/>
+<circle cx="273" cy="267.14" r="5" fill="#00699b"/>
+<circle cx="303" cy="263.61" r="5" fill="#00699b"/>
+<circle cx="333" cy="262.01" r="5" fill="#00699b"/>
+<circle cx="363" cy="261.33" r="5" fill="#00699b"/>
+<circle cx="393" cy="261.10" r="5" fill="#00699b"/>
+<circle cx="423" cy="261.07" r="5" fill="#00699b"/>
+<circle cx="453" cy="261.14" r="5" fill="#00699b"/>
+<text x="466" y="267" font-size="18" font-weight="700" text-anchor="start" fill="#00699b">79.56%</text>
+<polyline points="93,468.00 123,468.00 153,459.57 183,445.07 213,436.34 243,431.58 273,429.09 303,427.82 333,427.17 363,426.84 393,426.69 423,426.61 453,426.58" fill="none" stroke="#b03f21" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="89" y="464.00" width="8" height="8" fill="#b03f21"/>
+<rect x="119" y="464.00" width="8" height="8" fill="#b03f21"/>
+<rect x="149" y="455.57" width="8" height="8" fill="#b03f21"/>
+<rect x="179" y="441.07" width="8" height="8" fill="#b03f21"/>
+<rect x="209" y="432.34" width="8" height="8" fill="#b03f21"/>
+<rect x="239" y="427.58" width="8" height="8" fill="#b03f21"/>
+<rect x="269" y="425.09" width="8" height="8" fill="#b03f21"/>
+<rect x="299" y="423.82" width="8" height="8" fill="#b03f21"/>
+<rect x="329" y="423.17" width="8" height="8" fill="#b03f21"/>
+<rect x="359" y="422.84" width="8" height="8" fill="#b03f21"/>
+<rect x="389" y="422.69" width="8" height="8" fill="#b03f21"/>
+<rect x="419" y="422.61" width="8" height="8" fill="#b03f21"/>
+<rect x="449" y="422.58" width="8" height="8" fill="#b03f21"/>
+<text x="811" y="183" font-size="22" font-weight="700" text-anchor="middle" fill="#172f3c">Blue starts active</text>
+<polyline points="631,468.0 991,468.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="618" y="474.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">0%</text>
+<polyline points="631,403.0 991,403.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="618" y="409.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">25%</text>
+<polyline points="631,338.0 991,338.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="618" y="344.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">50%</text>
+<polyline points="631,273.0 991,273.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="618" y="279.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">75%</text>
+<polyline points="631,208.0 991,208.0" fill="none" stroke="#cfd8d9" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="618" y="214.0" font-size="16" font-weight="400" text-anchor="end" fill="#48606b">100%</text>
+<text x="631" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">0</text>
+<text x="691" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">2</text>
+<text x="751" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">4</text>
+<text x="811" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">6</text>
+<text x="871" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">8</text>
+<text x="931" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">10</text>
+<text x="991" y="495" font-size="16" font-weight="400" text-anchor="middle" fill="#48606b">12</text>
+<text x="811" y="528" font-size="18" font-weight="700" text-anchor="middle" fill="#172f3c">Ticks of even odds</text>
+<polyline points="631,208.00 661,352.38 691,416.09 721,442.94 751,455.42 781,461.47 811,464.47 841,465.98 871,466.74 901,467.12 931,467.31 961,467.41 991,467.46" fill="none" stroke="#677582" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+<polyline points="631,468.00 661,468.00 691,467.55 721,466.74 751,466.14 781,465.75 811,465.51 841,465.37 871,465.29 901,465.25 931,465.23 961,465.22 991,465.21" fill="none" stroke="#00699b" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="631" cy="468.00" r="5" fill="#00699b"/>
+<circle cx="661" cy="468.00" r="5" fill="#00699b"/>
+<circle cx="691" cy="467.55" r="5" fill="#00699b"/>
+<circle cx="721" cy="466.74" r="5" fill="#00699b"/>
+<circle cx="751" cy="466.14" r="5" fill="#00699b"/>
+<circle cx="781" cy="465.75" r="5" fill="#00699b"/>
+<circle cx="811" cy="465.51" r="5" fill="#00699b"/>
+<circle cx="841" cy="465.37" r="5" fill="#00699b"/>
+<circle cx="871" cy="465.29" r="5" fill="#00699b"/>
+<circle cx="901" cy="465.25" r="5" fill="#00699b"/>
+<circle cx="931" cy="465.23" r="5" fill="#00699b"/>
+<circle cx="961" cy="465.22" r="5" fill="#00699b"/>
+<circle cx="991" cy="465.21" r="5" fill="#00699b"/>
+<polyline points="631,468.00 661,426.68 691,335.14 721,278.21 751,248.94 781,234.58 811,227.61 841,224.26 871,222.69 901,222.00 931,221.74 961,221.69 991,221.74" fill="none" stroke="#b03f21" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="627" y="464.00" width="8" height="8" fill="#b03f21"/>
+<rect x="657" y="422.68" width="8" height="8" fill="#b03f21"/>
+<rect x="687" y="331.14" width="8" height="8" fill="#b03f21"/>
+<rect x="717" y="274.21" width="8" height="8" fill="#b03f21"/>
+<rect x="747" y="244.94" width="8" height="8" fill="#b03f21"/>
+<rect x="777" y="230.58" width="8" height="8" fill="#b03f21"/>
+<rect x="807" y="223.61" width="8" height="8" fill="#b03f21"/>
+<rect x="837" y="220.26" width="8" height="8" fill="#b03f21"/>
+<rect x="867" y="218.69" width="8" height="8" fill="#b03f21"/>
+<rect x="897" y="218.00" width="8" height="8" fill="#b03f21"/>
+<rect x="927" y="217.74" width="8" height="8" fill="#b03f21"/>
+<rect x="957" y="217.69" width="8" height="8" fill="#b03f21"/>
+<rect x="987" y="217.74" width="8" height="8" fill="#b03f21"/>
+<text x="1004" y="228" font-size="18" font-weight="700" text-anchor="start" fill="#b03f21">94.72%</text>
+<text x="38" y="576" font-size="18" font-weight="400" text-anchor="start" fill="#48606b">Each line shows the share holding that pair of responses. Some hands fall between bands.</text>
+</g>
+</svg>

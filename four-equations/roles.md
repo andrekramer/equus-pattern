@@ -49,7 +49,7 @@ Keep learning and reverse the regime every 12 ticks. Of the main pairs split at 
 * **Inherited motion.** With neutral starts, biasing each hand's next step towards its last successful direction raised opposite certainties from 19.39% to 44.31%. Uninterrupted survival through tick 48 fell from 97.14% to 89.26%. Total live cost barely changed, from 23.48 to 23.46 nats.
 * **Noisier cues.** At 75% sensor accuracy, 91.28% of pairs split and 68.36% passed both frozen probes. At 95% accuracy those figures rose to 99.65% and 98.63%.
 
-These two jobs fit the two available slots. What happens when a third useful response must compete for one of them?
+These two jobs fit the two available slots. In the [three-response follow-up](competition.md), even odds became useful too. When that job came last, the active hand usually gave up its colour.
 
 ## Reproduce
 

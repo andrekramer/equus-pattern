@@ -108,13 +108,15 @@ See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variation
 | --- | --- | --- |
 | How did the R-rule land on the [Fisher–Rao sphere](#why-square-the-coordinates)? | [Lean confirms](#two-goals-for-the-binary-r-rule) that the gain is the speed of the forecast per unit of Fisher–Rao length. [Half the log likelihood ratio, with a minus sign](bayesian-evidence.md), gives the Bayesian response to first order. | [The error falls at least as fast as $1/n$](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes) when all $n$ targets fit. What happens if the hand clips a target? |
 | Can [certainty act as a ratchet](#when-one-question-settles-can-we-open-another) and uncertainty as a hinge? | [Passing on a bit](escape.md#what-changed) left a 99% red detector able to revise its answer. Writing the bit back into the detector froze it. | Compare the rotor with a running average at matched steady error. |
-| Can a learner escape a bad commitment? | [Two fixed hands](escape.md) can recover by changing which hand acts. Waiting for confirmation cuts false alarms but delays a switch. | [Two hands can learn their roles](roles.md) from even odds. What happens when three useful responses compete for two places? |
+| Can a learner escape a bad commitment? | [Two fixed hands](escape.md) can recover by changing which hand acts. Waiting for confirmation cuts false alarms but delays a switch. | [Two hands learn their roles](roles.md), but a [third job](competition.md) can displace a colour. Can using the mean during training protect both colours? |
 
 **[A first two-state test](escape.md).** When the optimal red probability fell from 0.99 to 0.01, we started the learner at 0.99 or 1. Starting at certainty, replacing a duplicate red hand with a blue one cut the expected excess cost from 55.26 to 7.07 nats over 12 decisions. The selector needed two contrary cues to switch. We supplied the second hand in advance.
 
 **[Finding and keeping the other hand](discovery.md).** With two local trials per tick, the population found the exact blue hand within 12 ticks with probability 69.58%. When blue returned after 12 ticks of red, protecting the idle reserve during red cut expected return cost from 21.67 to 7.38 nats.
 
 **[Learning both roles](roles.md).** Start both hands at even odds with no colour assigned to either. After 12 ticks of blue and 12 of red, the hands favoured opposite colours with probability 98.81%. With their angles then frozen, the same pair finished correctly in both a blue and a red continuation with probability 94.72%.
+
+**[Three responses, two places](competition.md).** Among pairs that stored both colours after blue then red, 93.26% still held both after another 12 ticks of red. After 12 ticks of even odds, only 0.21% did. Setting the other hand active before the change reversed which colour usually survived.
 
 A three-site extension could track [mean width](shared-bit.md#a-possible-benchmark-for-equus) as State, Action and Norm change. Does their disagreement predict the extra cost of the next decision?
 
