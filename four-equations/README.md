@@ -6,6 +6,8 @@ Given a clue about where a random walk ended, which paths probably led there? No
 
 Lean 4 now checks this established identity [for every finite horizon](finite-horizon.md). We can use the optimum to test a [simple rotor](#the-geometry-of-the-r-rule) as a practical approximation. This takes us back to a question at the heart of [Equus](../README.md). **How much must a learner remember to act nearly as well as the optimal controller?**
 
+[What should a learner leave alone?](assessment.md) explores what the proofs and experiments contribute, how they build on earlier work and what to test next.
+
 ## Why the path matters
 
 Draw a ball from an urn, replace it and draw again. Each draw gives red with probability $0.8$ and blue with probability $0.2$. A sensor looks only at the second ball. It flashes with probability $0.2$ for red and $0.8$ for blue. We see a flash. Given the flash, the second ball was equally likely to have been either colour. The first is still 80% likely to have been red.
