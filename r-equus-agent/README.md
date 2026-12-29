@@ -20,7 +20,9 @@ What is the least history of actions and outcomes that would let us tell these a
 
 There is a fourth possibility. One hand may be averaging over two situations that call for different actions. If we try two choices equally often, one can win a third of the time and the other two thirds while the hand settles at 50%.
 
-In the [proposed Monty Hall experiment](what-deserves-a-hand.md), the learner can point to a door twice. We give it no button marked *switch*. Can it discover that its own first action created a distinction worth remembering?
+In the [proposed Monty Hall experiment](what-deserves-a-hand.md), the learner must point to a door. We give it no button marked *switch*. Does it need to remember [who chose the first door](what-deserves-a-hand.md#whose-choice-was-it), or just which door was chosen?
+
+The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds). We test three things separately. Did the learner keep a useful distinction? How accurate were its forecasts? How often did it win?
 
 ## Plan of attack
 

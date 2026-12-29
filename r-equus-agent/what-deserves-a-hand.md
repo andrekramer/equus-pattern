@@ -10,7 +10,7 @@ Imagine three unnumbered doors. I can tell them apart by where they are. I point
 
 **This is the door I chose.**
 
-I have made a distinction by acting. Whether it deserves a place in my picture of the world depends on what happens next.
+I have made a distinction by acting. But which part of that sentence matters? Would it have made any difference if I had watched you choose the same door?
 
 Our working idea is that an agent builds a picture of the world one distinction at a time. It can try treating two situations differently, see whether that helps and decide what to carry forward. With room for only a few hands, it must also decide when to protect a distinction, when to settle for a yes or no and when to reopen the question.
 
@@ -22,11 +22,11 @@ There is a car behind one door and a goat behind each of the others. The host kn
 
 “Why change my mind? The car hasn't moved.” The car has indeed stayed put. What has changed is what I can do with the other two doors. At first they have a two-thirds chance of holding the car between them. Now I can point to the only one of the pair that could still hold it. Changing my choice wins precisely when I was wrong the first time.
 
-The doors go some way towards describing themselves. I can point to one, return to it and see whether it opens. But *mine*, *opened by the host* and *the other one still closed* are roles in a history. The same door can play all three roles in different rounds.
+The doors go some way towards describing themselves. I can point to one, return to it and see whether it opens. But *chosen first*, *opened by the host* and *the other one still closed* are roles in a history. The same door can play all three roles in different rounds.
 
 In [*Philosophical Investigations*, §31](https://www.blackwellpublishing.com/content/bpl_images/content_store/sample_chapter/9780631231271/Wittgenstein.pdf#page=25), Wittgenstein imagines pointing out the king to someone learning chess. What the explanation conveys depends on what the learner can already do. He also imagines learning to play by watching, without ever formulating the rules. Could our learner come to use a door in a particular way before it has a name for that role?
 
-[Pearl's account of intervention](https://ftp.cs.ucla.edu/pub/stat_ser/r486-reprint.pdf) invites us to ask how seeing the host choose a door differs from directing the host to open it. [Mostaque's Minimum Update proposal](https://epistemology.stealth.inc/paper.pdf) invites us to ask what the evidence warrants. In applying either idea here, we can name the doors, the choices and the observations in advance. R-Equus asks how a learner with limited memory comes to record *who chose which door* as something the answer might depend on.
+[Pearl's account of intervention](https://ftp.cs.ucla.edu/pub/stat_ser/r486-reprint.pdf) invites us to ask how seeing the host choose a door differs from directing the host to open it. [Mostaque's Minimum Update proposal](https://epistemology.stealth.inc/paper.pdf) invites us to ask what the evidence warrants. In applying either idea here, we can name the doors, the choices and the observations in advance. R-Equus asks how a learner with limited memory discovers whether to record which door was chosen, who chose it, or both.
 
 ## Two pasts, one view
 
@@ -41,18 +41,30 @@ Look only at the second column. The view is identical. A learner that sees only 
 
 This is the kind of [conflict our observation theorem describes](../lean/Equus/Observation.lean). Two histories leave the same record and call for opposite answers to “Should I point to A?” Here the answer means the better bet. We still cannot tell where the car is on any particular play.
 
-There is a shortcut. Give me a button marked **switch** and I can press it every time. Whoever connects the button to the right door has kept track of my first action for me. A small change in the controls moves the work of remembering from the learner to the world.
+There is a shortcut. Give me a button marked **switch** and I can press it every time. Whoever connects the button to the right door has kept track of the first choice for me. A small change in the controls moves the work of remembering from the learner to the world.
+
+### Whose choice was it?
+
+Suppose you point to A and I watch. The host honours your choice, opens C and lets me make the final decision. I should still point to B. In the table above, changing *I touched* to *I saw you touch* leaves both answers intact.
+
+That gives us a control. Replay the same rounds with the learner as chooser and as witness. Give it the same record of the first mark, the same view and the same final controls. Train in one role, freeze learning and test in the other. Swap the roles and repeat. Success would tell us that a distinction created by an action is worth remembering. The word *I* has yet to earn its place.
+
+To make authorship matter, let us each mark a different door. Choose the pair uniformly, independently of the prize, and toss a fair coin to decide which of us marks which door. The host must leave **my** door closed and may open yours, choosing uniformly among eligible goats. I make the final choice.
+
+Take rounds in which A and B were marked and the host happened to open C. If A was mine, I should pick B. If B was mine, I should pick A. The odds are the same as in the table. With only the pair of marks to go on, I would have even odds. Let the host choose freely under the rule and collect these rounds afterwards. Forcing the host to open C would change the evidence.
+
+Vary the order of the touches and the players' positions. Compare records that preserve who did what with records that preserve only the two marks. This tests whether the learner can use its role in an interaction. Even a learner that passes could be following a simple rule about whose door the host protects. How much further would it have to go to develop a sense of self?
 
 ## The proposed Monty Hall experiment
 
-**Can a learner discover which comparison is worth keeping when it has to point to a door itself?** The numbers below describe the game. We have yet to train the learner.
+**Can a learner discover which comparison is worth keeping when it has to point to a door itself?** Start with the ordinary game, then repeat it with the learner as a witness. The two-player variation is a separate follow-up. We have yet to train the learner.
 
 ### What we supply
 
 Give each door a distinct temporary mark. A mark stays with its door for one round. Assign fresh marks each round. Between choices, shuffle the doors uniformly, independently of the first touch and the prize. The learner can recognise a repeated mark, distinguish positions, point and receive a score. It can store a short record of events this round. Each event has a mark and a position.
 
-1. The learner points to one of three closed doors.
-2. The host follows the rule above. The learner sees a new arrangement of the same three marks with one door open. Nothing on the display identifies its first choice.
+1. The learner points to one of three closed doors or sees another player do so.
+2. The host leaves the first door closed and reveals a goat behind another door, tossing a fair coin when both are goats. The learner sees a new arrangement of the same three marks with one door open. Nothing on the display identifies the first choice.
 3. The learner points to either closed door. It receives 1 for the car and 0 for a goat. Clear the round record. Keep whatever the learner has learnt across rounds.
 
 We supply the goal and the ability to compare things. We withhold the host's rule, the odds, any flag for *mine* and any instruction to stick or switch. The three doors remain three possible locations. A binary question may turn out to be useful for choosing between the two actions left.
@@ -61,24 +73,44 @@ We supply the goal and the ability to compare things. We withhold the host's rul
 
 Start with one hand forecasting “Will pointing here win?” It gives every candidate the same forecast. **Action** uses the forecasts to choose. **Norm** can try dividing past plays into two groups and giving each group its own hand.
 
-Use two earlier events, the learner's first touch and the host's opening. For each, we can ask whether the candidate matches the mark or matches the position. That gives four possible comparisons. Each comparison splits the plays into two groups, each with its own hand starting at even odds.
+Use two earlier events, the first touch and the host's opening. For each, we can ask whether the candidate matches the mark or matches the position. That gives four possible comparisons. Each comparison proposes two groups of plays, with a separate estimate for each group. Start all hands at even odds.
 
-1. **Explore.** Choose uniformly on both moves. Train all four proposals and a single hand on the same plays. Update only the estimate for the final door tried. Use the [R-rule](../The-Cost-of-a-Difference.md#the-r-rule) with a win or loss as the target. Repeat with running averages to separate the choice of question from the update rule.
-2. **Select.** Freeze the estimates. Measure mean squared forecast error on fresh random plays. Keep the best split only if it beats the single hand by a margin fixed in advance.
-3. **Test.** Use new marks and keep the first touch uniformly random. Choose the closed door with the higher forecast, breaking ties fairly. Record the comparison retained, both forecasts, switches and wins. Allow no further learning.
+1. **Explore.** Choose uniformly on both moves. Give every comparison and the single hand the same plays. Update only the estimate for the final door tried. Keep a running win frequency and, in a parallel trial, an [R-rule hand](../The-Cost-of-a-Difference.md#the-r-rule) that turns towards zero radians for a win and $\pi/2$ for a loss.
+2. **Select the question.** Freeze the estimates. Use the running frequencies to compare all four splits with the pooled frequency on fresh random plays. Keep the split that reduces mean squared error most, provided it clears a margin fixed in advance. Separately record what Norm would have kept using the raw hand forecasts on those same plays.
+3. **Test the answers.** Hold the comparison fixed and vary the estimator. On new marks, score forecasts on random plays and measure wins on separate plays where the learner picks the higher forecast, breaking ties fairly. Test even the rejected splits. Keep the first touch uniformly random throughout.
 
-Set the learning rate, round counts, selection margin and budget before the run. Count the stored event fields, the comparisons, the hands and the work spent trying alternatives.
+Set the learning rate, round counts, selection margin and budget before the run. Count the stored event fields, comparisons, estimates and work spent trying alternatives. The parallel trials let us measure the cost of each method. If the learner uses both, charge it for both.
 
-### What a single hand misses
+### The right decision for the wrong odds
 
-Under uniform exploration the first choice wins one third of the time. The other closed door wins two thirds of the time. A single hand averaging over both choices is right to settle at one half. Yet it gives us no reason to prefer either door.
+Under uniform exploration the first choice wins one third of the time. The other closed door wins two thirds of the time. Pool the two and a forecast of half is exactly right on average.
 
-| What the forecast uses | Best forecast of a win | Mean squared error on random plays |
-| --- | --- | ---: |
-| One estimate for all plays | $1/2$ | $1/4$ |
-| Whether the mark matches the first touch | $1/3$ for a match, $2/3$ otherwise | $2/9$ |
+Now let $q$ be the true win probability in one group and $p=\cos^2\theta$ the forecast. With the two extreme targets above, a win contributes $-\sin\theta$ to the turn signal and a loss contributes $\cos\theta$. For step size $\eta>0$ and gain $g(p)=\sqrt{p(1-p)}$ the [original update](../lean/Equus/GeometricAllowance.lean) gives
 
-The best possible reduction in squared error here is $1/36$. When the learner is free to act on the forecasts, consistently pointing to the better door raises the win rate from $1/2$ to $2/3$. These are different measures. A learner can rank the doors correctly long before it gets the probabilities right.
+$$
+\mathbb E[\Delta\theta\mid\theta]
+=\eta\,g(p)\left((1-q)\sqrt p-q\sqrt{1-p}\right).
+$$
+
+For $0<q<1$, the expected turn vanishes in the interior when
+
+$$
+\frac{p}{1-p}=\left(\frac{q}{1-q}\right)^2.
+$$
+
+**At the interior point of zero expected turn, the hand squares the odds.** Two to one becomes four to one. Our [geometry proof](../lean/Equus/RRuleGeometry.lean) helps explain why. The hand follows the squared Hellinger loss towards each target. Here each target is a certain outcome, while we score the forecast by squared probability error.
+
+With a fixed positive step size, individual wins and losses still move the hand. We have yet to measure the distribution of its forecasts.
+
+| Forecasts for staying and switching | Mean squared error on random plays | Improvement over pooling | Win rate when choosing the higher forecast |
+| --- | ---: | ---: | ---: |
+| Pooled, $1/2$ and $1/2$ | $1/4$ | 0 | $1/2$ |
+| True probabilities, $1/3$ and $2/3$ | $2/9$ | $1/36$ | $2/3$ |
+| Zero expected turn, $1/5$ and $4/5$ | $6/25$ | $1/100$ | $2/3$ |
+
+These are exact scores for the fixed forecasts shown. The mean squared error is $q(1-q)+(p-q)^2$. A gate requiring an improvement of $0.02$ would keep the split at the true probabilities and reject it at the more confident forecasts. Yet either pair tells the learner to switch every time.
+
+There is a further check we can make without changing a single turn. Read the same hand as $\sqrt p/(\sqrt p+\sqrt{1-p})$. This undoes the squaring at the interior balance point and preserves the ranking everywhere. Does it improve forecasts on fresh plays while leaving the decisions unchanged?
 
 ### What does half mean?
 
@@ -184,6 +216,6 @@ The dial represents classical probabilities. Its geometry alone says nothing abo
 
 In the language of [the Equus pattern](../README.md), the learner senses separate doors, lifts a short history into possible comparisons, retains one that helps and squeezes the result into a single act of pointing.
 
-The first time I point, I create a distinction. The second time, I get to find out what it was worth.
+I can forget which door was chosen. I can remember the door and forget who chose it. Or I can keep both facts and misjudge the odds. Each failure calls for a different remedy.
 
 **Should I turn the hand further, or have I found a question that deserves a hand of its own?**
