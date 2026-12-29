@@ -1,6 +1,9 @@
 # The Equus Pattern
 **Exploring a pattern in agency and learning**
 
+[The initial post](https://andrekramermsc.substack.com/p/the-equus-pattern-538)
+[The Heat substack post](https://andrekramermsc.substack.com/p/from-heat-to-agency)
+
 **Sense ($N$) → Lift ($2^N$) → Retain ($2N$) → Squeeze ($N$)**
 
 A narrow encounter can open a large space of possibilities. What should a learner carry forward when it has to act? In this shorthand, $2^N$ evokes the space of possibilities. $2N$ suggests pairs, duals and opposites, potentially including competing values. Their literal dimensions depend on the task and the representation.
