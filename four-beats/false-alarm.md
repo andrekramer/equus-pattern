@@ -57,6 +57,10 @@ The cost of a false alarm persisted after the first correction. Over the remaini
 
 Both methods had 24 places. An inactive team cost an opportunity to try a new one. In the main run, learned and hold evaluated 18.06 and 21.89 active teams per batch when A lasted, and 22.57 and 19.07 when B resumed. There was no extra archive. The intervals resample 64 paired seeds after averaging the four fits within each seed. They describe uncertainty for these fixed rules.
 
+## How often must the change last?
+
+We [tested the break-even prediction](readiness.md) on fresh histories, changed the relative prices of the two mistakes and let a listener revise its readiness from the costs of its own choices.
+
 ## Reproduce the comparison
 
 The [main](false-alarm.csv) and [repeat](false-alarm-repeat.csv) files record the seed, fit, method, future and number of continuation batches already heard. Each row gives the leader's correct choices under both orders out of 8,192, whether it was just promoted from inactivity, and the idle places going into the next batch. The same held-out panel is reused within a seed. The [audit](audit_false_alarm.py) prints per-fit contrasts, paired intervals, streaks, promotions and all 24 scores.

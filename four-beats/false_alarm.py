@@ -31,17 +31,19 @@ def rules():
     return np.array([f['rule'] for f in fits])
 
 
-def continue_play(pop, promoted, batches, order):
+def continue_play(pop, promoted, batches, order, *, payoffs=None):
     """Record each already selected leader before playing the next batch."""
     leaders, events = [], []
     for x in batches:
         leaders.append(pop.p[:, 0].copy())
         events.append(np.stack([promoted, pop.idle.sum(axis=1)], axis=-1))
-        _, promoted = pop.play(x, sw.partner(x, order))
+        score, promoted = pop.play(x, sw.partner(x, order))
+        if payoffs is not None:
+            payoffs.append(score.copy())
     return np.stack(leaders), np.stack(events)
 
 
-def fork(seed, weights, lengths):
+def fork(seed, weights, lengths, *, payoff_log=None):
     """Copy the whole population, including both proposal streams, at each split."""
     train = np.random.default_rng([seed, 1])
     before = rt.Teams(seed, weights)
@@ -65,7 +67,10 @@ def fork(seed, weights, lengths):
         futures = [('lasting', 'A'), ('brief', 'B')] if cue == 'A' else [('steady', 'B')]
         for future, order in futures:
             branch = deepcopy(common)
-            paths[method, future] = continue_play(branch, called, batches, order)
+            log = None if payoff_log is None else []
+            paths[method, future] = continue_play(branch, called, batches, order, payoffs=log)
+            if payoff_log is not None:
+                payoff_log[method, future] = np.stack(log)
             # Vacancy and ancestry can differ, but random draws must stay paired.
             state = (branch.rng.bit_generator.state, branch.scales.bit_generator.state)
             if draws is None:

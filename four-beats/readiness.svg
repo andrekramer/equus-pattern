@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+<title id="title">Readiness when the chance of a lasting change shifts</title>
+<desc id="desc">Both sequences alternate between 5 and 65 percent lasting changes. Using the last 48 bills, the listener adjusts in both directions. Keeping all bills makes it slower to reverse course.</desc>
+<rect width="1120" height="560" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f3c">
+<text x="40" y="47" text-anchor="start" font-size="30" font-weight="700" fill="#172f3c">How often did the listener let the learned rule act?</text>
+<text x="40" y="83" text-anchor="start" font-size="19" font-weight="400" fill="#172f3c">The chance of a lasting change shifted every 128 surprises. Only the listener’s own costs came back.</text>
+<path d="M41,118 L84,118" stroke="#006d60" stroke-width="4" stroke-dasharray="none"/>
+<text x="96" y="124" text-anchor="start" font-size="18" font-weight="700" fill="#006d60">Last 48 bills</text>
+<path d="M254,118 L299,118" stroke="#ae4425" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="312" y="124" text-anchor="start" font-size="18" font-weight="700" fill="#ae4425">All bills</text>
+<text x="1080" y="124" text-anchor="end" font-size="16" font-weight="400" fill="#47616a">Each point averages eight successive surprises and both schedules</text>
+<rect x="87" y="155" width="150" height="290" fill="#f1efe7"/>
+<text x="162" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3c">5% last</text>
+<rect x="237" y="155" width="150" height="290" fill="#dceee9"/>
+<text x="312" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#006d60">65% last</text>
+<rect x="387" y="155" width="150" height="290" fill="#f1efe7"/>
+<text x="462" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3c">5% last</text>
+<path d="M87,445.0 L537,445.0" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="450.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">0%</text>
+<path d="M87,383.5 L537,383.5" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="388.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">25%</text>
+<path d="M87,322.0 L537,322.0" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="327.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">50%</text>
+<path d="M87,260.5 L537,260.5" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="265.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">75%</text>
+<path d="M87,199.0 L537,199.0" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="77" y="204.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">100%</text>
+<text x="87" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">0</text>
+<text x="237" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">128</text>
+<path d="M237,445 L237,199" stroke="#869b9f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="387" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">256</text>
+<path d="M387,445 L387,199" stroke="#869b9f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="537" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">384</text>
+<polyline points="91.69,336.10 101.06,348.89 110.44,360.70 119.81,367.67 129.19,372.91 138.56,377.79 147.94,379.90 157.31,383.41 166.69,386.50 176.06,388.15 185.44,391.33 194.81,394.03 204.19,395.52 213.56,398.24 222.94,398.74 232.31,400.55 241.69,399.20 251.06,391.40 260.44,383.21 269.81,374.96 279.19,363.67 288.56,352.67 297.94,342.12 307.31,332.19 316.69,321.57 326.06,311.68 335.44,302.30 344.81,296.51 354.19,288.95 363.56,282.12 372.94,276.99 382.31,270.91 391.69,269.40 401.06,271.18 410.44,274.02 419.81,276.23 429.19,278.84 438.56,281.23 447.94,284.07 457.31,287.10 466.69,290.25 476.06,293.27 485.44,294.52 494.81,297.53 504.19,300.11 513.56,303.03 522.94,305.09 532.31,308.25" fill="none" stroke="#ae4425" stroke-width="3.5" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<circle cx="532.31" cy="308.25" r="4.5" fill="#ae4425"/>
+<polyline points="91.69,336.10 101.06,348.89 110.44,360.70 119.81,367.67 129.19,372.91 138.56,377.79 147.94,377.37 157.31,380.53 166.69,384.54 176.06,386.04 185.44,388.05 194.81,389.94 204.19,389.82 213.56,390.71 222.94,390.18 232.31,391.30 241.69,378.06 251.06,345.51 260.44,310.82 269.81,278.79 279.19,256.99 288.56,241.60 297.94,234.20 307.31,231.99 316.69,230.51 326.06,229.54 335.44,228.24 344.81,227.63 354.19,227.59 363.56,227.11 372.94,229.10 382.31,227.21 391.69,231.31 401.06,241.80 410.44,258.86 419.81,281.40 429.19,310.42 438.56,341.74 447.94,360.59 457.31,366.09 466.69,369.93 476.06,374.77 485.44,377.96 494.81,381.31 504.19,385.20 513.56,387.64 522.94,389.12 532.31,390.60" fill="none" stroke="#006d60" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="532.31" cy="390.60" r="4.5" fill="#006d60"/>
+<rect x="627" y="155" width="150" height="290" fill="#dceee9"/>
+<text x="702" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#006d60">65% last</text>
+<rect x="777" y="155" width="150" height="290" fill="#f1efe7"/>
+<text x="852" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#172f3c">5% last</text>
+<rect x="927" y="155" width="150" height="290" fill="#dceee9"/>
+<text x="1002" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#006d60">65% last</text>
+<path d="M627,445.0 L1077,445.0" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="617" y="450.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">0%</text>
+<path d="M627,383.5 L1077,383.5" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="617" y="388.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">25%</text>
+<path d="M627,322.0 L1077,322.0" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="617" y="327.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">50%</text>
+<path d="M627,260.5 L1077,260.5" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="617" y="265.5" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">75%</text>
+<path d="M627,199.0 L1077,199.0" stroke="#c8d5d2" stroke-width="1" stroke-dasharray="none"/>
+<text x="617" y="204.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">100%</text>
+<text x="627" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">0</text>
+<text x="777" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">128</text>
+<path d="M777,445 L777,199" stroke="#869b9f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="927" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">256</text>
+<path d="M927,445 L927,199" stroke="#869b9f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1077" y="471" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">384</text>
+<polyline points="631.69,280.62 641.06,253.08 650.44,244.81 659.81,238.70 669.19,236.42 678.56,233.02 687.94,230.43 697.31,229.16 706.69,228.44 716.06,227.99 725.44,227.24 734.81,226.64 744.19,225.43 753.56,225.55 762.94,225.59 772.31,225.10 781.69,224.91 791.06,225.03 800.44,225.67 809.81,225.83 819.19,226.54 828.56,228.42 837.94,229.04 847.31,230.04 856.69,230.74 866.06,232.14 875.44,233.93 884.81,235.34 894.19,237.01 903.56,237.96 912.94,242.08 922.31,242.89 931.69,242.22 941.06,237.57 950.44,234.35 959.81,231.89 969.19,230.64 978.56,229.34 987.94,228.13 997.31,227.96 1006.69,227.45 1016.06,227.47 1025.44,226.09 1034.81,225.65 1044.19,225.04 1053.56,225.52 1062.94,225.54 1072.31,225.50" fill="none" stroke="#ae4425" stroke-width="3.5" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<circle cx="1072.31" cy="225.50" r="4.5" fill="#ae4425"/>
+<polyline points="631.69,280.62 641.06,253.08 650.44,244.81 659.81,238.70 669.19,236.42 678.56,233.02 687.94,230.85 697.31,228.82 706.69,228.68 716.06,227.99 725.44,227.42 734.81,227.40 744.19,226.45 753.56,227.04 762.94,227.34 772.31,227.27 781.69,231.80 791.06,242.92 800.44,258.65 809.81,282.28 819.19,310.02 828.56,342.36 837.94,359.88 847.31,365.94 856.69,371.80 866.06,376.07 875.44,378.01 884.81,382.34 894.19,384.69 903.56,388.05 912.94,389.51 922.31,390.05 931.69,376.51 941.06,343.43 950.44,310.74 959.81,281.24 969.19,257.09 978.56,241.36 987.94,233.62 997.31,232.35 1006.69,230.65 1016.06,230.01 1025.44,227.93 1034.81,227.54 1044.19,227.39 1053.56,227.38 1062.94,227.63 1072.31,227.78" fill="none" stroke="#006d60" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="1072.31" cy="227.78" r="4.5" fill="#006d60"/>
+<text x="560" y="510" text-anchor="middle" font-size="19" font-weight="700" fill="#172f3c">Surprises encountered</text>
+<text x="560" y="539" text-anchor="middle" font-size="17" font-weight="400" fill="#47616a">At each surprise the listener could let the learned rule act or hold the previous leader once.</text>
+</g>
+</svg>

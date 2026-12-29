@@ -18,6 +18,7 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 * [Four Beats](four-beats.md) asks how a listener learns when to come in.
   * [Was that a false alarm?](four-beats/false-alarm.md) After 32 more phrases, both copies of the listener favoured the right rhythm in 255 of 256 pairs and 253 of 256 on a repeat with fresh seeds.
+  * [When does responsiveness become a liability?](four-beats/readiness.md) Over 24 tests, acting straight away broke even when 22.2% of surprises lasted, or 24.7% on a repeat. Remembering the costs of the last 48 choices beat both fixed strategies as the odds shifted from 5% to 65% and back to 5%. In the reverse sequence, always acting straight away won.
 * [Four Equations](four-equations/README.md) asks how much it costs a learner to be slow to change its mind.
   * [What should a learner leave alone?](four-equations/assessment.md) The equivalence proofs trace excess cost to individual decisions. The experiments ask when a learner should keep an unused response in reserve.
   * [What does it cost to forget one bit?](four-equations/forgetting-one-bit.md) When a fair cue swaps the odds, forgetting it costs at least $-\log(2g(p))$ nats, where $g(p)=\sqrt{p(1-p)}$ is the R-rule gain. [Lean proof](lean/Equus/ForgettingBit.lean)
