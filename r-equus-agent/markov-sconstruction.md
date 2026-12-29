@@ -29,7 +29,11 @@ Here $M$ counts workspace coordinates. A trace onto $s$ states gives an $s\times
 
 ## Two ways to lose sight of a state
 
-In [*Traces of Consciousness*](https://www.preprints.org/manuscript/202410.1305), Hoffman, Prakash and Chattopadhyay consider what an observer sees on successive visits to a subset $S$ of states. The [Trace Institute’s account of Recursive Trace Logic](https://traceinstitute.org/research/) also considers policies for changing the observer’s window. Our proposal is a constructive counterpart. Can a learner with limited storage build a useful model from the distinctions available in its own experience?
+In [*Traces of Consciousness*](https://www.preprints.org/manuscript/202410.1305), Hoffman, Prakash and Chattopadhyay consider what an observer sees on successive visits to a subset $S$ of states. The [Trace Institute’s account of Recursive Trace Logic](https://traceinstitute.org/research/) also considers policies for changing the observer’s window.
+
+Nicolas Brodu asks which histories we can treat alike once we know the goal. In [*Reconstruction of Epsilon-Machines in Predictive Frameworks and Decisional States*](https://arxiv.org/abs/0902.0600) (2011, §3.2), histories belong to the same *causal state* when they give the same probability distribution over the outcomes we want to predict. They belong to the same *decisional state* when they offer the same set of optimal choices and the same maximum expected payoff.
+
+For the Equus loop these questions meet at Retain. Given what the learner can see, which distinctions should it keep when storage is limited and the goal can change?
 
 **Skipping visits.** Put the visible states first in a fixed finite Markov chain. The transition matrix at successive visits to $S$ is
 
@@ -92,6 +96,22 @@ If the chance of red is $p$, calling earns $p-c(1-p)$ on average. It pays when $
 | 19 points | 95% | Always wait | 0 points per tick |
 
 At the lower price the favourable blue occurs a quarter of the time and a call there earns 0.6 points on average. At the higher price even that call loses one point on average. **Changing the price leaves the predictive gain of 0.1840 nats intact. It removes the immediate benefit of acting on the distinction.**
+
+### Which histories lead to the same decision?
+
+Applying Brodu’s definition to our chain gives three different ways to group the very same histories.
+
+| Requirement | Distinct classes for the immediate task | How the histories group |
+|---|---:|---|
+| Exact next-colour probabilities | 3 | $R$, $U$ and $V$ give 50%, 90% and 10% chances of red respectively |
+| Optimal decision with a three-point penalty | 2 | Wait in $R$ and $V$ for zero points. Call red in $U$ for 0.6 points on average |
+| Optimal decision with a nineteen-point penalty | 1 | Wait in all three for zero points |
+
+Suppose the penalty is three points and I have just decided to wait. Does it matter whether I was in $R$ or $V$? Give me blue next. From $R$ I arrive at $U$ and should call red. From $V$ I stay in $V$ and should wait.
+
+**Two histories can be equivalent for the present decision and still need to be told apart on the next tick.** Squeeze can give the same answer in both cases. What must Retain carry forward so that the next blue gets the right response?
+
+### When is a hand worth keeping?
 
 First vary only the price with the same frozen forecasts. Then let Norm decide which distinctions to keep under a storage budget. Run the price from 3 to 19 and back to 3. Include runs in which it stays at 19. Tell the learner the current price and withhold the future schedule. Can it stop acting on the distinction while protecting it for a possible return? When would it pay to give up the hand?
 
