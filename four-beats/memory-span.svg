@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">The same rise, with different histories</title>
+<desc id="desc">When the chance of a lasting surprise first rises from 5% to 65%, short memory becomes most popular, then the last 144 choices. When 65% returns after a quiet spell, listeners initially turn to the entire history.</desc>
+<rect width="1120" height="610" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f3c">
+<text x="40" y="46" text-anchor="start" font-size="30" font-weight="700" fill="#172f3c">The same rise, with different histories</text>
+<text x="40" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#172f3c">At zero, the chance that a surprise lasts rises from 5% to 65%. How far back does the listener look?</text>
+<path d="M42,117 L87,117" stroke="#007365" stroke-width="4" stroke-dasharray="none"/>
+<text x="97" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#007365">Last 16 or 48</text>
+<path d="M249,117 L294,117" stroke="#4156a0" stroke-width="4" stroke-dasharray="10 4"/>
+<text x="304" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#4156a0">Last 144</text>
+<path d="M418,117 L463,117" stroke="#b64925" stroke-width="4" stroke-dasharray="3 4"/>
+<text x="473" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#b64925">All past choices</text>
+<text x="1080" y="123" text-anchor="end" font-size="17" font-weight="400" fill="#47616a">Share of choices using each history</text>
+<text x="86" y="172" text-anchor="start" font-size="22" font-weight="700" fill="#172f3c">First rise</text>
+<text x="86" y="200" text-anchor="start" font-size="17" font-weight="400" fill="#47616a">5% → 65%</text>
+<rect x="86" y="223" width="104.31" height="264" fill="#e8eeeb"/>
+<path d="M86,487.0 L538,487.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="492.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">0%</text>
+<path d="M86,421.0 L538,421.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="426.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">25%</text>
+<path d="M86,355.0 L538,355.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="360.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">50%</text>
+<path d="M86,289.0 L538,289.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="294.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">75%</text>
+<path d="M86,223.0 L538,223.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="228.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">100%</text>
+<text x="86.0" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">−48</text>
+<text x="190.31" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">0</text>
+<text x="277.23" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">40</text>
+<text x="364.15" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">80</text>
+<text x="451.08" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">120</text>
+<text x="538.0" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">160</text>
+<path d="M190.31,487 L190.31,223" stroke="#71898f" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polyline points="94.69,437.01 112.08,437.68 129.46,439.53 146.85,438.34 164.23,438.83 181.62,440.6 199.0,435.35 216.38,409.31 233.77,369.99 251.15,336.41 268.54,311.31 285.92,293.04 303.31,278.68 320.69,274.24 338.08,281.07 355.46,295.67 372.85,306.9 390.23,321.48 407.62,334.9 425.0,349.66 442.38,362.4 459.77,376.21 477.15,390.79 494.54,402.34 511.92,413.27 529.31,422.16" stroke="#007365" stroke-width="3.6" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="94.69,397.68 112.08,398.43 129.46,401.86 146.85,405.79 164.23,409.32 181.62,409.69 199.0,412.27 216.38,419.55 233.77,426.71 251.15,435.87 268.54,441.69 285.92,446.75 303.31,452.26 320.69,451.63 338.08,444.33 355.46,430.12 372.85,419.55 390.23,406.57 407.62,396.31 425.0,384.32 442.38,373.38 459.77,361.33 477.15,350.58 494.54,343.98 511.92,336.71 529.31,332.4" stroke="#4156a0" stroke-width="3.6" stroke-dasharray="10 4" stroke-linejoin="round" fill="none"/>
+<polyline points="94.69,362.32 112.08,360.89 129.46,355.61 146.85,352.87 164.23,348.84 181.62,346.71 199.0,349.38 216.38,368.14 233.77,400.3 251.15,424.73 268.54,444.0 285.92,457.21 303.31,466.06 320.69,471.13 338.08,471.6 355.46,471.21 372.85,470.55 390.23,468.94 407.62,465.78 425.0,463.02 442.38,461.22 459.77,459.47 477.15,455.62 494.54,450.68 511.92,447.03 529.31,442.44" stroke="#b64925" stroke-width="3.6" stroke-dasharray="3 4" stroke-linejoin="round" fill="none"/>
+<text x="626" y="172" text-anchor="start" font-size="22" font-weight="700" fill="#172f3c">Return after a quiet spell</text>
+<text x="626" y="200" text-anchor="start" font-size="17" font-weight="400" fill="#47616a">65% → 5% → 65%</text>
+<rect x="626" y="223" width="104.30999999999995" height="264" fill="#e8eeeb"/>
+<path d="M626,487.0 L1078,487.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="616" y="492.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">0%</text>
+<path d="M626,421.0 L1078,421.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="616" y="426.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">25%</text>
+<path d="M626,355.0 L1078,355.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="616" y="360.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">50%</text>
+<path d="M626,289.0 L1078,289.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="616" y="294.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">75%</text>
+<path d="M626,223.0 L1078,223.0" stroke="#d4dedc" stroke-width="1" stroke-dasharray="none"/>
+<text x="616" y="228.0" text-anchor="end" font-size="15" font-weight="400" fill="#47616a">100%</text>
+<text x="626.0" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">−48</text>
+<text x="730.31" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">0</text>
+<text x="817.23" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">40</text>
+<text x="904.15" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">80</text>
+<text x="991.08" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">120</text>
+<text x="1078.0" y="512" text-anchor="middle" font-size="16" font-weight="400" fill="#47616a">160</text>
+<path d="M730.31,487 L730.31,223" stroke="#71898f" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polyline points="634.69,428.52 652.08,433.17 669.46,435.08 686.85,438.54 704.23,439.93 721.62,442.34 739.0,443.35 756.38,437.89 773.77,426.91 791.15,418.01 808.54,413.24 825.92,407.17 843.31,394.22 860.69,379.23 878.08,370.18 895.46,364.75 912.85,364.72 930.23,367.99 947.62,373.12 965.0,380.1 982.38,389.32 999.77,396.54 1017.15,407.1 1034.54,414.43 1051.92,423.13 1069.31,430.3" stroke="#007365" stroke-width="3.6" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<polyline points="634.69,320.3 652.08,316.93 669.46,315.97 686.85,314.8 704.23,315.07 721.62,313.45 739.0,333.87 756.38,379.69 773.77,419.86 791.15,446.75 808.54,464.46 825.92,475.57 843.31,480.89 860.69,480.3 878.08,478.08 895.46,474.9 912.85,468.33 930.23,459.6 947.62,448.31 965.0,437.49 982.38,424.13 999.77,409.44 1017.15,394.61 1034.54,381.4 1051.92,370.84 1069.31,364.83" stroke="#4156a0" stroke-width="3.6" stroke-dasharray="10 4" stroke-linejoin="round" fill="none"/>
+<polyline points="634.69,448.18 652.08,446.9 669.46,445.94 686.85,443.66 704.23,442.0 721.62,441.21 739.0,419.78 756.38,379.43 773.77,350.23 791.15,332.24 808.54,319.29 825.92,314.25 843.31,321.89 860.69,337.47 878.08,348.74 895.46,357.34 912.85,363.95 930.23,369.42 947.62,375.57 965.0,379.41 982.38,383.55 999.77,391.02 1017.15,395.29 1034.54,401.17 1051.92,403.03 1069.31,401.87" stroke="#b64925" stroke-width="3.6" stroke-dasharray="3 4" stroke-linejoin="round" fill="none"/>
+<text x="560" y="551" text-anchor="middle" font-size="19" font-weight="700" fill="#172f3c">Surprises before and after the rise</text>
+<text x="560" y="582" text-anchor="middle" font-size="17" font-weight="400" fill="#47616a">Each point averages eight consecutive choices across both practice schedules.</text>
+</g>
+</svg>

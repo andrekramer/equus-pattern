@@ -216,6 +216,12 @@ It could still hurt to get it wrong. When the old order vanished again, accuracy
 
 Could a listener learn when to wait? We gave it only the bill for the choice it made. When the chance of a lasting change went from 5% to 65% and back to 5%, remembering the last 48 bills beat remembering every bill and beat either fixed choice. With the sequence reversed it still changed its mind twice, but letting the learned rule act every time cost less.
 
+### How far back should the listener look?
+
+We let the listener [choose how much history to consult](four-beats/memory-span.md) by seeing which history predicted the cost of its own choices. When the chance of a lasting change rose from 5% to 65%, use of the last 16 or 48 choices rose from 18% to 71% and fell back to 18% as conditions settled. When the same high chance returned after a quiet spell, the listener briefly favoured its entire history.
+
+Choosing its own timing beat borrowing another listener’s timing. Always using the last 48 choices still made slightly fewer mistakes overall.
+
 ### Could the population learn how much inertia to preserve?
 
 A rotor carries a tendency from one beat to the next. A team can also pass on some of the direction in which its turns and retention rates have been changing. The first kind of inertia acts while we play. The second acts while we learn.

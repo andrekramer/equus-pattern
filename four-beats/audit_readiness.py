@@ -18,15 +18,17 @@ BLOCK, REPLAYS = 128, 512
 MEMORIES = {'all': None, 'recent': 48}
 
 
-def load(path=rd.ARCHIVE):
+def load(path=rd.ARCHIVE, *, ranges=None):
     """Per schedule, axes are history, fit, choice, future, measurement."""
+    if ranges is None:
+        ranges = {name: rd.seeds(name) for name in rd.START}
     banks = {}
     with path.open(newline='') as f:
         rows = csv.reader(f)
         assert tuple(next(rows)) == rd.FIELDS
-        for schedule in rd.START:
-            data = np.empty((rd.SIZE, len(rt.FITS), 2, 2, 3), dtype=np.int64)
-            for i, seed in enumerate(rd.seeds(schedule)):
+        for schedule, sample in ranges.items():
+            data = np.empty((len(sample), len(rt.FITS), 2, 2, 3), dtype=np.int64)
+            for i, seed in enumerate(sample):
                 for m, method in enumerate(rd.METHODS):
                     for k, future in enumerate(rd.FUTURES):
                         for j, fit in enumerate(rt.FITS):

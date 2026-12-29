@@ -44,13 +44,15 @@ def history(schedule, seed, weights):
                        practice[j], errors[0, j], errors[:, j].sum())
 
 
-def generate(path):
+def generate(path, *, ranges=None):
+    if ranges is None:
+        ranges = {name: seeds(name) for name in START}
     weights = fa.rules()
     with path.open('x', newline='') as dst:
         writer = csv.writer(dst, lineterminator='\n')
         writer.writerow(FIELDS)
-        for schedule in START:
-            for n, seed in enumerate(seeds(schedule), 1):
+        for schedule, sample in ranges.items():
+            for n, seed in enumerate(sample, 1):
                 writer.writerows(history(schedule, seed, weights))
                 if n % 64 == 0:
                     dst.flush()

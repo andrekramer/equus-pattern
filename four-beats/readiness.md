@@ -102,6 +102,8 @@ The reverse sequence averaged 45% lasting changes. A breakdown of the main run s
 
 We supplied the moment to reconsider, the two possible actions, the billing period, the rate of exploration and the length of memory. The learner discovered which action had been cheaper from its own feedback. It never had to estimate a probability or recognise which kind of environment it was in. The contrast between steady and changing odds leaves a further question. **Can it learn when to shorten its own memory?**
 
+In the [follow-up on memory](memory-span.md), we let several histories predict the cost of the same choice. The listener learned to consult a shorter history after a change and to look further back again when conditions settled.
+
 ## Check the work
 
 We fixed the [protocol](readiness-protocol.md) before the fresh histories. The [archive](readiness.csv) has 12,288 records covering 768 histories, four fits, two choices and two futures. Each records practice errors out of 3,072 beats, first-test errors out of 8,192 and total test errors out of 196,608. The same unseen panel is used throughout a history. The intervals resample paired histories 20,000 times after averaging the four fits within each history. They describe these fitted rules.
