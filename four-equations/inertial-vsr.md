@@ -12,7 +12,7 @@ When the old order of the beats returned, [learned retention and recall](../four
 
 Fix one time and state in the finite control problem. Let $q$ be the optimal distribution over next states. For this first model, each candidate proposes one definite next state. Write $A$ for the nonempty set of distinct responses still available and $k$ for the probabilities with which the controller uses them. Hold the archive fixed when scoring this decision.
 
-For $q(A)=\sum_{z\in A}q(z)$, the [excess cost](README.md#what-we-hope-to-prove-in-lean-4) at this visit can be split into two parts.
+For $q(A)=\sum_{z\in A}q(z)$, the [excess cost](README.md#the-four-equations-for-any-finite-number-of-steps) at this visit can be split into two parts.
 
 $$
 D_{\mathrm{KL}}(k\Vert q)

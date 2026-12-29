@@ -66,4 +66,4 @@ The main declarations are in `Equus.Gibbs`.
 
 The same identity applies if the outcomes are whole finite paths. In the [two-draw urn](two-draw-urn.md), the flash concerns only the second draw. Lean verifies that making the first draw fair too wastes exactly $\log(5/4)$ nats.
 
-[Back to Four Equations](README.md#what-we-hope-to-prove-in-lean-4)
+[Back to Four Equations](README.md#one-transition-on-a-finite-state-space)

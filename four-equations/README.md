@@ -120,9 +120,9 @@ See [Boué and Dupuis](https://doi.org/10.1214/aop/1022855876) for the variation
 
 A three-site extension could track [mean width](shared-bit.md#a-possible-benchmark-for-equus) as State, Action and Norm change. Does their disagreement predict the extra cost of the next decision?
 
-## What we hope to prove in Lean 4
+## What Lean 4 checks
 
-We develop the proofs in public, using Codex to help write them and Lean to check them. The unchecked items below are open in this project.
+We develop the proofs in public, using Codex to help write them and Lean to check them.
 
 ### What does it cost to forget one bit?
 
@@ -183,8 +183,10 @@ p_s=\frac{e^{2s}}{1+e^{2s}},\qquad
 P_s=(1-p_s,p_s).
 $$
 
-- [ ] **Price curvature.** Show that $U''(s)=12p_s(1-p_s)=12g(p_s)^2$ for every real $s$, where $g(p)=\sqrt{p(1-p)}$ is the original R-rule gain.
-- [ ] **Tangent gap and KL divergence.** Show that $U(s+h)-U(s)-hU'(s)=3D_{\mathrm{KL}}(P_s\Vert P_{s+h})$ for all real $s,h$. Here $P_s$ generates the observations and $P_{s+h}$ supplies the forecast.
+- [x] [Price curvature](../lean/Equus/PriceCurvature.lean). For every real $s$, $U''(s)=12p_s(1-p_s)=12g(p_s)^2$, where $g(p)=\sqrt{p(1-p)}$ is the original R-rule gain. The curvature reaches its maximum of 3 only at even odds.
+- [x] [Tangent gap and KL divergence](shared-bit.md#what-does-the-tangent-gap-measure). For all real $s,h$, $U(s+h)-U(s)-hU'(s)=3D_{\mathrm{KL}}(P_s\Vert P_{s+h})$. Dividing by three gives the excess log loss when $P_s$ generates the observations and $P_{s+h}$ supplies the forecast.
+
+[Starting at even odds](shared-bit.md#starting-at-even-odds), this loss equals $\tfrac12\log(U''(0)/U''(h))$, the least cost of forgetting a fair cue that selects between $p_h$ and $1-p_h$. The [Lean checks](../lean/CheckPriceCurvature.lean) recover the urn's $\log(5/4)$ penalty at $h=\log 2$.
 
 ## The geometry of the R-rule
 

@@ -15,6 +15,8 @@ For one common bit the price is the **normalized mean width** of the convex hull
 
 The spectral price is exact within that model. The [arithmetic preprint](https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/) uses it in a lower bound for reproducing many copies under specified approximation rules. In [Feng's triangle example](https://arxiv.org/pdf/2612.21913#page=1), sharing a single bit over pairwise wires requires two bits of wire capacity. The cost per bit approaches $3/2$ for long blocks.
 
+Two averages appear here. Gaussian projections measure the width of a set of sites. [Feng's heat equation, §§18.2 and 19.4](https://arxiv.org/pdf/2612.21913#page=128) comes from repeatedly averaging a function over small circles, with elapsed time scaled to the squared radius.
+
 ## The connection to the R-rule
 
 [Pengbin Feng, §19.3, Proposition 19.1](https://arxiv.org/pdf/2612.21913#page=127) varies the weights of two labels while leaving the sites fixed. His local price also accounts for rescaling the labels. In his example, with $s$ the log radius, the price and the probability of the second label are
@@ -29,15 +31,58 @@ $$
 U''(s)=12p_s(1-p_s)=12g(p_s)^2.
 $$
 
-The gap between the price and its tangent has a prediction interpretation. With $P_s=(1-p_s,p_s)$,
+Differentiating gives $U'(s)=6p_s$ and $p'_s=2p_s(1-p_s)$. The gain enters because its square is the variance of the binary label. The factors 3 and 12 come from the scale of the price and the choice of log radius. The curvature is positive and reaches its maximum of 3 only at even odds.
+
+### What does the tangent gap measure?
+
+Suppose the second label occurs with probability $p$ and we forecast $p_t$. The expected log loss in nats is
 
 $$
-U(s+h)-U(s)-hU'(s)=3D_{\mathrm{KL}}(P_s\Vert P_{s+h}).
+\ell(p,p_t)=-p\log p_t-(1-p)\log(1-p_t)=\frac{U(t)}{3}-2pt.
 $$
 
-At $s=0$ and $h=\log 2$, dividing the gap by three gives the urn's $0.2231$ nats. The gain appears because a binary log partition function has a second derivative proportional to the variance. The factors 3 and 12 depend on Feng's choices of scale and parameter. These two scalar identities would make modest Lean targets. They leave us free to choose how far to turn the hand.
+Let $P_s=(1-p_s,p_s)$. Draw the observations from $P_s$ and change the forecast from $P_s$ to $P_{s+h}$. Subtracting the two losses gives
 
-Two averages appear here. Gaussian projections measure the width of a set of sites. [Feng's heat equation, §§18.2 and 19.4](https://arxiv.org/pdf/2612.21913#page=128) comes from repeatedly averaging a function over small circles, with elapsed time scaled to the squared radius.
+$$
+\begin{aligned}
+\frac{U(s+h)-U(s)-hU'(s)}{3}
+&=\ell(p_s,p_{s+h})-\ell(p_s,p_s)\\
+&=D_{\mathrm{KL}}(P_s\Vert P_{s+h}).
+\end{aligned}
+$$
+
+This is exact for every real $s$ and $h$. The gap is zero at $h=0$ and positive for every other move. Swapping the observations and the forecast can change the loss.
+
+| True probability | Forecast | Excess log loss in nats |
+| ---: | ---: | ---: |
+| 50% | 80% | $\log(5/4)\approx 0.2231$ |
+| 80% | 50% | $\tfrac35\log 2-\log(5/4)\approx 0.1927$ |
+
+### Starting at even odds
+
+When $s=0$, the two identities give another way to read the [cost of forgetting one bit](forgetting-one-bit.md).
+
+$$
+D_{\mathrm{KL}}(P_0\Vert P_h)
+=-\log(2g(p_h))
+=\frac12\log\frac{U''(0)}{U''(h)}.
+$$
+
+Suppose a fair cue selects between the two targets $p_h$ and $1-p_h$. If the controller forgets the cue, its best shared choice is even odds. Its least extra control cost equals the excess loss of forecasting $p_h$ on fair data. In both calculations the fair distribution comes first in KL.
+
+For $h=\log 2$, the odds become four to one. The curvature falls from $3$ to $48/25$, so half the log of the ratio gives $\log(5/4)$, exactly the penalty for [changing the first draw](two-draw-urn.md).
+
+## What Lean checks
+
+The [proof](../lean/Equus/PriceCurvature.lean) starts from the scalar price and probabilities above. `curvature_eq_gain` uses the original R-rule gain. `gap_eq_loss` and `gap_eq_kl` identify the excess log loss, and `fair_gap_curvature` gives the curvature ratio at even odds. The [checks](../lean/CheckPriceCurvature.lean) connect these results to the finite KL formula, the forgetting minimum and the two-draw urn. The proofs leave us free to choose how far to turn the hand.
+
+After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
+
+~~~sh
+cd lean
+lake build Equus.PriceCurvature Equus.TwoDrawUrn
+lake env lean CheckPriceCurvature.lean
+~~~
 
 ## A possible benchmark for Equus
 
