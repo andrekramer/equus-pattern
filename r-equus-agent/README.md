@@ -37,6 +37,12 @@ Reuse the [two-state task](../four-equations/escape.md). Give two copies of a se
 
 Count false alarms and unnecessary resets during steady periods. After a real switch, measure recovery time, whether recovery lasts and cumulative excess cost. **At the same steady error rate, can the gate recover sooner?** Then add the even-odds regime to see whether it leaves a successful $p=1/2$ alone.
 
+## From differences to a space of states
+
+Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](what-deserves-a-hand.md#the-proposed-monty-hall-experiment), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
+
+In the proposed [three-state experiment](markov-sconstruction.md#three-states-two-colours), blue after red and blue after blue look identical. Should the learner give them separate hands? [Change the goal and keep the world the same](markov-sconstruction.md#change-the-goal-and-keep-the-world-the-same) to see whether it acts on that distinction, protects it for later or lets it go.
+
 ## When is it worth acting to find out?
 
 Give [Alice the option to nod](../four-beats.md#what-if-alice-can-nod-back). Waiting tells her nothing about Bob's first gesture. A nod reveals it. In the [one-decision problem](../four-equations/forgetting-one-bit.md#back-to-four-beats) with equally likely gestures, [Lean verifies](../lean/Equus/FourBeatsCost.lean) that the missing bit costs $\tfrac12\log 2$ nats.
