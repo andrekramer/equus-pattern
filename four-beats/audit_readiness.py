@@ -97,14 +97,17 @@ class Memory:
         self.count = np.zeros((2, *shape), dtype=np.int64)
         self.total = np.zeros_like(self.count)
 
-    def choose(self, coin):
+    def probability(self):
         hold, allow = self.count
         # Compare mean bills by cross multiplication. Integer ties are exact.
         diff = self.total[0]*allow - self.total[1]*hold
         chance = .5 + .4*np.sign(diff)
         chance = np.where((hold == 0) & (allow > 0), 0., chance)
         chance = np.where((allow == 0) & (hold > 0), 1., chance)
-        return coin < chance
+        return chance
+
+    def choose(self, coin):
+        return coin < self.probability()
 
     def observe(self, allow, bill):
         if self.window and len(self.recent) == self.window:

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 572" role="img" aria-labelledby="title desc">
+<title id="title">Choosing a history by decisions or forecasts</title>
+<desc id="desc">With practice, the decision score increasingly selects 48 and the forecast score selects 144. The decision score saves about 0.8 mistakes per thousand test beats after 96 practice lives, but costs about 0.3 when both scores use only their last 48 bills during play.</desc>
+<rect width="1120" height="572" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172f3c">
+<text x="38" y="45" text-anchor="start" font-size="30" font-weight="700" fill="#172f3c">Which history should decide?</text>
+<text x="38" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#172f3c">Both scores see the same choices and bills in practice. Each selects a history to use on fresh listeners.</text>
+<text x="38" y="137" text-anchor="start" font-size="22" font-weight="700" fill="#172f3c">How often did each pick 48?</text>
+<text x="591" y="137" text-anchor="start" font-size="22" font-weight="700" fill="#172f3c">Did scoring decisions save mistakes?</text>
+<rect x="38.00" y="158" width="20.00" height="13" fill="#006d60"/>
+<text x="67" y="171" text-anchor="start" font-size="17" font-weight="700" fill="#006d60">Decision score</text>
+<rect x="239.00" y="158" width="20.00" height="13" fill="#ae4425"/>
+<text x="268" y="171" text-anchor="start" font-size="17" font-weight="700" fill="#ae4425">Forecast score</text>
+<text x="591" y="171" text-anchor="start" font-size="16" font-weight="400" fill="#47616a">Errors saved per 1,000 unseen beats vs scoring forecasts</text>
+<rect x="557.00" y="119" width="1.00" height="359" fill="#ccd9d6"/>
+<text x="38" y="229" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">1 life</text>
+<text x="591" y="229" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">1 life</text>
+<rect x="130.00" y="204" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="204" width="158.07" height="16" fill="#006d60"/>
+<text x="461" y="218" text-anchor="start" font-size="16" font-weight="700" fill="#006d60">49.1%</text>
+<rect x="130.00" y="227" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="227" width="60.79" height="16" fill="#ae4425"/>
+<text x="461" y="241" text-anchor="start" font-size="16" font-weight="700" fill="#ae4425">18.9%</text>
+<text x="38" y="291" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">6 lives</text>
+<text x="591" y="291" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">6 lives</text>
+<rect x="130.00" y="266" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="266" width="256.59" height="16" fill="#006d60"/>
+<text x="461" y="280" text-anchor="start" font-size="16" font-weight="700" fill="#006d60">79.7%</text>
+<rect x="130.00" y="289" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="289" width="1.68" height="16" fill="#ae4425"/>
+<text x="461" y="303" text-anchor="start" font-size="16" font-weight="700" fill="#ae4425">0.5%</text>
+<text x="38" y="353" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">24 lives</text>
+<text x="591" y="353" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">24 lives</text>
+<rect x="130.00" y="328" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="328" width="293.91" height="16" fill="#006d60"/>
+<text x="461" y="342" text-anchor="start" font-size="16" font-weight="700" fill="#006d60">91.3%</text>
+<rect x="130.00" y="351" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="351" width="0.00" height="16" fill="#ae4425"/>
+<text x="461" y="365" text-anchor="start" font-size="16" font-weight="700" fill="#ae4425">0.0%</text>
+<text x="38" y="415" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">96 lives</text>
+<text x="591" y="415" text-anchor="start" font-size="17" font-weight="700" fill="#172f3c">96 lives</text>
+<rect x="130.00" y="390" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="390" width="316.13" height="16" fill="#006d60"/>
+<text x="461" y="404" text-anchor="start" font-size="16" font-weight="700" fill="#006d60">98.2%</text>
+<rect x="130.00" y="413" width="322.00" height="16" fill="#e7edea"/>
+<rect x="130.00" y="413" width="0.00" height="16" fill="#ae4425"/>
+<text x="461" y="427" text-anchor="start" font-size="16" font-weight="700" fill="#ae4425">0.0%</text>
+<rect x="589.00" y="442" width="493.00" height="1" fill="#ccd9d6"/>
+<text x="591" y="475" text-anchor="start" font-size="16" font-weight="700" fill="#172f3c">During play</text>
+<rect x="804.00" y="214" width="63.95" height="20" fill="#006d60"/>
+<text x="880.9466924139208" y="230" text-anchor="start" font-size="17" font-weight="700" fill="#006d60">+0.24</text>
+<rect x="804.00" y="276" width="177.89" height="20" fill="#006d60"/>
+<text x="994.8921758140566" y="292" text-anchor="start" font-size="17" font-weight="700" fill="#006d60">+0.67</text>
+<rect x="804.00" y="338" width="197.90" height="20" fill="#006d60"/>
+<text x="1014.8952336775085" y="354" text-anchor="start" font-size="17" font-weight="700" fill="#006d60">+0.74</text>
+<rect x="804.00" y="400" width="210.44" height="20" fill="#006d60"/>
+<text x="1027.4422095615867" y="416" text-anchor="start" font-size="17" font-weight="700" fill="#006d60">+0.79</text>
+<rect x="716.86" y="460" width="87.14" height="20" fill="#ae4425"/>
+<text x="817" y="476" text-anchor="start" font-size="17" font-weight="700" fill="#ae4425">−0.33</text>
+<rect x="803.00" y="200" width="2.00" height="286" fill="#61777b"/>
+<text x="804" y="195" text-anchor="middle" font-size="14" font-weight="400" fill="#47616a">0</text>
+<text x="38" y="473" text-anchor="start" font-size="16" font-weight="400" fill="#47616a">After 96 lives, the forecast score always picked 144.</text>
+<rect x="0.00" y="504" width="1120.00" height="68" fill="#e2f0ed"/>
+<text x="38" y="532" text-anchor="start" font-size="17" font-weight="400" fill="#172f3c">Each practice life contains 672 surprises. During play, the listener starts fresh and judges the last 48 bills.</text>
+<text x="38" y="555" text-anchor="start" font-size="16" font-weight="400" fill="#47616a">Averages give equal weight to both practice schedules and all six test environments.</text>
+</g>
+</svg>

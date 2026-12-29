@@ -222,6 +222,12 @@ We let the listener [choose how much history to consult](four-beats/memory-span.
 
 Choosing its own timing beat borrowing another listener’s timing. Always using the last 48 choices still made slightly fewer mistakes overall.
 
+### Which history helps the listener choose?
+
+We let the listener [judge the advice behind a choice](four-beats/decision-credit.md) using just the bill for the action it took. After repeated practice it usually chose to consult the last 48 choices. Judging forecasts on the same bills always picked 144. The first method saved about 0.8 mistakes per 1,000 unseen beats on fresh listeners.
+
+When the listener had to judge the advice from just its last 48 bills during play, the forecast score did better. In more than half the periods we checked, the two histories had given identical advice throughout.
+
 ### Could the population learn how much inertia to preserve?
 
 A rotor carries a tendency from one beat to the next. A team can also pass on some of the direction in which its turns and retention rates have been changing. The first kind of inertia acts while we play. The second acts while we learn.

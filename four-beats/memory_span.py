@@ -72,8 +72,8 @@ class Draws(NamedTuple):
                                       np.where(t < self.second, rates[1], rates[2]))).astype(int)
 
 
-def draws(schedule, n=REPLAYS):
-    sample = RANGES[schedule]
+def draws(schedule, n=REPLAYS, *, ranges=RANGES):
+    sample = ranges[schedule]
 
     def rng(stream):
         return np.random.default_rng([sample.start, 51, stream])

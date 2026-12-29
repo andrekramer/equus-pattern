@@ -72,6 +72,8 @@ With steady odds the full history did best. In all four environments with a chan
 
 There is another distinction here. On the adaptive listener’s actual choices, **144** predicted the bills best on average. Yet **48** made the fewest mistakes when each length controlled its own choices. A forecast can miss the size of a bill and still get the ordering of the two actions right. Could the listener learn which history helps it choose, even when it cannot see the bill for the action it passed up?
 
+In the [follow-up on judging advice](decision-credit.md), all four histories saw the same choices and bills. With enough practice the listener learnt to favour the history that led to fewer mistakes on fresh listeners, even when another predicted the bills more accurately.
+
 ## Check the work
 
 We tried the idea on the earlier readiness records and fixed the [protocol](memory-span-protocol.md) before generating [1,344 fresh histories](memory-span.csv). The main sample used 96 practice batches of A and 96 of B, the repeat 72 of A and 120 of B. Each sample has 672 histories, four frozen fits, two choices and two continuations. Every record includes the practice bill and held-out error counts.
