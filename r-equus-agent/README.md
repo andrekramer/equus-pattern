@@ -6,7 +6,7 @@ The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems
 
 ## Where to pick this up
 
-Return here after the [Four Equations equivalence work](../four-equations/README.md#the-four-equations-for-any-finite-number-of-steps). Start by writing a short protocol for one hand and one gate. Decide what feedback the gate can see, how much history it can keep and when it can intervene.
+The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. Start by writing a short protocol for one hand and one gate. Decide what feedback the gate can see, how much history it can keep and when it can intervene.
 
 The [three-response experiment](../four-equations/competition.md) gives us a puzzle. The same red probability $p=1/2$ could mean three things.
 
@@ -16,9 +16,15 @@ The [three-response experiment](../four-equations/competition.md) gives us a puz
 
 What is the least history of actions and outcomes that would let us tell these apart?
 
+## What deserves a hand?
+
+There is a fourth possibility. One hand may be averaging over two situations that call for different actions. If we try two choices equally often, one can win a third of the time and the other two thirds while the hand settles at 50%.
+
+In the [proposed Monty Hall experiment](what-deserves-a-hand.md), the learner can point to a door twice. We give it no button marked *switch*. Can it discover that its own first action created a distinction worth remembering?
+
 ## Plan of attack
 
-1. **Finish the equivalence work.** Use the finite control problem to establish what the optimal controller pays and how to measure the extra cost of a candidate policy.
+1. **Establish the benchmark.** The [finite control proof](../four-equations/finite-horizon.md) gives the optimal cost and measures what a candidate policy pays above it.
 2. **Build the smallest Action and Norm loop.** Action (A) updates a binary hand on each cue using the [R-rule gain](../four-equations/bayesian-evidence.md#what-geometry-gives-us) $g(p)=\sqrt{p(1-p)}$. Norm (N) reviews progress less often. It can leave learning alone, protect a response against drift, commit to a settled answer or reopen a question at even odds. Start with explicit rules so we can trace each decision.
 3. **Test whether Norm earns its keep.** Compare the gate with a flat R-rule learner, a softened gain and a running average. Give each the same observations and memory allowance. Count the gate's history and charge for its interventions. Once we understand the hand-written rule, try [variation, selection and retention](../four-equations/README.md#can-vsr-select-its-own-rules) to learn when to intervene.
 4. **Distribute the decision.** Compare one gate with a few gates that cooperate or compete under the same total budget. Can they reopen just the failing part of a response while preserving what still works?
