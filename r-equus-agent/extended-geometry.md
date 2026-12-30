@@ -128,7 +128,7 @@ $$
 
 A pass followed by a pass and a miss followed by a pass both give total $1+r$ and the same latest report. Their balances differ by $2r$. That is a distinction Norm could keep even when the hand stays at half. The identity holds before rounding or clipping.
 
-The optimal control calculation above was given the transition matrix and the goal. Norm sees cues and reports about its own decisions. The [two-timescales experiment](two-timescales.md#what-would-forgetting-earlier-reports-cost) asks whether remembering the balance ever reverses the cheaper choice between holding and reopening. The [nested records proof](nested-records.md#a-clock-and-a-balance) shows that once the gate knows its age the total adds nothing. After two holds, a single comparison on the exact balance recovers the earlier report if the latest is known. Whether a learned gate can exploit it on a limited budget remains open.
+The optimal control calculation above was given the transition matrix and the goal. Norm sees cues and reports about its own decisions. The [two-timescales experiment](two-timescales.md#what-would-forgetting-earlier-reports-cost) asks whether remembering the balance ever reverses the cheaper choice between holding and reopening. The [nested records proof](nested-records.md#a-clock-and-a-balance) shows that once the gate knows its age the total adds nothing. After two holds, a single comparison on the exact balance recovers the earlier report if the latest is known. The [four-way results](four-way.md) show how the learned gates used a three-bit balance.
 
 ## Check the proofs
 

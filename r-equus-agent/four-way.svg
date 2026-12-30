@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 524" role="img" aria-labelledby="title desc">
+<title id="title">Earlier reports protect half and slow recovery</title>
+<desc id="desc">With either way of counting cues, keeping the balance of past reports increases both the fraction staying at half and the wait for a sustained blue majority.</desc>
+<rect width="1080" height="524" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#173746">
+<text x="35" y="48" font-size="32" fill="#173746" font-weight="700">A longer memory protects half and slows recovery</text>
+<text x="35" y="82" font-size="21" fill="#173746" font-weight="400">60 fair decisions, then a blue cue and 11 more decisions on a lasting blue job.</text>
+<text x="35" y="141" font-size="20" fill="#173746" font-weight="700">What Norm keeps</text>
+<text x="326" y="141" font-size="20" fill="#006b85" font-weight="700">Stayed at half throughout</text>
+<text x="706" y="141" font-size="20" fill="#a14323" font-weight="700">Wait for sustained blue</text>
+<text x="326" y="166" font-size="16" fill="#466271" font-weight="400">Higher is better</text>
+<text x="706" y="166" font-size="16" fill="#466271" font-weight="400">Fewer decisions is better</text>
+<text x="35" y="222" font-size="19" fill="#173746" font-weight="400">Cue run + latest report</text>
+<rect x="326" y="201" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="326" y="201" width="79.09" height="27" rx="3" fill="#006b85"/>
+<text x="599" y="222" font-size="19" fill="#006b85" font-weight="700">15.21%</text>
+<rect x="706" y="201" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="706" y="201" width="101.85" height="27" rx="3" fill="#a14323"/>
+<text x="979" y="222" font-size="19" fill="#a14323" font-weight="700">1.18</text>
+<text x="35" y="282" font-size="19" fill="#173746" font-weight="700">Cue run + report balance</text>
+<rect x="326" y="261" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="326" y="261" width="206.18" height="27" rx="3" fill="#006b85"/>
+<text x="599" y="282" font-size="19" fill="#006b85" font-weight="700">39.65%</text>
+<rect x="706" y="261" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="706" y="261" width="225.01" height="27" rx="3" fill="#a14323"/>
+<text x="979" y="282" font-size="19" fill="#a14323" font-weight="700">2.60</text>
+<text x="35" y="367" font-size="19" fill="#173746" font-weight="400">Momentum + latest report</text>
+<rect x="326" y="346" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="326" y="346" width="106.90" height="27" rx="3" fill="#006b85"/>
+<text x="599" y="367" font-size="19" fill="#006b85" font-weight="700">20.56%</text>
+<rect x="706" y="346" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="706" y="346" width="140.88" height="27" rx="3" fill="#a14323"/>
+<text x="979" y="367" font-size="19" fill="#a14323" font-weight="700">1.63</text>
+<text x="35" y="427" font-size="19" fill="#173746" font-weight="700">Momentum + report balance</text>
+<rect x="326" y="406" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="326" y="406" width="210.50" height="27" rx="3" fill="#006b85"/>
+<text x="599" y="427" font-size="19" fill="#006b85" font-weight="700">40.48%</text>
+<rect x="706" y="406" width="260.00" height="27" rx="3" fill="#e7eceb"/>
+<rect x="706" y="406" width="227.56" height="27" rx="3" fill="#a14323"/>
+<text x="979" y="427" font-size="19" fill="#a14323" font-weight="700">2.63</text>
+<path d="M35 306 H1040" stroke="#c3d3d5"/>
+<text x="35" y="477" font-size="17" fill="#466271" font-weight="400">All 65,536 histories per rule family count, including hands that left half early.</text>
+<text x="35" y="502" font-size="17" fill="#466271" font-weight="400">The balance supplements the latest report. A failed recovery counts as 12 decisions.</text>
+</g></svg>

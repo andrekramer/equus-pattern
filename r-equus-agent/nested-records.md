@@ -8,7 +8,7 @@ Norm has held a hand at half. The latest report is a miss. Should it reopen? Wou
 
 ## Two reports
 
-In this [example checked in Lean](../lean/CheckNestedRecords.lean) we choose the costs to make the distinction easy to see. These figures are illustrative. We have yet to measure the extra saving for the [learned rules](feedback-price.md).
+In this [example checked in Lean](../lean/CheckNestedRecords.lean) we choose the costs to make the distinction easy to see. These figures are illustrative. The [four-way experiment](four-way.md#the-price-of-forgetting-the-balance) measures the extra saving for learned rules.
 
 | Earlier | Latest | Probability | Hold | Reopen |
 | --- | --- | ---: | ---: | ---: |
@@ -67,11 +67,11 @@ $$
 
 If Norm knows the latest report, one comparison recovers the earlier one. `two_report_value` proves that this comparison is worth exactly as much as storing the earlier report, for any costs. In our example that is $1/8$. The identity uses exact arithmetic after exactly two holds. Rounding can erase the difference.
 
-## What to measure next
+## What the learned gate saved
 
 Subtracting the same baseline from both actions leaves the saving unchanged, even when the baseline varies by history. Take the [Four Equations](../four-equations/finite-horizon.md#where-an-approximation-pays) optimum as that baseline. `control_value` gives the same saving in total cost and in path KL to the optimal law. For [Norm’s replays](feedback-price.md#where-the-four-equations-enter), `replay_value` uses each action’s own distribution of future histories. The path KL here is for the auxiliary scoring draws.
 
-In the [four-way experiment](two-timescales.md#what-would-forgetting-earlier-reports-cost), hold age, cues and the latest report fixed. Price the rounded balance within each group. Then measure how much the learned gate saves against the best short rule. The available saving bounds the realised one from above (`saving_le_value`). In the worked example a gate that reopens on every pass and holds on every miss costs $13/8$ more than the best short rule.
+At the [fourth decision](four-way.md#the-price-of-forgetting-the-balance), we held age, cues and the latest report fixed. Priced through tick 12, the rounded balance was worth **0.0120 nats** for the gate counting consecutive objections. The learned gate spent **0.0227 nats more** than the best short choice. The available saving bounds the realised one from above (`saving_le_value`). The learned saving can be negative.
 
 ## Check the proofs
 

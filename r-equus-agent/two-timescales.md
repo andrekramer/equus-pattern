@@ -67,7 +67,7 @@ That is a useful precedent for separating recent evidence of change from accumul
 
 ## The four-way experiment
 
-*Proposal for the next one-hand test. The longer runs above use the existing gate. The four alternatives below have yet to be compared.*
+*The [protocol](four-way-protocol.md) and [results](four-way.md) follow the proposal below. Earlier feedback protected a successful half for longer and slowed recovery when blue took over.*
 
 Keep the [same hand and feedback](learn-norm-protocol.md). At each tick read one cue, decide whether to hold, release or take an ordinary turn, and issue the red probability $k$. Only then receive the noisy pass or miss. The goal $q$, the change time and the cost of unchosen actions stay hidden. When a protected hand is released, start at half and use the triggering cue once.
 
