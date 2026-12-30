@@ -6,7 +6,7 @@ The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems
 
 ## Where to pick this up
 
-The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. The [one-hand test](one-hand.md#can-norm-leave-a-good-half-alone) shows how easily a simple gate can disturb a good answer. On fair readings it left a correct half alone for all 12 decisions only **11.38%** of the time.
+The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. The [first gate](one-hand.md#can-norm-leave-a-good-half-alone) kept a correct half undisturbed for 12 decisions only **11.38%** of the time. [Learning when to reopen](learn-norm.md) raised that to **43.15%** using the colours alone and **70.32%** when Norm could also remember the last result.
 
 The [three-response experiment](../four-equations/competition.md) gives us a puzzle. The same red probability $p=1/2$ could mean three things.
 
@@ -37,7 +37,14 @@ The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md
 
 * From 99% red, at **1.714% false alarms** given the first blue, the gate took **2.75 decisions** to reach sustained recovery. The fastest mixture of fixed rules took 2.97. The cheapest mixture on a switch spent **11.30 nats** against the gate’s **12.77**.
 * In a [second comparison](one-hand.md#what-if-steady-mistakes-are-expensive) we held the cost of mistakes while red continued equal. The gate then recovered sooner and paid less on a switch.
-* The [protocol](one-hand-protocol.md) gives Norm a short memory of objections. Can it learn from the consequences of its decisions when to use that memory?
+* The [protocol](one-hand-protocol.md) gave Norm a short memory of objections. The next experiment let it learn how many objections to require.
+
+## Can Norm learn when to reopen?
+
+[Give Norm one noisy pass or miss after each decision.](learn-norm.md) In all 64 searches the winning rule required fewer cues after a miss. When the hand needed to leave half and favour blue, sustained recovery took **3.51 decisions** on average, against **4.52** for rules trained on the colours alone.
+
+* [Three blues in both worlds](learn-norm.md#three-blues-in-both-worlds) made the hand leave half in **9.68%** of cases when half was right and **59.38%** when blue was needed. Replacing the reports with random bits erased that difference.
+* The [selection experiment](learn-norm-protocol.md) supplied the performance measure. The learner discovered how to use it across generations. Can it learn which consequences deserve attention in the first place?
 
 ## From differences to a space of states
 
