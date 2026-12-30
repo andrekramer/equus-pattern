@@ -23,6 +23,7 @@ import Equus.TwoDrawUrn
 import Equus.FinitePaths
 import Equus.Doob
 import Equus.FourEquations
+import Equus.GatePrice
 import Equus.FourBeatsCost
 import Equus.RRuleGeometry
 import Equus.BayesianEvidence

@@ -46,6 +46,12 @@ The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md
 * [Three blues in both worlds](learn-norm.md#three-blues-in-both-worlds) made the hand leave half in **9.68%** of cases when half was right and **59.38%** when blue was needed. Replacing the reports with random bits erased that difference.
 * The [selection experiment](learn-norm-protocol.md) supplied the performance measure. The learner discovered how to use it across generations. Can it learn which consequences deserve attention in the first place?
 
+## What does forgetting one report cost?
+
+[Two blues and one report](feedback-price.md) give Norm a choice. If we score just the second decision, reopening is cheaper after either a pass or a miss. Count the consequences through tick 12 and it pays to hold after a pass and reopen after a miss. Here forgetting the report costs **0.5123 nats** on average. The 64 learned rules saved **0.5031 nats**.
+
+[Lean proves](../lean/Equus/GatePrice.lean) when erasing a report is costly and connects the sum of the hand’s charges to the [Four Equations](feedback-price.md#where-the-four-equations-enter).
+
 ## Can a hand grow more confident at half?
 
 [From Clifford algebra to adaptive gating](two-timescales.md) follows the same 64 winners for longer. They kept a correct half throughout 12 decisions in **70.32%** of runs and throughout 60 in **14.50%**. Could remembering earlier successes help them hold steady without slowing recovery when the job changes?

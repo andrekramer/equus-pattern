@@ -49,6 +49,8 @@ $$
 
 The candidate's own visits determine how much each decision counts. We can use this to score a rotor once we specify how it chooses transitions and represents any extra memory.
 
+[What does Norm pay for forgetting feedback?](../r-equus-agent/feedback-price.md) At the second blue, Norm can hold the hand at half or reopen it. The [gate proof](../lean/Equus/GatePrice.lean) applies `excess` to the probabilities issued on each replay. It then prices a single report by comparing the best common choice with the best choice for each report.
+
 ## Reproduce the checks
 
 [The examples](../lean/CheckFourEquations.lean) recover $C(x)$ at zero steps, the Gibbs normaliser at one step and the urn's $\log(5/4)$ penalty at two steps. With zero terminal cost, forcing red on every draw of the 80% red urn costs exactly $N\log(5/4)$ nats.
