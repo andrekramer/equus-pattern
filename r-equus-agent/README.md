@@ -46,6 +46,12 @@ The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md
 * [Three blues in both worlds](learn-norm.md#three-blues-in-both-worlds) made the hand leave half in **9.68%** of cases when half was right and **59.38%** when blue was needed. Replacing the reports with random bits erased that difference.
 * The [selection experiment](learn-norm-protocol.md) supplied the performance measure. The learner discovered how to use it across generations. Can it learn which consequences deserve attention in the first place?
 
+## Can a hand grow more confident at half?
+
+[From Clifford algebra to adaptive gating](two-timescales.md) follows the same 64 winners for longer. They kept a correct half throughout 12 decisions in **70.32%** of runs and throughout 60 in **14.50%**. Could remembering earlier successes help them hold steady without slowing recovery when the job changes?
+
+The [proposed four-way experiment](two-timescales.md#the-four-way-experiment) compares the learned gate with damped momentum, accumulated resistance to reopening and both together. It asks whether a record of success helps more than simply knowing how long the hand has stayed at half.
+
 ## From differences to a space of states
 
 Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](what-deserves-a-hand.md#the-proposed-monty-hall-experiment), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
