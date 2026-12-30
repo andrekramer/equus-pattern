@@ -60,6 +60,8 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 [Can Norm learn when to discount its own confidence?](discount.md) When three quarters of practice runs changed jobs, 49 of 64 gates with one learned limit cleared old positive credit on every report. With steady jobs only 2 did. Separate limits after a pass and a miss gave no clear advantage over one learned limit. Quicker recovery came at the expense of holding a successful half.
 
+[Can the same Norm change its mind twice?](lifetime.md) Comparing the last 48 jobs, Norm kept less credit when changes became frequent and more when they subsided. Both movements occurred within **48.11%** of lives, against **31.29%** when we shuffled the same jobs. The timing saved 0.043 nats per job over placing the same choices at random, but the learner still spent 0.120 more than its best fixed cap.
+
 [What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
 
 ## What is an earlier report worth?

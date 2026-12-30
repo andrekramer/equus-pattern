@@ -78,7 +78,7 @@ For this cohort the chance of both surviving was about **one in 7.5 million**. C
 
 Selection adapted to the practice environment. On fresh runs with a 75% chance of a change, the 75% winners spent 4.78 nats against 6.84 for the 0% winners. On fresh steady jobs the ranking reversed, 2.66 against 1.79.
 
-The most promising setting for a further test is one where the hand still accumulates successes and sometimes has a reason to doubt them. In the balanced condition 14 of 64 run gates actually changed the fifth decision in response to the miss limit. Can the **same** learner revise its discount when the frequency of change itself varies over time? That would require tracking experience across jobs. Here we selected a different population for each environment.
+The most promising setting for a further test is one where the hand still accumulates successes and sometimes has a reason to doubt them. In the balanced condition 14 of 64 run gates actually changed the fifth decision in response to the miss limit. Here we selected a different population for each environment. In the [lifetime experiment](lifetime.md), one learner carries experience across jobs as the frequency of change rises and falls. It learns to revise its discount, though the timing benefit falls short of the cost of the choices it tries.
 
 ## Reproduce
 

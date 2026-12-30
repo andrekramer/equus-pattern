@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 684" role="img" aria-labelledby="title desc">
+<title id="title">One Norm can change its mind twice</title>
+<desc id="desc">The learner comparing the last 48 bills lowers its cap when changes become frequent and raises it in quiet spells. Using all past bills slows the return in both orders.</desc>
+<rect width="1080" height="684" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#173746">
+<text x="34" y="48" font-size="34" font-weight="700" fill="#173746" text-anchor="start">One Norm can change its mind twice</text>
+<text x="34" y="84" font-size="21" font-weight="400" fill="#173746" text-anchor="start">A lower cap means less earlier success counts towards keeping the hand still.</text>
+<text x="34" y="126" font-size="19" font-weight="700" fill="#173746" text-anchor="start">Mean cap</text>
+<path d="M522,120 h54" stroke="#9f4425" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="588" y="126" font-size="19" font-weight="700" fill="#9f4425" text-anchor="start">All past jobs</text>
+<path d="M790,120 h54" stroke="#006784" stroke-width="4" fill="none" stroke-linejoin="round" />
+<text x="856" y="126" font-size="19" font-weight="700" fill="#006784" text-anchor="start">Last 48 jobs</text>
+<text x="246" y="169" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Quiet</text>
+<rect x="404" y="149" width="316" height="196" fill="#f7e9df"/>
+<text x="562" y="169" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Frequent changes</text>
+<path d="M404,149 v196" stroke="#849da2" stroke-width="1.4" fill="none" stroke-linejoin="round" />
+<text x="878" y="169" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Quiet</text>
+<path d="M720,149 v196" stroke="#849da2" stroke-width="1.4" fill="none" stroke-linejoin="round" />
+<path d="M88,345 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="351" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.7</text>
+<path d="M88,303 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="309" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.8</text>
+<path d="M88,261 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="267" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.9</text>
+<path d="M88,219 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="225" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">1.0</text>
+<path d="M88,177 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="183" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">1.1</text>
+<path d="M97.9,214.9 L117.6,207.4 L137.4,208.9 L157.1,211.6 L176.9,206.6 L196.6,204.4 L216.4,204.0 L236.1,200.8 L255.9,200.1 L275.6,200.5 L295.4,198.8 L315.1,197.0 L334.9,196.0 L354.6,192.7 L374.4,191.1 L394.1,190.5 L413.9,194.3 L433.6,205.2 L453.4,213.7 L473.1,215.7 L492.9,221.5 L512.6,221.6 L532.4,226.5 L552.1,225.7 L571.9,230.3 L591.6,233.1 L611.4,234.7 L631.1,238.0 L650.9,243.7 L670.6,242.3 L690.4,244.4 L710.1,248.4 L729.9,247.3 L749.6,246.6 L769.4,245.3 L789.1,245.1 L808.9,247.9 L828.6,247.6 L848.4,244.1 L868.1,246.0 L887.9,246.1 L907.6,243.8 L927.4,242.5 L947.1,241.9 L966.9,241.9 L986.6,242.5 L1006.4,241.7 L1026.1,243.3" stroke="#9f4425" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M97.9,214.9 L117.6,207.4 L137.4,208.9 L157.1,211.6 L176.9,206.6 L196.6,204.4 L216.4,207.3 L236.1,205.5 L255.9,202.8 L275.6,202.7 L295.4,201.6 L315.1,203.3 L334.9,202.2 L354.6,203.9 L374.4,207.0 L394.1,202.3 L413.9,210.8 L433.6,226.6 L453.4,238.3 L473.1,253.7 L492.9,270.4 L512.6,289.4 L532.4,304.5 L552.1,307.4 L571.9,302.1 L591.6,303.6 L611.4,308.3 L631.1,307.7 L650.9,311.7 L670.6,309.7 L690.4,308.7 L710.1,313.0 L729.9,292.4 L749.6,263.3 L769.4,243.8 L789.1,230.2 L808.9,216.5 L828.6,211.2 L848.4,216.9 L868.1,210.6 L887.9,207.5 L907.6,201.6 L927.4,203.9 L947.1,197.5 L966.9,195.1 L986.6,198.3 L1006.4,196.1 L1026.1,195.8" stroke="#006784" stroke-width="4" fill="none" stroke-linejoin="round" />
+<rect x="88" y="369" width="316" height="196" fill="#f7e9df"/>
+<text x="246" y="389" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Frequent changes</text>
+<text x="562" y="389" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Quiet</text>
+<path d="M404,369 v196" stroke="#849da2" stroke-width="1.4" fill="none" stroke-linejoin="round" />
+<rect x="720" y="369" width="316" height="196" fill="#f7e9df"/>
+<text x="878" y="389" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Frequent changes</text>
+<path d="M720,369 v196" stroke="#849da2" stroke-width="1.4" fill="none" stroke-linejoin="round" />
+<path d="M88,565 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="571" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.7</text>
+<path d="M88,523 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="529" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.8</text>
+<path d="M88,481 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="487" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.9</text>
+<path d="M88,439 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="445" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">1.0</text>
+<path d="M88,397 h948" stroke="#ccd7d7" stroke-width="1" fill="none" stroke-linejoin="round" />
+<text x="72" y="403" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">1.1</text>
+<path d="M97.9,463.0 L117.6,495.4 L137.4,502.3 L157.1,507.6 L176.9,518.7 L196.6,526.8 L216.4,530.1 L236.1,535.2 L255.9,540.6 L275.6,545.1 L295.4,549.5 L315.1,549.8 L334.9,553.0 L354.6,557.3 L374.4,557.2 L394.1,559.9 L413.9,562.4 L433.6,556.2 L453.4,552.8 L473.1,549.9 L492.9,545.3 L512.6,545.0 L532.4,543.7 L552.1,540.8 L571.9,536.3 L591.6,536.7 L611.4,536.2 L631.1,532.0 L650.9,534.1 L670.6,530.7 L690.4,530.4 L710.1,528.1 L729.9,528.2 L749.6,527.6 L769.4,531.4 L789.1,533.8 L808.9,534.9 L828.6,537.4 L848.4,538.1 L868.1,542.0 L887.9,540.7 L907.6,540.3 L927.4,543.4 L947.1,544.7 L966.9,546.7 L986.6,550.5 L1006.4,547.9 L1026.1,552.7" stroke="#9f4425" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M97.9,463.0 L117.6,495.4 L137.4,502.3 L157.1,507.6 L176.9,518.7 L196.6,526.8 L216.4,519.2 L236.1,529.6 L255.9,536.5 L275.6,539.0 L295.4,539.2 L315.1,542.1 L334.9,539.5 L354.6,534.5 L374.4,536.1 L394.1,538.5 L413.9,528.0 L433.6,502.5 L453.4,479.1 L473.1,462.3 L492.9,445.3 L512.6,434.1 L532.4,434.8 L552.1,437.5 L571.9,431.1 L591.6,423.1 L611.4,422.5 L631.1,422.5 L650.9,419.7 L670.6,417.2 L690.4,418.4 L710.1,419.6 L729.9,431.6 L749.6,447.1 L769.4,457.4 L789.1,468.8 L808.9,492.0 L828.6,518.0 L848.4,524.0 L868.1,526.3 L887.9,527.3 L907.6,526.4 L927.4,528.9 L947.1,534.2 L966.9,534.0 L986.6,534.7 L1006.4,534.3 L1026.1,534.0" stroke="#006784" stroke-width="4" fill="none" stroke-linejoin="round" />
+<text x="88" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">0</text>
+<text x="246" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">64</text>
+<text x="404" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">128</text>
+<text x="562" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">192</text>
+<text x="720" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">256</text>
+<text x="878" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">320</text>
+<text x="1036" y="591" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">384</text>
+<text x="562" y="619" font-size="17" font-weight="700" fill="#173746" text-anchor="middle">Jobs completed</text>
+<text x="34" y="660" font-size="18" font-weight="400" fill="#49616a" text-anchor="start">Each point averages eight jobs across 4,096 lives. Neither learner sees the shaded boundaries.</text>
+</g></svg>
