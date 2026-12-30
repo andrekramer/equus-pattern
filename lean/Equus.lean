@@ -28,3 +28,6 @@ import Equus.FourBeatsCost
 import Equus.RRuleGeometry
 import Equus.BayesianEvidence
 import Equus.BayesianConvergence
+import Equus.ExtendedGeometry
+import Equus.CliffordBoost
+import Equus.BoostControl

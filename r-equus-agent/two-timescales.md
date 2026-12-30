@@ -217,6 +217,8 @@ In the [proposed gate](#a-clock-or-a-record-of-success) these coordinates give $
 
 For an interior hand the [one-bit price](../four-equations/forgetting-one-bit.md#one-decision) above is $\log(s/\mu)$. Scaling both counts leaves that price unchanged. The [price of forgetting feedback](#what-would-forgetting-earlier-reports-cost) asks a different question. At the very same hand position, does the extra record change which action serves the goal?
 
+[Lean now verifies the extended geometry](extended-geometry.md), including the clock identity and the action of the matrix exponential. The [binary control result](extended-geometry.md#the-four-equations-supply-a-boost) identifies the optimal boost when we know the passive dynamics and terminal cost. The experiment asks what Norm can discover from the reports it actually receives.
+
 ## Related ideas and limits
 
 * The [spacetime algebra formulation of Maxwell’s equations](https://languagelog.ldc.upenn.edu/myl/llog/GullLasenbyDoran.pdf#page=16) combines the field equations as $\nabla F=J$ in suitable units. A vector times a bivector has vector and trivector parts. The commutator now picks out the vector part. A potential follows locally from the homogeneous equations, with gauge freedom. Pauli and Dirac matrices provide other representations of Clifford relations.

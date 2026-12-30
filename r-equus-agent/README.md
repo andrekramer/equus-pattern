@@ -58,6 +58,8 @@ The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md
 
 The [proposed four-way experiment](two-timescales.md#the-four-way-experiment) compares the learned gate with damped momentum, accumulated resistance to reopening and both together. It asks whether a record of success helps more than simply knowing how long the hand has stayed at half.
 
+[What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
+
 ## From differences to a space of states
 
 Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](what-deserves-a-hand.md#the-proposed-monty-hall-experiment), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
