@@ -31,3 +31,4 @@ import Equus.BayesianConvergence
 import Equus.ExtendedGeometry
 import Equus.CliffordBoost
 import Equus.BoostControl
+import Equus.NestedRecords

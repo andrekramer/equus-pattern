@@ -93,7 +93,7 @@ Lean proves these identities. The numerical tables use floating-point sums over 
 
 Even at tick 2 alone the report would then be worth **0.03885 nats**. Minimising expected $D_{\rm KL}(k\Vert q)$ sets the log odds of $k$ to the conditional mean log odds of $q$. The best red probabilities are 0.23165 after a pass, 0.02697 after a miss and 0.17016 with the report erased. Randomly choosing between holding and reopening still incurs the cost of whichever action is taken.
 
-This gives us a test for [a longer memory](two-timescales.md). Take hands with the same present angle, count and last report. Does an earlier record of success ever reverse which action is cheaper? If so, how much of that saving does the learner realise?
+The [extension to nested records](nested-records.md) gives us a test for a longer memory. Take hands with the same present angle, count and last report. Does an earlier record of success ever reverse which action is cheaper? If so, how much of that saving does the learner realise?
 
 ## Reproduce
 

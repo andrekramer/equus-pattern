@@ -120,7 +120,7 @@ $$
 V=\min(\mathbb E H,\mathbb E R)-\mathbb E\min(H,R).
 $$
 
-Weight each value by its conditional probability in the group. [The Lean proof](../lean/Equus/GatePrice.lean) gives an exact test. **Forgetting costs something precisely when holding is strictly cheaper for one possible balance and reopening is strictly cheaper for another.** Ties and unreachable balances cannot create a cost on their own. The [Four Equations connection](feedback-price.md#where-the-four-equations-enter) lets us price each continuation by summing its row KL charges.
+Weight each value by its conditional probability in the group. The [nested records proof](nested-records.md#nested-records) gives an exact test and shows how to combine the prices across groups. **Forgetting costs something precisely when holding is strictly cheaper for one possible balance and reopening is strictly cheaper for another.** Ties and unreachable balances cannot create a cost on their own. The [Four Equations connection](feedback-price.md#where-the-four-equations-enter) lets us price each continuation by summing its row KL charges.
 
 Report $V$ alongside the learned gate’s saving over the best common action. That saving can be negative if the gate uses the record poorly. Calculate both within each group before averaging by how often it occurs. The quiet-spell test asks what happens when we clear the score at the fork and let it build up again.
 

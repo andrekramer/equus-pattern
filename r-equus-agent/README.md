@@ -60,6 +60,10 @@ The [proposed four-way experiment](two-timescales.md#the-four-way-experiment) co
 
 [What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
 
+## What is an earlier report worth?
+
+[The nested records proof](nested-records.md) keeps the latest report in view. Earlier feedback is worth remembering exactly when two richer records look the same to the old gate but make opposite actions strictly cheaper on average. Once Norm knows its age, the discounted total adds nothing. After two holds, one comparison on the exact balance recovers the earlier report.
+
 ## From differences to a space of states
 
 Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](what-deserves-a-hand.md#the-proposed-monty-hall-experiment), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
