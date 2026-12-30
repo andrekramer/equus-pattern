@@ -2,11 +2,11 @@
 
 **Can a learner discover when to change the way it learns in order to preserve what it is trying to achieve?**
 
-The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems by other means and agency achieves goals by other means. In the first experiment we'll supply the goal. What the agent can change is how it pursues it.
+The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems by other means and agency achieves goals by other means. In the [first experiment](one-hand.md) we supplied the goal and a rule for deciding when to change how the learner pursues it.
 
 ## Where to pick this up
 
-The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. Start by writing a short protocol for one hand and one gate. Decide what feedback the gate can see, how much history it can keep and when it can intervene.
+The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. The [one-hand test](one-hand.md#can-norm-leave-a-good-half-alone) shows how easily a simple gate can disturb a good answer. On fair readings it left a correct half alone for all 12 decisions only **11.38%** of the time.
 
 The [three-response experiment](../four-equations/competition.md) gives us a puzzle. The same red probability $p=1/2$ could mean three things.
 
@@ -33,9 +33,11 @@ The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md
 
 ## First experiment
 
-Reuse the [two-state task](../four-equations/escape.md). Give two copies of a settled learner the same first surprising cue. In one copy the old regime continues. In the other the change lasts. Keep the switch hidden from both learners. Include starts near certainty and at certainty. [Passing on a firm answer and writing it back into the hand](../four-equations/escape.md#what-changed) have different consequences.
+[When should a hand reopen?](one-hand.md) We gave two copies of the [same learner](../four-equations/escape.md) one blue surprise. In one world red continued. In the other blue lasted. Norm held the hand still until three contrary cues in a row, then reopened it at half. This let Action recover even from exact certainty.
 
-Count false alarms and unnecessary resets during steady periods. After a real switch, measure recovery time, whether recovery lasts and cumulative excess cost. **At the same steady error rate, can the gate recover sooner?** Then add the even-odds regime to see whether it leaves a successful $p=1/2$ alone.
+* From 99% red, at **1.714% false alarms** given the first blue, the gate took **2.75 decisions** to reach sustained recovery. The fastest mixture of fixed rules took 2.97. The cheapest mixture on a switch spent **11.30 nats** against the gate’s **12.77**.
+* In a [second comparison](one-hand.md#what-if-steady-mistakes-are-expensive) we held the cost of mistakes while red continued equal. The gate then recovered sooner and paid less on a switch.
+* The [protocol](one-hand-protocol.md) gives Norm a short memory of objections. Can it learn from the consequences of its decisions when to use that memory?
 
 ## From differences to a space of states
 
