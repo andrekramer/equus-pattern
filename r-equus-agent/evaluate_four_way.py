@@ -8,7 +8,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from four_way import ROOT, SEEDS, SLOW, credit, decide, winners
+from four_way import FIELDS, ROOT, SEEDS, SLOW, credit, decide, winners
 from one_hand import HALF, SOFT, TICKS
 
 AGES = (0, 12, 24, 60, 120)
@@ -62,7 +62,8 @@ def tick(name, rule, state, blue, coin, q):
         p = np.where(hold, p, k)
     kl = loss(p, q)
     miss = coin < .05 + (.90 / log(100)) * kl
-    return Record(x, p, z, credit(name, m, hold, miss), miss), kl, hold, release
+    caps = () if rule is None else rule[len(FIELDS):]
+    return Record(x, p, z, credit(name, m, hold, miss, caps), miss), kl, hold, release
 
 
 def draws(start, stream, ticks, runs=RUNS):

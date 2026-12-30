@@ -89,9 +89,9 @@ At equal risk of leaving half, the balance offers a better trade than these mixt
 
 The same tension appears at 99% red. Adding the balance to the run gate cut the risk of ever favouring blue on steady red after the fork from 5.89% to 0.43%. The wait after a real switch rose from 1.53 to 2.86 decisions. From certainty, the risks were 6.15% and 0.45%, with waits of 1.49 and 2.79 respectively.
 
-## What remains open
+## What happened when practice included changes?
 
-Practice rewarded finding a job that stayed fixed for 12 decisions. Earlier successes were useful evidence about that job. We then asked the same rule to cope with a change it had never practised. A natural next test is to vary the chance of a change **during practice**, keeping the memory budget and the held-out forks fixed. Can Norm learn when to let recent failures outweigh a long run of success?
+Practice rewarded finding a job that stayed fixed for 12 decisions. Earlier successes were useful evidence about that job. We then asked the same rule to cope with a change it had never practised. The [follow-up](discount.md) varied the chance of a change during practice while keeping the memory budget and held-out forks fixed. In more changeable jobs, selection favoured carrying less credit forward. Giving a miss its own discount offered no clear advantage over learning one limit for both reports.
 
 ## Reproduce
 

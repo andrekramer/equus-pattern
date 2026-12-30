@@ -49,35 +49,45 @@ def decide(name, rule, half, protected, red, fast, slow, miss, blue):
     return hold, release, np.where(hold, np.clip(z, -cap, cap), 0)
 
 
-def credit(name, slow, hold, miss):
+def credit(name, slow, hold, miss, caps=()):
+    """Optionally limit old positive credit, then count this action's bill."""
     if name not in SLOW:
         return 0
     bill = 1 if name.endswith("clock") else 1 - 2 * miss.astype(np.int8)
-    return np.where(hold, np.clip((4 * slow + 2) // 5 + bill, -3, 3), 0)
+    old = (4 * slow + 2) // 5
+    if len(caps):
+        old = np.minimum(old, np.where(miss, caps[-1], caps[0]))
+    return np.where(hold, np.clip(old + bill, -3, 3), 0)
 
 
-def play(name, pool, examples, history=None):
+def play(name, pool, examples, history=None, charges=None):
     """Reuse the original hand table. Index 1 takes an immediate turn.
 
     Holds keep the old angle. The fast record replaces the table's counter.
+    A job can be fixed per run or supplied per tick. The optional charge table
+    scores frozen gates. Selection always counts realised misses.
     """
     nxt, _, actions, meter = tables()
     protected = (actions == .5) | (actions >= .95) | (actions <= .05)
     start, jobs, cues, coins = examples
+    if jobs.ndim == 2:
+        jobs = np.broadcast_to(jobs[:, None, :], cues.shape)
     state = start[:, None, :]
     rule = pool.transpose(2, 0, 1)[..., None]
     fast = slow = 0
     miss = False
-    losses = np.zeros(pool.shape[:2], dtype=np.int64)
+    losses = np.zeros(pool.shape[:2], dtype=np.int64 if charges is None else float)
     for t in range(cues.shape[1]):
         blue = cues[:, None, t, :]
         p = actions[state]
         hold, _, fast = decide(name, rule, p == .5, protected[state], p > .5,
                                fast, slow, miss, blue)
         state = np.where(hold, state, nxt[state, 1, blue])
-        miss = coins[:, None, t, :] < meter[state, jobs[:, None, :]]
-        slow = credit(name, slow, hold, miss)
-        losses += miss.sum(axis=2)
+        target = jobs[:, None, t, :]
+        miss = coins[:, None, t, :] < meter[state, target]
+        slow = credit(name, slow, hold, miss, rule[len(FIELDS):])
+        score = miss if charges is None else charges[state, target]
+        losses += score.sum(axis=2)
         if history is not None:
             history.append((actions[state], fast, slow, miss))
     return losses
@@ -95,13 +105,16 @@ def vary(rng, choices, parents):
     return np.concatenate((parents, children, random_rules(rng, choices, 2)))
 
 
-def train(name, seeds=SEEDS):
+def train(name, seeds=SEEDS, *, choices=None, examples=batch, search_stream=None):
+    if choices is None:
+        choices = settings(name)
+    if search_stream is None:
+        search_stream = 1 + FAMILIES.index(name)
     worlds = [np.random.default_rng([seed, 0]) for seed in seeds]
-    search = [np.random.default_rng([seed, 1 + FAMILIES.index(name)]) for seed in seeds]
-    choices = settings(name)
+    search = [np.random.default_rng([seed, search_stream]) for seed in seeds]
     pool = np.stack([random_rules(r, choices, SIZE) for r in search])
     for gen in range(ROUNDS + 1):
-        data = batch(worlds, FINAL if gen == ROUNDS else PRACTICE)
+        data = examples(worlds, FINAL if gen == ROUNDS else PRACTICE)
         losses = play(name, pool, data)
         selected = []
         for rng, rules, scores in zip(search, pool, losses):

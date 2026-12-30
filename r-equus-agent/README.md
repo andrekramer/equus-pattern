@@ -58,6 +58,8 @@ The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md
 
 In the [four-way experiment](four-way.md), the retrained gate held half for all 60 fair decisions in **15.21%** of runs. A clock raised that to **26.13%** and a balance of earlier passes and misses to **39.65%**. When blue took over, the balance lengthened the mean wait for sustained recovery from **1.18 to 2.60 decisions**. The slowdown persisted on histories where both gates had kept half.
 
+[Can Norm learn when to discount its own confidence?](discount.md) When three quarters of practice runs changed jobs, 49 of 64 gates with one learned limit cleared old positive credit on every report. With steady jobs only 2 did. Separate limits after a pass and a miss gave no clear advantage over one learned limit. Quicker recovery came at the expense of holding a successful half.
+
 [What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
 
 ## What is an earlier report worth?
