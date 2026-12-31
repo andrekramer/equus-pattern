@@ -34,10 +34,15 @@
 \setlength{\belowdisplayskip}{6pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
+\begingroup
+\setlength{\abovedisplayskip}{4.5pt}
+\setlength{\belowdisplayskip}{4.5pt}
 \begin{abstract}
-Two observers see the same flash. Both can match the Bayesian velocity in one R-rule turn.
-Only one can complete two matched half-steps. A posterior test covers all equal subdivisions.
-For feasible subdivisions the Kullback--Leibler cost has a quadratic bound in the step size, even near certainty.
+No. Two observers see the same flash. Both can match the Bayesian velocity in one R-rule turn,
+but only one can complete two matched half-steps.
+If arbitrarily fine equal subdivisions allow a match at every step, so does every equal subdivision,
+and the R-rule converges to Bayes as the steps shrink.
+We give an exact posterior test and a quadratic bound on KL cost in the step size, even near certainty.
 In Monty Hall, rescaling forecasts preserves rankings yet changes what a learner remembers.
 \end{abstract}
 
@@ -116,6 +121,7 @@ The \href{\proofs/FourEquations.lean\#L104-L115}{chain rule} sums expected row K
   \le\frac{T}{2(2n-1)^2}.
 \]
 
+\endgroup
 \newpage
 {\large\bfseries What we proved on the way\par}
 \begingroup
