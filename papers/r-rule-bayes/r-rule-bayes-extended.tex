@@ -10,7 +10,7 @@
   pdftitle={Can smaller turns always recover Bayes?},pdfauthor={Andre Kramer}}
 \pagestyle{plain}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3.5pt}
 \setlength{\footskip}{22pt}
 \newcommand{\agent}{\repo/r-equus-agent}
 \newcommand{\repo}{https://github.com/andrekramer/equus-pattern/blob/81680dded6fd1309640498566e3298ed6c1ea9fb}
@@ -35,44 +35,37 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
 \begin{abstract}
-Two observers see the same flash. Both can turn a probability dial once, but only one can
-complete two half-steps. For the binary R-rule, a test at the Bayesian posterior decides whether
-every equal subdivision is possible. We bound the Kullback--Leibler cost by a constant times the squared step size, even near certainty.
-In a two-host Monty Hall experiment, rescaling the same angles preserves every ranking
-of the doors yet changes which information the learner keeps.
+Two observers see the same flash. Both can match the Bayesian velocity in one R-rule turn.
+Only one can complete two matched half-steps. A posterior test covers all equal subdivisions.
+For feasible subdivisions the Kullback--Leibler cost has a quadratic bound in the step size, even near certainty.
+In Monty Hall, rescaling forecasts preserves rankings yet changes what a learner remembers.
 \end{abstract}
 
 \textbf{From Bayes to the R-rule.}
-Let \(p=\cos^2 x_0\) be the prior probability of red, with
-\(0<x_0<\pi/2\). One observation has positive likelihoods \(L_R,L_B\) and
-log ratio \(\ell=\log(L_R/L_B)\). Applying a fraction \(t\) of the evidence
-gives Bayes' rule and, by differentiation, the replicator equation~\cite{flow},
+Let \(p=\cos^2 x_0\) be the prior probability of red, \(0<x_0<\pi/2\).
+For positive likelihoods \(L_R,L_B\), exact Bayes adds \(\ell=\log(L_R/L_B)\) to the log odds.
+Applying a fraction \(t\) of this evidence and differentiating gives the replicator equation~\cite{flow},
 \[
  p(t)=\frac{pe^{t\ell}}{1-p+pe^{t\ell}},\qquad
  \dot p=\ell p(t)(1-p(t)),\qquad
  p(t)=\cos^2 x(t)\ \Longrightarrow\ \dot x=-\tfrac{\ell}{2}g(x).
 \]
-The gain \(g(x)=\sin x\cos x=\sqrt{p(t)(1-p(t))}\) also appears in the
-\href{\repo/The-Cost-of-a-Difference.md\#a-note-on-the-mathematics}{R-rule}~\cite{mill}.
-For target \(a\in[0,\pi/2]\) and evidence fraction \(h>0\), compare the R-rule with one Euler step,
+The \href{\repo/The-Cost-of-a-Difference.md\#a-note-on-the-mathematics}{R-rule} turns towards \(a\in[0,\pi/2]\) with gain \(g(x)=\sin x\cos x=\sqrt{p(t)(1-p(t))}\).
+Set its learning rate equal to the evidence fraction \(h>0\) and compare it with the Bayesian Euler step~\cite{mill},
 \[
  \Delta x_R=h\,g(x)\sin(a-x),\qquad
  \Delta x_B=-h\,g(x)\ell/2,\qquad
  \Delta x_R=\Delta x_B\ \Longleftrightarrow\ \sin(a-x)=-\ell/2.
 \]
 The step size cancels. As \(a\) crosses the quadrant, the sine increases from \(-\sin x\) to \(\cos x\).
-A unique target fits exactly when \(-2\cos x\le\ell\le2\sin x\).
-Call \(n\) \emph{feasible} if a target fits before each of \(n\) turns with \(h=1/n\).
-We recompute \(a\) at every turn while keeping \(\ell\) fixed.
-Taking smaller steps cannot bring an unavailable target into the quadrant at the same \(x\).
+A unique matching target exists exactly when \(-2\cos x\le\ell\le2\sin x\).
+Call \(n\) \emph{feasible} if this match is possible before each of \(n\) turns with \(h=1/n\).
+We recompute \(a\) at each turn and keep \(\ell\) fixed.
 
 \textbf{Theorem.}
-Put \(q=p(1)\) and \(w=|\ell|/2\). The set of feasible turn counts is either finite or
-all of \(\{1,2,\ldots\}\). Every count is feasible exactly when the posterior satisfies
-\[
- -2\sqrt q\le\ell\le2\sqrt{1-q}.
-\]
-For each feasible \(n\), the final Bernoulli divergence in nats obeys
+Let \(q=p(1)\) and \(w=|\ell|/2\). Feasibility for arbitrarily large \(n\) is equivalent to
+feasibility for every \(n\ge1\). Both hold exactly when \(-2\sqrt q\le\ell\le2\sqrt{1-q}\).
+For each feasible \(n\), the final Bernoulli KL in nats satisfies
 \(\KL(\cos^2 x_n\Vert q)\le w^4/[2(2n-1)^2]\).
 
 \textit{Proof.}
@@ -99,17 +92,24 @@ remainder of \(A(y)=\log(1+e^{2y})\) from \(y(x_n)\) to \(y(x_0)+w\).
 Now \(A''\le1\) gives the stated bound.\hfill\(\square\)
 
 \textbf{Two observers.}
-A flash is four times as likely under blue as under red. Each turn requires
-red probability at least \((\log 2)^2\approx48.05\%\). From \(80\%\), Bayes gives \(50\%\), so every
-subdivision fits. From \(60\%\), Bayes gives \(3/11\). One turn fits but the first of two leaves only \(43.11\%\).
+A flash is four times as likely under blue as under red. Matching requires at least
+\((\log 2)^2\approx48.05\%\) red. From \(80\%\), Bayes gives \(50\%\) and all counts fit.
+From \(60\%\), one turn fits but the first of two leaves \(43.11\%\). Without local matching, two half-steps
+towards \(a=1.53557\) radians give \(0.272728\), close to the posterior \(3/11\).
 
 \textbf{The \href{\repo/four-equations/finite-horizon.md}{Four Equations}.}
-For a positive two-state transition matrix \(P\) and terminal cost \(c\),
-KL control~\cite{control} updates each row by Bayes. With \(m\) moves left after the step,
-the likelihoods are \(Z_m=P^m e^{-c}\), so \(\ell_m=\log(Z_m(R)/Z_m(B))\).
-Fix the start. Let \(Q_n\) use exact weights and \(n\) feasible turns per row for \(T\) steps.
-Its cost \(J_n\) is expected terminal cost plus path KL from the passive law.
-By the \href{\proofs/FourEquations.lean\#L104-L115}{chain rule}, excess cost is the sum of expected row divergences from the optimum \(Q_*\). Since each feasible row requires \(|\ell_m|/2\le1\),
+Heat flow and space--time harmonic functions motivate a finite model in which
+propagation, free energy, variational inference and optimal control give
+\href{\proofs/FourEquations.lean\#L84-L100}{the same value}.
+When the terminal cost is the negative log-likelihood of an observation, the optimal path law is the \href{\proofs/FourEquations.lean\#L115-L123}{Bayesian posterior}.
+
+Fix a start, a positive two-state transition matrix \(P\) and terminal cost \(c\).
+With \(m\) later moves, KL control~\cite{control} uses exact backward weights \(Z_m=P^m e^{-c}\)
+to update each row by Bayes with
+\(\ell_m=\log(Z_m(R)/Z_m(B))\). Let \(Q_n\) use \(n\) feasible turns per passive row for \(T\) moves.
+Its cost \(J_n\) adds expected terminal cost to KL from the passive law.
+The \href{\proofs/FourEquations.lean\#L47-L54}{Gibbs identity} gives excess cost as path KL to the optimum \(Q_*\).
+The \href{\proofs/FourEquations.lean\#L104-L115}{chain rule} sums expected row KLs under \(Q_n\). Since \(|\ell_m|/2\le1\),
 \[
   J_n-J_*=\KL(Q_n\Vert Q_*)\le
   \frac{\sum_{m=0}^{T-1}(|\ell_m|/2)^4}{2(2n-1)^2}
@@ -125,63 +125,76 @@ By the \href{\proofs/FourEquations.lean\#L104-L115}{chain rule}, excess cost is 
 \hfill Marcel Proust, \href{https://www.proust-ink.com/quotable-m}{\textit{Time Regained}, vol.~6, p.~414}\par
 \endgroup
 
-Our \href{https://aixiv.online/abs/2612.11050}{first paper} asked how much an agent must remember to answer a later question.
-Here we ask which bit it pays to keep, and whether an agent can learn its value.
+Our \href{https://aixiv.online/abs/2612.11050}{first paper} asked how much an agent must remember. Which bit is worth keeping?
 
 \textbf{Norm and the price of a report.}
-Norm can hold the dial at half or reopen it for a turn on the latest cue.
-Let \(H,R\) be the two expected costs given a report, including future costs under a fixed rule.
-For finitely many reports the \href{\proofs/GatePrice.lean}{price of erasure} is
+Given a report, Norm can hold at half or reopen for one turn.
+For expected costs \(H,R\) under a fixed continuation rule and finitely many reports, the \href{\proofs/GatePrice.lean}{price of erasure} is
 \[
  V=\min(\mathbb E H,\mathbb E R)-\mathbb E\min(H,R)
  =\tfrac12\big(\mathbb E|H-R|-|\mathbb E(H-R)|\big).
 \]
 Use \(2\min(a,b)=a+b-|a-b|\).
-For equally likely reports \(s=x,y\) with \(H-R=2(s-t)\) we recover the \href{https://aixiv.online/abs/2612.11053}{neuron paper's pair loss}.
-Thus \(V>0\) exactly when two possible reports strictly favour opposite actions.
+For equally likely reports \(s=x,y\) with \(H-R=2(s-t)\) we recover the
+\href{https://aixiv.online/abs/2612.11053}{neuron paper's pair loss}.
+In general \(V>0\) exactly when two possible reports strictly favour opposite actions.
 For this choice \href{\proofs/NestedRecords.lean}{one bit} naming a cheaper action suffices.
 
-In a \href{\agent/feedback-price.md}{replay of 64 learned rules}, Norm held at half on a blue cue, received a noisy pass or miss,
-then saw blue again. We charged each forecast its KL relative to the hidden target. On decision 2
-alone, reopening was cheaper either way. The report was worth zero. Scoring through decision 12,
-it paid to hold after a pass and reopen after a miss. Erasure cost \(0.5123\) nats on average.
-The learned rules saved \(0.5031\) nats against the best choice without the report.
+We \href{\agent/feedback-price.md}{replayed the winners of 64 training runs} (38 distinct rules).
+Norm held at half on blue, received a noisy pass or miss, then saw blue again.
+We scored each forecast by its KL relative to the hidden target.
+At decision 2 alone, reopening was cheaper either way (\(V=0\)). Through decision 12, holding on a pass
+and reopening on a miss saved \(0.5123\) nats over the best common action on average.
+The learned rules saved \(0.5031\) nats.
 
 \textbf{Monty Hall and the price of a mark.}
-Prize and first choice are independent and uniform.
-We touch A. The host opens C to show a goat. A and B had equal prior odds. An
+Each door has a distinct mark.
+Prize and first choice are independent and uniform. We touch A. The host opens C to show a goat.
+A and B had equal prior odds. An
 \href{https://probability.ca/jeff/writing/montyfall.pdf\#page=4}{informed host} must reveal a goat and breaks ties fairly, giving likelihoods \((1/2,1)\).
 A random host picks either unchosen door fairly, giving \((1/2,1/2)\). Keep only goat reveals. For A,
 \[
  (\ell,q)_{\rm informed}=(-\log 2,1/3),\qquad
  (\ell,q)_{\rm random}=(0,1/2).
 \]
-Both pass the posterior test for every subdivision. Shuffle the doors with their marks.
-Without the first mark the best win probability is \(1/2\). Remembering it adds
-\href{\proofs/MontyHall.lean}{\(V=1/6\) or \(0\)}, respectively. Choosing the other door is optimal in both games.
+Both pass the posterior test. After a shuffle, erasing the first mark leaves even odds.
+Keeping it adds \href{\proofs/MontyHall.lean}{\(V=1/6\) or \(0\)} to the win probability, respectively. Switching is optimal in both games.
 
 \textbf{The right door for the wrong odds.}
-Suppose the learner lacks the host's likelihoods and learns from its chosen door alone.
-Set the R-rule target to \(0\) on a win and \(\pi/2\) on a loss. At zero expected turn in the interior, \(q\sin x=(1-q)\cos x\), so
+Given only the chosen door's outcome, turn towards \(0\) on a win
+and \(\pi/2\) on a loss. At zero expected turn in the interior, \(q\sin x=(1-q)\cos x\), so
 \[
  \frac{p}{1-p}=\left(\frac{q}{1-q}\right)^2,\qquad
  p=\cos^2 x,\qquad
  \text{rescaled reading}=\frac{\sqrt p}{\sqrt p+\sqrt{1-p}}.
 \]
-Rescaling recovers \(q\) at zero drift. With the informed host, \(1/5,4/5\) rank the doors just as well
-as \(1/3,2/3\). Yet for fixed forecasts \(p,1-p\) under uniform play, the reduction in mean
-squared error \(B\) depends on the scale. Here \(q=1/2-V=1/3\), so
+Rescaling recovers \(q\) at zero drift. With a fixed learning rate the hand keeps moving.
+For the informed host, \(1/5,4/5\) and \(1/3,2/3\) rank the doors alike.
+Let \(B(p)\) be mean squared error under uniform play with forecasts \(p,1-p\).
+Since \(q=1/2-V=1/3\),
 \[
  \href{\repo/lean/CheckMontyHall.lean}{B(1/2)-B(p)=V^2-(p-q)^2},\qquad
  B(1/2)-B(1/5)=1/100,\qquad B(1/2)-B(1/3)=1/36.
 \]
-In the \href{\agent/monty-hall.md}{experiment}, Norm kept the best of four supplied comparisons only if it reduced held-out
-squared error over a pooled forecast by more than \(0.02\), chosen in advance between these gains.
-The forecasts were fitted separately. With the first mark supplied, both readings won \(66.57\%\) of informed games.
-When Norm chose what to keep, the raw reading retained the mark in 27 of 64 runs and won \(56.91\%\).
-Rescaling the same angles raised this to 63 of 64 and \(66.30\%\). With the random host, Norm then kept one forecast in all 64 runs.
-Norm used the ranking to choose a door and the forecast errors to decide what to remember.
+In the \href{\agent/monty-hall.md}{experiment}, Norm kept the best of four supplied comparisons only if it beat pooling by over \(0.02\)
+in held-out squared error, a threshold set in advance between these gains.
+We fitted forecasts separately. Win frequency was the \href{\agent/monty-hall-protocol.md}{primary test}.
+We read the same angles two ways (rate \(0.05\)).
 
+\begingroup\centering
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\hline
+Informed host & Kept first mark & Wins if always kept & Wins after selection\\
+\hline
+Win frequency & 64/64 & 66.57\% & 66.57\%\\
+Raw R-rule & 27/64 & 66.57\% & 56.91\%\\
+Rescaled R-rule & 63/64 & 66.57\% & 66.30\%\\
+\hline
+\end{tabular*}\par\endgroup
+
+Only the raw reading kept a comparison with the random host (5 of 64 runs).
+Norm used the ranking to choose a door and forecast errors to decide what to remember.
 \par\vspace{4pt}
 {\small
 \hrule
@@ -190,14 +203,14 @@ Norm used the ranking to choose a door and the forecast errors to decide what to
 See the \href{\proofs/BayesianEvidence.lean\#L107-L180}{first-order match},
 \href{\proofs/PosteriorFeasibility.lean\#L196-L316}{posterior test},
 \href{\proofs/UniformBayesianCost.lean\#L76-L189}{cost bounds} and
-\href{\repo/lean/CheckPosteriorFeasibility.lean}{two observers}. The source archive includes the host and calibration proofs. Replay costs and learned win rates are numerical results.
+\href{\repo/lean/CheckPosteriorFeasibility.lean}{two observers}. The \href{https://github.com/andrekramer/equus-pattern/blob/2211245934109ec16f29c9292a5342a3c3dc051b/papers/r-rule-bayes/CheckHostTurn.lean}{additional proofs} cover both hosts and zero drift. The fixed target example, replay costs and win rates are numerical.
 \par}
 \begingroup
 \footnotesize
 \renewcommand{\section}[2]{}
 \begin{thebibliography}{3}
 \raggedright
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
 \bibitem{flow}
 S. Pathiraja and P. Wacker.
 \href{https://arxiv.org/pdf/2411.16366\#page=7}{Connections between sequential Bayesian inference and evolutionary dynamics}.
