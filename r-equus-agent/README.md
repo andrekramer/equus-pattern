@@ -64,6 +64,8 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 [Which discount deserves credit?](lifetime-credit.md) The caps made different decisions in **28.16%** of jobs. Sharing each report among caps still following the same path helped Norm adjust in both directions in **61.38%** of fresh lives, up from **49.26%** for the previous learner on the same jobs. It saved 0.049 nats per job but still paid 0.072 more than its best fixed cap.
 
+[Lean proves](lifetime-credit.md#what-lean-proves) that the expected difference in credit scores equals the difference in complete miss totals. Norm needs only the path it followed. Under shared credit, another cap can represent an untried one if it follows the same path throughout.
+
 [What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
 
 ## What is an earlier report worth?

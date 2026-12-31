@@ -32,3 +32,4 @@ import Equus.ExtendedGeometry
 import Equus.CliffordBoost
 import Equus.BoostControl
 import Equus.NestedRecords
+import Equus.DecisionCredit

@@ -90,6 +90,32 @@ The [bill rule](learn_norm.py) makes the miss probability $0.05+0.90\,D_{\mathrm
 
 Norm learned which cap to favour. We supplied the caps, the test of agreement and the credit rule. The remaining question is whether it can avoid expensive trials of a high cap once the evidence for a stronger discount is good, while still noticing when the world settles.
 
+## What Lean proves
+
+For a fixed job let $M_i$ be the number of misses if cap $i$ played the whole job. Write $S_i(a)$ for the score Norm gives $i$ from the single path observed when it draws $a$. The [Lean proof](../lean/Equus/DecisionCredit.lean) gives
+
+$$
+\sum_a p_a \bigl(S_i(a)-S_j(a)\bigr) = M_i-M_j.
+$$
+
+The lottery may depend on previous jobs. We hold it fixed for this job and average over **one draw** at the start. Any two caps issuing the same answers up to a decision must receive the same reports up to that point. The fixed report coins ensure this in the experiment.
+
+* `survives_iff` proves that checking each new answer against the observed history keeps exactly the caps whose separate replays would have produced that history. The score takes the chosen history and the known rules. Only the replay has access to the function that generates reports.
+* `expected_difference` proves the identity for all three weighted rules, any finite set of caps, any finite horizon and any common fixed baseline, with positive probability for each cap. `norm_shared` specialises it to three caps, twelve decisions and a baseline of $1/12$. Dropping unanimous charges preserves the differences.
+* `expected_difference_of_covered` and `shared_covered_iff` go further. Under shared credit it suffices that each of the two complete paths being compared has positive probability. Another cap can supply that probability by following the very same path.
+
+In the [four-decision check](../lean/CheckDecisionCredit.lean), cap 2 has two misses and cap 1 has three. Drawing cap 2 gives a score difference of $-10$. Averaging over the lottery gives exactly $-1$. An unbiased comparison can still be noisy on a single job.
+
+The checks also remove cap 2 from the lottery. Cap 1 represents it for two decisions. They part company on the third. A separate example shows what can go wrong when a path is unreachable. The expected score difference is zero while the hidden difference is one miss. Norm generally cannot know before the job which alternatives will agree throughout.
+
+To check the proof and examples from the repository root, run
+
+~~~sh
+cd lean
+lake build Equus
+lake env lean CheckDecisionCredit.lean
+~~~
+
 ## Reproduce
 
 The [protocol](lifetime-credit-protocol.md) fixes the comparisons and fresh streams. Each of 64 frozen hands played 64 lives in each order. We paired methods within seed, averaged the orders equally and used the mean difference ± two standard errors across the 64 seeds for approximate 95% intervals. These are fresh lives of existing hands.
