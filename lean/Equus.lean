@@ -32,6 +32,8 @@ import Equus.ExtendedGeometry
 import Equus.CliffordBoost
 import Equus.BoostControl
 import Equus.BayesianCost
+import Equus.PosteriorFeasibility
+import Equus.UniformBayesianCost
 import Equus.NestedRecords
 import Equus.DecisionCredit
 import Equus.MontyHall

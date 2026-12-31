@@ -71,6 +71,32 @@ $$
 
 The coefficient can depend on the horizon and the model. For a fixed problem, if every row’s targets fit for all sufficiently large $n$, this proves an $O(1/n^2)$ upper bound. Doubling $n$ quarters the bound. The theorem makes no claim that the actual cost quarters, that the coefficient is sharp, or that clipping an infeasible target preserves the rate.
 
+## One test for every subdivision
+
+The [posterior feasibility theorem](../lean/Equus/PosteriorFeasibility.lean) answers the question left by the conditional bound. Check the evidence range at the **exact posterior** $q$,
+
+$$
+-2\sqrt q\le\ell\le2\sqrt{1-q}.
+$$
+
+This holds exactly when every positive turn count fits. It is also equivalent to feasibility for arbitrarily large turn counts. A single coarse update can work even when this test fails. With a 60% prior and the same flash as the 80/20 urn, [Lean proves](../lean/CheckPosteriorFeasibility.lean) that one turn fits but the second of two cannot.
+
+For any feasible $n$, the [uniform cost proof](../lean/Equus/UniformBayesianCost.lean) measures the error in half log odds. With $w=|\ell|/2$ the error is at most $w^2/(2n-1)$. The price curvature then gives
+
+$$
+D_{\rm KL}(r_n\Vert q)\le\frac{w^4}{2(2n-1)^2}.
+$$
+
+This upper bound stays finite near certainty. For the controller, test both exact rows at each time to certify all turn counts. For any particular count that fits,
+
+$$
+J(K_n)-F(s)=D_{\rm KL}(Q_n\Vert Q^\star)
+\le\frac{\sum_{m=0}^{T-1}(|\ell_m|/2)^4}{2(2n-1)^2}
+\le\frac{T}{2(2n-1)^2}.
+$$
+
+The [proof and numerical comparison](../papers/r-rule-bayes/posterior-test.md) show why either upper bound can be tighter.
+
 ## The flash on the final draw
 
 Replacement makes the two passive rows identical. With at least one later draw, the two backward weights agree, so $\ell_m=0$. Every turn leaves the hand at 80% red. Only the final draw has $\ell_0=-\log 4$ and $q=1/2$. The [urn checks](../lean/CheckBayesianCost.lean) verify feasibility for every positive turn count. For every positive number of draws the bound reduces to
@@ -98,8 +124,9 @@ In [BayesianCost.lean](../lean/Equus/BayesianCost.lean), `kl_le_quadratic` handl
 
 ~~~sh
 cd lean
-lake build Equus.BayesianCost Equus.TwoDrawUrn
+lake build Equus.UniformBayesianCost Equus.TwoDrawUrn
 lake env lean CheckBayesianCost.lean
+lake env lean CheckPosteriorFeasibility.lean
 ~~~
 
 To reproduce the table with Python’s standard library, use

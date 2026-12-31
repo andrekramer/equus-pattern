@@ -56,7 +56,7 @@ theorem bayesAngle_accel (θ ℓ t : ℝ) :
 
 /-- Cauchy's mean value theorem applied to the linear extrapolation to b and
 the squared time remaining gives the second-order Taylor remainder. -/
-private theorem linear_remainder {x v w : ℝ → ℝ} (dx : ∀ t, HasDerivAt x (v t) t)
+theorem linear_remainder {x v w : ℝ → ℝ} (dx : ∀ t, HasDerivAt x (v t) t)
     (dv : ∀ t, HasDerivAt v (w t) t) {a b : ℝ} (hab : a < b) :
     ∃ c ∈ Ioo a b, x b - (x a + (b - a) * v a) = (b - a) ^ 2 / 2 * w c := by
   have df (s : ℝ) : HasDerivAt (fun t => x t + (b - t) * v t) ((b - s) * w s) s := by
