@@ -1,5 +1,9 @@
 # Can smaller turns always recover Bayes?
 
+[Two-page paper](r-rule-bayes-extended.pdf) · [LaTeX](r-rule-bayes-extended.tex) · [Proofs and experiments](r-rule-bayes-extended-source.zip) · [AI contribution](research-summary-extended.md)
+
+Page two opens with Proust and asks which bit it pays to remember. The [additional Lean proofs](CheckHostTurn.lean) recover the neuron paper’s pair loss, apply the posterior test to both Monty Hall hosts and derive the two readings of the R-rule at zero expected turn.
+
 Literature assessment for a third aiXiv paper · 31 December 2026 · [Equus revision reviewed](https://github.com/andrekramer/equus-pattern/tree/be314ff5cab744ad1c444366286e166889d99ea2)
 
 > Two people with an equal endowment of memory do not remember the same things.
