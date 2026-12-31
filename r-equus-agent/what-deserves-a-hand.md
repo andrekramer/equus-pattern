@@ -57,7 +57,7 @@ Vary the order of the touches and the players' positions. Compare records that p
 
 ## The proposed Monty Hall experiment
 
-**Can a learner discover which comparison is worth keeping when it has to point to a door itself?** Start with the ordinary game, then repeat it with the learner as a witness. The two-player variation is a separate follow-up. We have yet to train the learner.
+**Can a learner discover which comparison is worth keeping when it has to point to a door itself?** The [completed two-host test](monty-hall.md) covers the ordinary game and the random opening control below. The witness and two-player variations remain proposals.
 
 ### What we supply
 

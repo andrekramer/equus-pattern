@@ -22,9 +22,9 @@ What is the least history of actions and outcomes that would let us tell these a
 
 There is a fourth possibility. One hand may be averaging over two situations that call for different actions. If we try two choices equally often, one can win a third of the time and the other two thirds while the hand settles at 50%.
 
-In the [proposed Monty Hall experiment](what-deserves-a-hand.md), the learner must point to a door. We give it no button marked *switch*. Does it need to remember [who chose the first door](what-deserves-a-hand.md#whose-choice-was-it), or just which door was chosen?
+[When does the first door deserve a hand?](monty-hall.md) In the [two-host test](monty-hall-protocol.md), Norm selected the first mark in all 64 runs when the host had to reveal a goat. It kept one pooled forecast in all 64 runs when the host opened an unchosen door at random and happened to reveal a goat. [Lean proves](../lean/Equus/MontyHall.lean) that remembering the first touch is worth one extra win in six rounds in the first game and nothing in the second.
 
-The hand can also [choose correctly with the wrong odds](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds). We test three things separately. Did the learner keep a useful distinction? How accurate were its forecasts? How often did it win?
+With the first mark available, the R-rule ranked the doors correctly in every informed-host run. Judging the comparison by its raw forecasts kept it in only 27 runs. [Reading the same angles on a different scale](monty-hall.md#a-good-question-can-lose-its-hand) kept it in 63 and raised wins from 56.91% to 66.30%. The [original proposal](what-deserves-a-hand.md) also asks whose choice it was. The two-host test stops short of that question.
 
 ## Plan of attack
 
@@ -78,7 +78,7 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 ## From differences to a space of states
 
-Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](what-deserves-a-hand.md#the-proposed-monty-hall-experiment), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
+Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](monty-hall.md), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
 
 In the proposed [three-state experiment](markov-sconstruction.md#three-states-two-colours), blue after red and blue after blue look identical. Should the learner give them separate hands? [Change the goal and keep the world the same](markov-sconstruction.md#change-the-goal-and-keep-the-world-the-same) to see whether it acts on that distinction, protects it for later or lets it go.
 
