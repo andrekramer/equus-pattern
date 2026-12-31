@@ -1,8 +1,8 @@
 # The Equus Pattern
 **Exploring a pattern in agency and learning**
 
-[The initial post](https://andrekramermsc.substack.com/p/the-equus-pattern-538)
 [The Heat substack post](https://andrekramermsc.substack.com/p/from-heat-to-agency)
+[(The initial substack post)](https://andrekramermsc.substack.com/p/the-equus-pattern-538)
 
 **Sense ($N$) → Lift ($2^N$) → Retain ($2N$) → Squeeze ($N$)**
 
@@ -10,7 +10,7 @@ A narrow encounter can open a large space of possibilities. What should a learne
 
 ## What's here
 
-* [The essay](equus-pattern-post.txt) explores the four strokes, the workspace and the memory carried between observations.
+* [The substack post](equus-pattern-post.txt) explores the four strokes, the workspace and the memory carried between observations.
 * [The Architect’s Toolkit](tools.txt) compares mathematical operators for expanding, holding and compressing state.
 * [The Python prototype](equus-pattern.py) illustrates the loop using complex phase rotation, QR lifting and boundary projection.
 * [Two pitch changes](two-pitch-changes.md) introduces the [Lean proofs of the memory bound](lean/README.md) and a [standalone pitch exercise](lean/FirstSteps.lean).
