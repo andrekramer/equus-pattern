@@ -6,6 +6,8 @@ The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems
 
 ## Where to pick this up
 
+[When is half the right answer?](assessment.md) The single-hand Norm assessment compares what memory could save with what the learner actually saved. It takes the same question to Monty Hall. What would it cost to forget the first door touched?
+
 The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. The [first gate](one-hand.md#can-norm-leave-a-good-half-alone) kept a correct half undisturbed for 12 decisions only **11.38%** of the time. [Learning when to reopen](learn-norm.md) raised that to **43.15%** using the colours alone and **70.32%** when Norm could also remember the last result.
 
 The [three-response experiment](../four-equations/competition.md) gives us a puzzle. The same red probability $p=1/2$ could mean three things.
