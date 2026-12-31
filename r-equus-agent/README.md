@@ -62,6 +62,8 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 [Can the same Norm change its mind twice?](lifetime.md) Comparing the last 48 jobs, Norm kept less credit when changes became frequent and more when they subsided. Both movements occurred within **48.11%** of lives, against **31.29%** when we shuffled the same jobs. The timing saved 0.043 nats per job over placing the same choices at random, but the learner still spent 0.120 more than its best fixed cap.
 
+[Which discount deserves credit?](lifetime-credit.md) The caps made different decisions in **28.16%** of jobs. Sharing each report among caps still following the same path helped Norm adjust in both directions in **61.38%** of fresh lives, up from **49.26%** for the previous learner on the same jobs. It saved 0.049 nats per job but still paid 0.072 more than its best fixed cap.
+
 [What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
 
 ## What is an earlier report worth?

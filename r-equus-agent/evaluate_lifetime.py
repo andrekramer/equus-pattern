@@ -30,14 +30,14 @@ def regimes(lives, order, block=BLOCK):
     return np.broadcast_to(high, (lives, 3*block))
 
 
-def outcomes(fast, history, fixed, data):
+def outcomes(fast, history, fixed, data, *, trace=None):
     """Counterfactuals for the scorer only. Every job starts with empty records."""
     shape = data[0].shape
     gate = np.array([[*history[:6], c] for c in CAPS] + [list(fixed)], dtype=np.int16)
     pool = np.broadcast_to(gate, (data[0].size, *gate.shape))
     examples = (data[0].reshape(-1, 1), *(x.reshape(-1, TICKS, 1) for x in data[1:]))
     name = family(fast, "common")
-    bills = play(name, pool, examples).reshape(*shape, 4).astype(np.int16)
+    bills = play(name, pool, examples, history=trace).reshape(*shape, 4).astype(np.int16)
     losses = play(name, pool, examples, charges=costs()).reshape(*shape, 4)
     return bills, losses
 

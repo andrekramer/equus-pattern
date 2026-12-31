@@ -26,9 +26,9 @@ def summaries(path=ROOT / "lifetime-scores.csv"):
     return result
 
 
-def paired(data, fast, scenario):
+def paired(data, fast, scenario, players=(*ADAPTIVE, *FIXED)):
     combined = {}
-    for player in (*ADAPTIVE, *FIXED):
+    for player in players:
         a, b = [data[fast, scenario, player, order] for order in ORDERS]
         combined[player] = {k: (a[k]+b[k])/2 for k in a}
         # The two orders have opposite 2:1 imbalances. Pool by actual exposure.

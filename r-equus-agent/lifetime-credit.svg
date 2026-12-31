@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+<title id="title">Which caps can still account for the report?</title>
+<desc id="desc">All caps hold at the first miss. Cap 0 would reopen at the second miss on tick 6. Cap 1 would reopen on tick 7. Only cap 2 accounts for all six passes from tick 7 onwards.</desc>
+<rect width="1080" height="420" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#173746">
+<text x="30" y="45" font-size="32" font-weight="700" fill="#173746" text-anchor="start">Which caps can still account for the report?</text>
+<text x="30" y="80" font-size="20" font-weight="400" fill="#49616a" text-anchor="start">Norm chose cap 2 before the job. Each row shows the chance of red the hand would issue.</text>
+<text x="30" y="133" font-size="18" font-weight="700" fill="#173746" text-anchor="start">Decision</text>
+<text x="30" y="182" font-size="18" font-weight="700" fill="#173746" text-anchor="start">Cap 0</text>
+<text x="30" y="231" font-size="18" font-weight="700" fill="#173746" text-anchor="start">Cap 1</text>
+<text x="30" y="280" font-size="18" font-weight="700" fill="#006784" text-anchor="start">Cap 2  ·  played</text>
+<text x="30" y="329" font-size="18" font-weight="700" fill="#173746" text-anchor="start">Report</text>
+<text x="214" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">1</text>
+<rect x="180" y="154" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="214" y="182" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="180" y="203" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="214" y="231" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="180" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="214" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="214" y="329" font-size="18" font-weight="700" fill="#9f4425" text-anchor="middle">Miss</text>
+<text x="286" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">2</text>
+<rect x="252" y="154" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="286" y="182" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="252" y="203" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="286" y="231" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="252" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="286" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="286" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="358" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">3</text>
+<rect x="324" y="154" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="358" y="182" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="324" y="203" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="358" y="231" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="324" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="358" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="358" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="430" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">4</text>
+<rect x="396" y="154" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="430" y="182" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="396" y="203" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="430" y="231" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="396" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="430" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="430" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="502" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">5</text>
+<rect x="468" y="154" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="502" y="182" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="468" y="203" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="502" y="231" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="468" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="502" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="502" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="574" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">6</text>
+<rect x="540" y="154" width="68" height="42" rx="4" fill="#f8e1cf"/>
+<text x="574" y="182" font-size="19" font-weight="400" fill="#9f4425" text-anchor="middle">82%</text>
+<rect x="540" y="203" width="68" height="42" rx="4" fill="#ebefec"/>
+<text x="574" y="231" font-size="19" font-weight="400" fill="#173746" text-anchor="middle">50%</text>
+<rect x="540" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="574" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="574" y="329" font-size="18" font-weight="700" fill="#9f4425" text-anchor="middle">Miss</text>
+<text x="646" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">7</text>
+<rect x="612" y="203" width="68" height="42" rx="4" fill="#f8e1cf"/>
+<text x="646" y="231" font-size="19" font-weight="400" fill="#9f4425" text-anchor="middle">82%</text>
+<rect x="612" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="646" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">50%</text>
+<text x="646" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="718" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">8</text>
+<rect x="684" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="718" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">82%</text>
+<text x="718" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="790" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">9</text>
+<rect x="756" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="790" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">93%</text>
+<text x="790" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="862" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">10</text>
+<rect x="828" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="862" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">96%</text>
+<text x="862" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="934" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">11</text>
+<rect x="900" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="934" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">18%</text>
+<text x="934" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="1006" y="133" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">12</text>
+<rect x="972" y="252" width="68" height="42" rx="4" fill="#daedf0"/>
+<text x="1006" y="280" font-size="19" font-weight="700" fill="#006784" text-anchor="middle">7%</text>
+<text x="1006" y="329" font-size="18" font-weight="400" fill="#49616a" text-anchor="middle">Pass</text>
+<text x="30" y="387" font-size="20" font-weight="400" fill="#173746" text-anchor="start">Orange marks the first different answer. After that, Norm stops following that cap.</text>
+</g></svg>

@@ -65,7 +65,7 @@ There was room to improve. Let the scorer choose the cheapest cap separately for
 * **The mix of jobs.** Frequent swaps also make it more common to need a different answer from the starting hand. In the [balanced control](discount-protocol.md#a-hidden-change-during-practice) half the jobs swap while the proportions at each tick stay the same in expectation. The 48-job learner still lowered the cap by 0.160 and raised it by 0.161. Its timing saved 0.0110 nats against random placement, yet it paid 0.0873 more than the best fixed cap. This control changes the direction frequencies too.
 * **How cues are counted.** Replacing the cue run with damped momentum gave the same broad result. In the original two orders the 48-job learner lowered the cap by 0.198 and raised it by 0.196. It paid 0.105 nats more than the best fixed cap. The six-bit score was again close to the fixed benchmark.
 
-Norm discovered something about when to keep less credit using the consequences of its own decisions. We supplied the three possible caps, the bill and the boundaries between jobs. The results do not show that it represented the chance of a change explicitly. The next question is whether Norm could spend less finding out which cap to use. How often did the caps actually lead to different decisions?
+Norm discovered something about when to keep less credit using the consequences of its own decisions. We supplied the three possible caps, the bill and the boundaries between jobs. The results do not show that it represented the chance of a change explicitly. The next question is whether Norm could spend less finding out which cap to use. [How often did the caps actually lead to different decisions?](lifetime-credit.md)
 
 ## Reproduce
 
