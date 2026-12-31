@@ -172,8 +172,9 @@ We use the existing [forecast and update](../lean/Equus/GeometricAllowance.lean)
 
 - [x] [First-order agreement](../lean/Equus/BayesianEvidence.lean). Let $\ell=\log(L_R/L_B)$ for positive red and blue likelihoods. When the step size is also the fraction of evidence applied, the original turn matches Bayes to first order exactly when $\sin(a-\theta)=-\ell/2$. A first-quadrant target exists exactly when $-2\sqrt p\leq\ell\leq 2\sqrt{1-p}$.
 - [x] [Convergence to Bayes](../lean/Equus/BayesianConvergence.lean). Split one observation across $n$ equal turns and recompute the target each time. Whenever all targets fit, the forecast error is at most $|\ell|(e^{|\ell|/2}-1)/(16n)$. If they fit for all sufficiently large $n$, the forecasts converge to the posterior.
+- [x] [The cost of approximating Bayes](bayesian-cost.md). With $n$ feasible turns per decision, [Lean](../lean/Equus/BayesianCost.lean) bounds the binary KL cost by a constant times $1/n^2$. For a fixed finite horizon and strictly positive two-state dynamics, the same rate bounds both the excess control cost and the KL divergence of the whole path from the optimum.
 
-In the [urn example](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes), Lean verifies that the targets always fit and that nine or more turns guarantee an error below one percentage point. Whether a given turn improves the cost of a whole path remains a separate question.
+In the [urn example](bayesian-evidence.md#how-fast-do-smaller-turns-approach-bayes), Lean verifies that the targets always fit and that nine or more turns guarantee a forecast error below one percentage point. The [two-draw checks](../lean/CheckBayesianCost.lean) also put the excess cost below 0.0004 nats.
 
 ### Price curvature and prediction loss
 

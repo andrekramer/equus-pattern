@@ -111,6 +111,8 @@ For $L>0$, summing the geometric series gives $e_n\leq |\ell|((1+L/n)^n-1)/(16n)
 
 **Why check every turn?** At the same prior with $\ell=-1.7$ and $n=2$, the first target fits. After one turn $p_1\approx0.6494$, so the lower admissible limit is about $-1.612$. The second target would leave the quadrant. The bound gives no guarantee for a clipped target.
 
+[What does this error cost?](bayesian-cost.md) With all targets feasible, the binary KL cost is bounded by a constant times $1/n^2$. For the two-state controller this also bounds the excess cost across a fixed finite horizon.
+
 ## Check the proofs
 
 * [RRuleGeometry.lean](../lean/Equus/RRuleGeometry.lean) derives the Fisher information, the gain and the Hellinger step directly from the project's forecast and update.

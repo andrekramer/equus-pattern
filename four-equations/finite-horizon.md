@@ -47,7 +47,7 @@ D_{\rm KL}\!\left(K_t(\cdot\mid X_t)\Vert K_t^\star(\cdot\mid X_t)\right)\right]
 \end{aligned}
 $$
 
-The candidate's own visits determine how much each decision counts. We can use this to score a rotor once we specify how it chooses transitions and represents any extra memory.
+The candidate's own visits determine how much each decision counts. The [R-rule controller](bayesian-cost.md#from-one-row-to-a-whole-path) starts each decision at the passive row and uses $n$ matched turns to approximate the optimal boost. When every target fits, [Lean bounds the entire excess](../lean/Equus/BayesianCost.lean) by a constant times $1/n^2$ for fixed positive two-state dynamics, terminal cost and horizon.
 
 [What does Norm pay for forgetting feedback?](../r-equus-agent/feedback-price.md) At the second blue, Norm can hold the hand at half or reopen it. The [gate proof](../lean/Equus/GatePrice.lean) applies `excess` to the probabilities issued on each replay. It then prices a single report by comparing the best common choice with the best choice for each report.
 
