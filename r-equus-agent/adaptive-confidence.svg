@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 686" role="img" aria-labelledby="title desc">
+<title id="title">When does Norm trust the shorter memory?</title>
+<desc id="desc">The mean cap falls when changes become frequent and rises when they subside. The two memories disagree more often just after either transition. Norm follows the shorter recommendation in about 38 percent of disputes.</desc>
+<rect width="1080" height="686" fill="#fcfbf7"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#173746">
+<text x="32" y="46" font-size="32" font-weight="700" fill="#173746" text-anchor="start">When does Norm trust the shorter memory?</text>
+<text x="32" y="81" font-size="20" font-weight="400" fill="#173746" text-anchor="start">A lower cap gives earlier successes less weight. Norm sees no signal at the shaded boundaries.</text>
+<text x="32" y="126" font-size="21" font-weight="700" fill="#173746" text-anchor="start">Mean cap played</text>
+<text x="32" y="381" font-size="21" font-weight="700" fill="#173746" text-anchor="start">Share of all jobs</text>
+<path d="M360,374 h50" stroke="#173746" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="421" y="381" font-size="18" font-weight="600" fill="#173746" text-anchor="start">Memories disagree</text>
+<path d="M646,374 h50" stroke="#a34627" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="707" y="381" font-size="18" font-weight="600" fill="#a34627" text-anchor="start">Norm prefers the shorter one</text>
+<text x="157" y="157" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Quiet</text>
+<text x="307" y="157" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Changeable</text>
+<rect x="232" y="168" width="150" height="168" fill="#f6e6da"/>
+<path d="M232,168 v168" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<rect x="232" y="405" width="150" height="156" fill="#f6e6da"/>
+<path d="M232,405 v156" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<text x="457" y="157" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Quiet</text>
+<path d="M382,168 v168" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M382,405 v156" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M82,336 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="342" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0</text>
+<path d="M82,296 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="302" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.25</text>
+<path d="M82,256 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="262" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.5</text>
+<path d="M82,216 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="222" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.75</text>
+<path d="M82,176 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="182" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">1</text>
+<path d="M82,561 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="567" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0%</text>
+<path d="M82,530 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="536" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">10%</text>
+<path d="M82,499 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="505" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">20%</text>
+<path d="M82,467 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="473" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">30%</text>
+<path d="M82,436 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="442" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">40%</text>
+<path d="M82,405 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="72" y="411" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">50%</text>
+<path d="M86.7,199.8 L96.1,189.1 L105.4,185.9 L114.8,185.2 L124.2,184.4 L133.6,182.7 L142.9,183.1 L152.3,184.3 L161.7,184.3 L171.1,183.9 L180.4,182.5 L189.8,181.6 L199.2,181.8 L208.6,182.8 L217.9,181.2 L227.3,182.9 L236.7,204.1 L246.1,244.1 L255.4,259.0 L264.8,267.5 L274.2,277.2 L283.6,287.3 L292.9,291.3 L302.3,290.1 L311.7,288.2 L321.1,288.1 L330.4,288.7 L339.8,288.4 L349.2,287.8 L358.6,288.5 L367.9,288.3 L377.3,287.7 L386.7,273.7 L396.1,241.3 L405.4,223.5 L414.8,213.8 L424.2,205.5 L433.6,192.8 L442.9,184.0 L452.3,184.2 L461.7,184.7 L471.1,183.1 L480.4,183.7 L489.8,183.1 L499.2,182.9 L508.6,183.3 L517.9,183.5 L527.3,183.1" stroke="#006784" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M86.7,561.0 L96.1,550.5 L105.4,514.8 L114.8,501.1 L124.2,493.1 L133.6,488.7 L142.9,489.6 L152.3,489.4 L161.7,489.6 L171.1,489.8 L180.4,490.4 L189.8,491.3 L199.2,490.2 L208.6,487.7 L217.9,486.5 L227.3,488.9 L236.7,466.1 L246.1,427.4 L255.4,439.9 L264.8,460.3 L274.2,481.6 L283.6,497.7 L292.9,501.4 L302.3,500.1 L311.7,500.2 L321.1,502.0 L330.4,502.3 L339.8,499.9 L349.2,500.3 L358.6,501.8 L367.9,502.7 L377.3,500.8 L386.7,476.1 L396.1,421.6 L405.4,427.8 L414.8,445.4 L424.2,462.1 L433.6,477.2 L442.9,486.7 L452.3,487.7 L461.7,490.4 L471.1,488.2 L480.4,487.6 L489.8,489.4 L499.2,488.4 L508.6,487.0 L517.9,489.2 L527.3,489.8" stroke="#173746" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M86.7,561.0 L96.1,560.8 L105.4,556.0 L114.8,549.9 L124.2,544.9 L133.6,541.4 L142.9,542.2 L152.3,542.0 L161.7,540.0 L171.1,539.0 L180.4,537.7 L189.8,536.3 L199.2,536.8 L208.6,536.6 L217.9,533.6 L227.3,535.0 L236.7,529.4 L246.1,514.4 L255.4,511.3 L264.8,517.8 L274.2,527.7 L283.6,539.6 L292.9,543.8 L302.3,542.1 L311.7,541.0 L321.1,540.9 L330.4,539.9 L339.8,537.4 L349.2,537.5 L358.6,537.7 L367.9,537.6 L377.3,538.0 L386.7,529.6 L396.1,507.5 L405.4,501.0 L414.8,503.0 L424.2,511.1 L433.6,519.3 L442.9,526.5 L452.3,526.7 L461.7,528.6 L471.1,527.0 L480.4,527.1 L489.8,526.8 L499.2,528.1 L508.6,526.1 L517.9,525.3 L527.3,526.8" stroke="#a34627" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="82" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">0</text>
+<text x="232" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">128</text>
+<text x="382" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">256</text>
+<text x="532" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">384</text>
+<text x="307" y="617" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Jobs completed</text>
+<text x="671" y="157" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Changeable</text>
+<rect x="596" y="168" width="150" height="168" fill="#f6e6da"/>
+<rect x="596" y="405" width="150" height="156" fill="#f6e6da"/>
+<text x="821" y="157" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Quiet</text>
+<path d="M746,168 v168" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M746,405 v156" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<text x="971" y="157" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Changeable</text>
+<rect x="896" y="168" width="150" height="168" fill="#f6e6da"/>
+<path d="M896,168 v168" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<rect x="896" y="405" width="150" height="156" fill="#f6e6da"/>
+<path d="M896,405 v156" stroke="#9eabae" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M596,336 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="342" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0</text>
+<path d="M596,296 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="302" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.25</text>
+<path d="M596,256 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="262" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.5</text>
+<path d="M596,216 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="222" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0.75</text>
+<path d="M596,176 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="182" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">1</text>
+<path d="M596,561 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="567" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">0%</text>
+<path d="M596,530 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="536" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">10%</text>
+<path d="M596,499 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="505" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">20%</text>
+<path d="M596,467 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="473" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">30%</text>
+<path d="M596,436 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="442" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">40%</text>
+<path d="M596,405 h450" stroke="#cfd9d8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="586" y="411" font-size="16" font-weight="400" fill="#49616a" text-anchor="end">50%</text>
+<path d="M600.7,259.6 L610.1,281.1 L619.4,285.0 L628.8,286.2 L638.2,288.6 L647.6,289.2 L656.9,288.7 L666.3,288.6 L675.7,287.3 L685.1,286.8 L694.4,287.8 L703.8,289.4 L713.2,288.6 L722.6,288.2 L731.9,287.9 L741.3,288.4 L750.7,274.7 L760.1,244.1 L769.4,227.9 L778.8,217.3 L788.2,204.9 L797.6,192.1 L806.9,183.0 L816.3,181.4 L825.7,182.1 L835.1,182.7 L844.4,182.6 L853.8,183.3 L863.2,181.6 L872.6,179.4 L881.9,181.0 L891.3,180.8 L900.7,206.2 L910.1,248.0 L919.4,261.3 L928.8,269.2 L938.2,277.2 L947.6,284.2 L956.9,288.4 L966.3,287.9 L975.7,287.4 L985.1,286.6 L994.4,287.3 L1003.8,287.3 L1013.2,287.4 L1022.6,287.8 L1031.9,287.6 L1041.3,288.1" stroke="#006784" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M600.7,561.0 L610.1,551.8 L619.4,520.4 L628.8,509.9 L638.2,505.5 L647.6,503.3 L656.9,499.2 L666.3,501.2 L675.7,502.0 L685.1,500.4 L694.4,498.7 L703.8,500.8 L713.2,501.3 L722.6,498.7 L731.9,499.0 L741.3,500.5 L750.7,476.8 L760.1,425.7 L769.4,430.3 L778.8,445.3 L788.2,462.8 L797.6,480.9 L806.9,489.1 L816.3,488.8 L825.7,488.6 L835.1,489.6 L844.4,487.8 L853.8,484.5 L863.2,486.1 L872.6,492.4 L881.9,490.3 L891.3,488.2 L900.7,466.4 L910.1,423.2 L919.4,438.2 L928.8,463.2 L938.2,486.9 L947.6,498.1 L956.9,501.3 L966.3,500.0 L975.7,502.1 L985.1,502.5 L994.4,501.1 L1003.8,500.0 L1013.2,500.5 L1022.6,500.9 L1031.9,503.9 L1041.3,502.8" stroke="#173746" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M600.7,561.0 L610.1,560.7 L619.4,556.4 L628.8,551.1 L638.2,547.9 L647.6,545.8 L656.9,543.6 L666.3,544.4 L675.7,543.9 L685.1,542.3 L694.4,541.0 L703.8,541.2 L713.2,540.4 L722.6,538.7 L731.9,539.0 L741.3,539.5 L750.7,533.1 L760.1,519.9 L769.4,515.8 L778.8,516.7 L788.2,520.3 L797.6,530.9 L806.9,537.4 L816.3,535.7 L825.7,536.2 L835.1,536.7 L844.4,534.0 L853.8,531.8 L863.2,531.2 L872.6,534.0 L881.9,532.5 L891.3,530.9 L900.7,521.5 L910.1,499.9 L919.4,501.2 L928.8,511.7 L938.2,523.8 L947.6,533.7 L956.9,535.7 L966.3,534.9 L975.7,535.5 L985.1,534.3 L994.4,535.2 L1003.8,534.5 L1013.2,535.0 L1022.6,536.3 L1031.9,537.2 L1041.3,535.6" stroke="#a34627" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="596" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">0</text>
+<text x="746" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">128</text>
+<text x="896" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">256</text>
+<text x="1046" y="588" font-size="16" font-weight="400" fill="#49616a" text-anchor="middle">384</text>
+<text x="821" y="617" font-size="17" font-weight="600" fill="#173746" text-anchor="middle">Jobs completed</text>
+<text x="32" y="660" font-size="18" font-weight="400" fill="#49616a" text-anchor="start">Each point averages eight jobs across 4,096 lives. Preferences are recorded before exploration.</text>
+</g></svg>

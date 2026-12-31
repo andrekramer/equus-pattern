@@ -1,0 +1,33 @@
+# When should Norm doubt its judgement? · Protocol
+
+The [last experiment](lifetime-credit.md) improved the timing of a discount, yet shared credit cost 0.072 nats per job more than the best fixed cap. On the old runs, replacing just the current exploratory draw by the preferred cap, keeping every later history unchanged, accounts for about 0.024 of that gap. This retrospective calculation motivates testing the preference itself. Set the following design before generating new practice or test lives.
+
+## One question in two stages
+
+Keep the [frozen lifetime hands](lifetime-rules.csv), the 12-decision job, caps 0, 1 and 2, the [shared decision score](lifetime-credit.md#what-lean-proves) and the original test costs. The cap limits past positive credit after a hold. Choose it before seeing the current starting hand. Only the chosen hand's noisy reports and the agreements observable along its path reach Norm. A new job clears the local hand. There are no signals for switches, hidden spells, time remaining, losses in nats or the outcomes of actions passed up.
+
+**Practice teaches one lookup table per hand.** Use the same table with either memory length. Take the mean number of misses per job in the preceding 12 or 48 jobs, using the available past. Use three readings, at most one, between one and one and a half, or at least one and a half. The cut points are supplied, informed by the old tests. Norm must learn which cap goes with each reading. It may select the same cap throughout.
+
+* Use 128 practice lives of 192 jobs each per hand (24,576 jobs). Start in either spell with equal chance. Switch once after a uniformly drawn 48 through 144 jobs. Use quiet and 75% changeable jobs. Choose caps uniformly throughout practice. Use streams `[seed, 500]`, drawing initial spell, boundary, job tapes and then cap draws.
+* For each completed job add its three observable shared scores to the row indicated **before** that job, once for each window. Count both votes when they agree. Both windows see the same single draw. Also accumulate each job once in a pooled table without a reading. Pick the smallest total in each row, breaking ties by pooled total then smaller cap. Empty rows use the pooled choice. Retain just the three recommendations and the pooled cap. This extra practice is common to all new selectors. The earlier lifetime learners keep their original training.
+* At test, start with no past bills and use the pooled choice for both windows on job one. Thereafter both consult the same learned table on their respective past bills. The longer record supplies the initial judgement. The shorter one can challenge it. Neither knows the current spell.
+
+**A new Norm learns when to shorten its memory within each life.** Start six differences at zero, one for each ordered pair of unequal readings. When the recommended caps disagree, consult the corresponding difference. Prefer the short recommendation if its accumulated shared score minus the long one's is strictly negative, otherwise prefer long. After this job add the new short-minus-long score difference to that cell. Leave all others alone. The lottery used to compute the score is the one that actually generated that choice. These sums remember the value of shortening in recurring circumstances for the rest of this life. Only the record used to choose the cap is shortened.
+
+On agreement, choose the common cap with probability 0.98 and the others with 0.01 each. On disagreement give 0.89 to the preferred recommendation, 0.10 to its challenger and 0.01 to the third. Thus every cap remains possible. The exploration rates and the trigger for more exploration are supplied. Which recommendation to back in a dispute is learned. This tests a particular way of doubting a judgement.
+
+In addition to the hand and the two extra balances and mask from the credit test, the live rule can store 48 four-bit bills, buffer position and fill, four two-bit cap choices and six real score differences (float64 in the replay). Running totals can be recomputed. No cost for storage or computation enters the payoff.
+
+## Comparisons
+
+* Primary is the **live** rule above. Keep the same recommendations and lottery but always back **long**, always back **short**, or learn a **single** difference across all disputes. These are separate online runs on their own feedback. Also run the live rule with a constant lottery of 0.90/0.05/0.05 or 0.98/0.01/0.01 around the preference. These change the amount and targeting of exploration together.
+* Include the pooled practice choice held fixed, the [previous 48-job shared rule](lifetime-credit.md), the six-bit miss gate, each constant cap on the same hand and the separately trained fixed gate. For each seed use the cheapest constant cap over **both** test orders in hindsight. Never reveal it to a learner. As a further check compare live against the cheaper of long and short per seed in hindsight.
+* Count disagreements, overrides of the long recommendation, trials away from the preferred cap, both cap shifts as in the [lifetime test](lifetime-protocol.md#test-without-a-boundary-signal), and the first 48 versus last 80 jobs after each change of spell. Separate a rise and a fall. Give the immediate cost of exploratory draws against the preferred choice on the very same histories. Also compare preferred choices with placing the same number of overrides uniformly among that life's disputed jobs. Both are scorer-only accounting, leaving later histories unchanged.
+
+## What counts as success?
+
+Use the same 64 seeds, **64 fresh lives per order per hand**, three spells of 128 jobs, quiet first and changeable first. Use streams `[seed, 600 + 10 * order_index + balanced]` in the same draw order as the credit experiment. Pair tapes and uniform draws across learners. Score cumulative KL over all twelve decisions per job, including startup, experimentation and delay. Average both orders equally within seed. Report paired means ± two standard errors across the 64 seeds as approximate 95% intervals.
+
+The primary test is cue runs in the ordered 75% world. Require a saving with the interval above zero against the best fixed cap per hand **and** against the separately trained fixed gate to claim a win against good fixed discounts. Report the two results separately. To credit the *learned override* with extra value, require a saving against both always-long and always-short under the same lottery. A benefit from the learned table alone is a different result.
+
+Repeat on shuffled whole jobs, the balanced 50% change law and momentum as diagnostics. Shuffling preserves the jobs in each life but removes persistent spells. Reuse the trained tables without adjustment. No tuning or stopping on these tests.

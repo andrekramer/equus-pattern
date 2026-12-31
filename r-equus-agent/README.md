@@ -66,6 +66,8 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 [Lean proves](lifetime-credit.md#what-lean-proves) that the expected difference in credit scores equals the difference in complete miss totals. Norm needs only the path it followed. Under shared credit, another cap can represent an untried one if it follows the same path throughout.
 
+[Can Norm learn when to doubt its own judgement?](adaptive-confidence.md) In long spells of steady or frequent change, Norm saved **0.0352 nats per job** against the best fixed cap for each hand. Practice taught it which cap suited its recent miss rate. Learning when to trust the last 12 jobs over the last 48 accounted for 0.0016 of that saving compared with always using 12. Shuffling the jobs or using the balanced change law reversed the advantage over the best fixed cap.
+
 [What the extra dimension remembers](extended-geometry.md) gives the Lean proofs. Discounting old support leaves the hand at the same probability and gives the next count more influence. A Bayesian boost preserves the invariant length. For two states the [Four Equations](extended-geometry.md#the-four-equations-supply-a-boost) tell us exactly which boost attains the optimal cost at each step.
 
 ## What is an earlier report worth?

@@ -90,6 +90,8 @@ The [bill rule](learn_norm.py) makes the miss probability $0.05+0.90\,D_{\mathrm
 
 Norm learned which cap to favour. We supplied the caps, the test of agreement and the credit rule. The remaining question is whether it can avoid expensive trials of a high cap once the evidence for a stronger discount is good, while still noticing when the world settles.
 
+The [adaptive-confidence experiment](adaptive-confidence.md) let Norm learn when to trust a shorter record. In the primary test it beat both fixed benchmarks. Keeping exploration at 2% did slightly better than raising it when the memories disagreed.
+
 ## What Lean proves
 
 For a fixed job let $M_i$ be the number of misses if cap $i$ played the whole job. Write $S_i(a)$ for the score Norm gives $i$ from the single path observed when it draws $a$. The [Lean proof](../lean/Equus/DecisionCredit.lean) gives
