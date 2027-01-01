@@ -4,7 +4,18 @@
 
 Page two opens with Proust and asks which bit it pays to remember. The [additional Lean proofs](CheckHostTurn.lean) recover the neuron paper’s pair loss, apply the posterior test to both Monty Hall hosts and derive the two readings of the R-rule at zero expected turn.
 
-Literature assessment for a third aiXiv paper · 31 December 2026 · [Equus revision reviewed](https://github.com/andrekramer/equus-pattern/tree/be314ff5cab744ad1c444366286e166889d99ea2)
+## A reading guide to the Four Equations
+
+**How much of inference, learning and agency can be understood as knowing which probabilities to change, which to leave alone, and what it costs to get that distinction wrong?**
+
+1. [From heat to agency](../../four-equations/README.md) introduces the four ways to calculate the value of a random walk and explains where heat flow enters the picture.
+2. [The two-draw urn](../../four-equations/two-draw-urn.md) makes the question concrete. A sensor sees only the second draw. Making both draws fair gets the final odds right but wastes 0.2231 nats on the first draw.
+3. [The finite-horizon equivalence](../../four-equations/finite-horizon.md) shows why steering one step at a time can achieve the same minimum cost as choosing a distribution over whole paths.
+4. [The Lean proofs](../../lean/Equus/FourEquations.lean) let you check the equivalence in `four_way`, see when the optimal path law is the Bayesian posterior in `bayes_optimal`, and trace the cost of each decision in `excess`.
+
+## Literature assessment for the third aiXiv paper
+
+31 December 2026 · [Equus revision reviewed](https://github.com/andrekramer/equus-pattern/tree/be314ff5cab744ad1c444366286e166889d99ea2)
 
 > Two people with an equal endowment of memory do not remember the same things.
 >
