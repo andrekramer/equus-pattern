@@ -1,12 +1,14 @@
 # Building a Markov model from duals
 
-*Future work for [R-Equus](README.md), after the one-hand R-rule tests and [Monty Hall](what-deserves-a-hand.md). The numbers below are analytical benchmarks for a proposed experiment.*
+*Next experiment for [R-Equus](README.md). The three-state scores below are analytical benchmarks. We have yet to test the learner.*
 
-**Can a learner discover what counts as a state of its world?**
+**Would you keep a distinction that gets you no closer to the right answer?**
 
-In the first experiments a hand already has a question. We ask when to let it turn, protect it or reopen it. In Monty Hall the learner can try a few simple comparisons. Does this door bear the mark I touched earlier? Does it occupy the same position?
+In [Monty Hall](monty-hall.md) we gave Norm four questions. It learnt when to keep the mark of the first door. We supplied the very idea of comparing marks. Can Norm now make a new question out of what it has seen?
 
-Now suppose I see blue. Does it matter how I got here? If it does, one blue may deserve two hands. If my goal changes, I might want to treat them as one again.
+Start with the [three-state world](#three-states-two-colours), giving the learner just a stream of colours and one hand forecasting red next. Knowing today's colour buys nothing on its own. Now ask **how did I get to this blue?** Depending on the answer, the chance of red next is either 90% or 10%.
+
+The [first test](#how-a-state-could-earn-a-hand) is whether Norm can build that distinction and leave red alone. The experimenter knows the three rows of the matrix. The learner sees neither the state names nor the transition probabilities. Once the forecasts are frozen, [change the goal](#change-the-goal-and-keep-the-world-the-same) without changing a single observation.
 
 ## Where the matrix fits in the Equus loop
 
@@ -25,11 +27,13 @@ $$
 
 A **trace could give us a collapse of the $M$ space to $2N$ or $N$**. For example, keep a weight for each of $2N$ visible states, grouped into $N$ pairs, then read out one difference per pair. Where the task permits it, take a trace directly onto $N$ visible states and read out their weights. We would have to test what each collapse preserves for the next choice.
 
+For instance, a pair of red and blue weights can give one prediction. Test that prediction against the next colour, then feed the error back into the next turn. Check separately whether discarding the pair loses the [support behind the prediction](extended-geometry.md). The same 50% forecast could reflect a tie after two observations or after two hundred.
+
 Here $M$ counts workspace coordinates. A trace onto $s$ states gives an $s\times s$ transition matrix. The $s$ weights describe activity on those states. Count any matrix entries, paired tendencies, rules and records that survive the step against retained memory. Pairing the weights and reading out differences are choices we make in the loop. The trace theorem alone fixes neither the widths nor the readout.
 
 ## Two ways to lose sight of a state
 
-In [*Traces of Consciousness*](https://www.preprints.org/manuscript/202410.1305), Hoffman, Prakash and Chattopadhyay consider what an observer sees on successive visits to a subset $S$ of states. The [Trace Institute’s account of Recursive Trace Logic](https://traceinstitute.org/research/) also considers policies for changing the observer’s window.
+In [*Traces of Consciousness*](https://www.preprints.org/manuscript/202410.1305), Hoffman, Prakash and Chattopadhyay consider what an observer sees on successive visits to a subset $S$ of states. [Recursive Trace Logic](https://traceinstitute.org/research/) goes on to ask how the observer's state space can itself change. Our narrower question is which rows Norm should create or retain. Splitting a row by its history and taking a trace are different operations. We treat the distinctions as records a learner can use. Whether they are experiences is a metaphysical question outside this test.
 
 Nicolas Brodu asks which histories we can treat alike once we know the goal. In [*Reconstruction of Epsilon-Machines in Predictive Frameworks and Decisional States*](https://arxiv.org/abs/0902.0600) (2011, §3.2), histories belong to the same *causal state* when they give the same probability distribution over the outcomes we want to predict. They belong to the same *decisional state* when they offer the same set of optimal choices and the same maximum expected payoff.
 
@@ -84,6 +88,65 @@ $$
 
 The extra hand earns its place on blue. Splitting red by the same comparison gains nothing. This gives us a fourth meaning of [a hand at half](what-deserves-a-hand.md#what-does-half-mean). It may average over two quite different answers.
 
+## How a state could earn a hand
+
+Give Norm one way to propose a split. **Take a history that already has a hand and look back one colour further.** Start with the empty history, which matches everything. The first trial separates histories ending in red from those ending in blue. Extending the blue history produces red–blue and blue–blue. Extending red instead produces red–red and blue–red. Only the learner's observations can tell it which trial to keep.
+
+These history endings form a small [variable-length context tree](https://onlinelibrary.wiley.com/doi/10.1111/rssb.12511). We supply the colour alphabet, the order of events and the operation for extending a history. The learner constructs the rows. Discovering a new sensory feature would be a further step.
+
+### The first distinction earns nothing on its own
+
+Here are the stationary scores for **fixed forecasts using the true conditional probabilities**. Each row scores the next colour on every tick. Squared error is for the red indicator.
+
+| Histories with their own hand | Hands | Best accuracy | Mean squared error |
+|---|---:|---:|---:|
+| All histories together | 1 | 50% | 0.25 |
+| Red, blue | 2 | 50% | 0.25 |
+| Red–red, blue–red, blue | 3 | 50% | 0.25 |
+| Red, red–blue, blue–blue | 3 | 70% | 0.17 |
+
+On blue the squared error falls from $0.25$ to $0.9\times0.1=0.09$. Blue occurs half the time, so the saving is $0.08$ per tick. A rule that requires a strict improvement in the true score **at every extension** stops at the first row. This obstruction depends on how we let the learner build a history. A learner allowed to compare two-symbol histories directly can skip the unprofitable step.
+
+### Give a new question time to prove itself
+
+A hand lingering at half or settling stubbornly elsewhere can prompt a review. A fresh hand needs observations. A successful half needs protection. A bias shared equally by both routes calls for correcting the existing hand. **What would justify a split?**
+
+Subtract the pooled forecast of half from the next outcome (one for red, zero for blue). The mean error is $+0.4$ after red–blue and $-0.4$ after blue–blue. On red the mean error is zero on both routes. A hand can be right on average while missing in opposite directions on the two routes into it.
+
+Give Norm room for three retained hands. Compare two rules on the same streams.
+
+| Rule | What happens if the first split fails to improve the score? |
+|---|---|
+| Immediate selection | Remove it. The learner returns to one hand. |
+| Provisional retention | Give it one further trial. Keep both changes together only if the resulting tree earns its place. |
+
+1. **Propose.** During practice, tally the next colour by the route into each trial row. Require a minimum number of visits on each route, set in advance. Among eligible rows, extend the one with the largest absolute difference in mean errors against a common forecast. If none qualifies, keep the shorter histories. Allow just one extension beyond the current colour. Swap the colour names on paired runs to check that the proposal follows the evidence.
+2. **Fit.** On fresh observations fit the pooled hand, the two colour hands and the proposed three-hand tree. Start each new R-rule hand at half. Turn towards red on red and blue on blue, updating only the hand that made the prediction in each tree. Also run a frequency estimate for each context. Charge the route tallies, trial hands and discarded work to the search.
+3. **Select.** Freeze the estimates. Use the same trials for both rules. On a separate stream, immediate selection admits the third hand only if the two colour rows beat pooling by a preset margin. Provisional retention may judge the third hand even if that test fails. This isolates the retention rule at a shared search cost. Choose the smallest eligible tree within the margin of the lowest mean squared error. Pooling is always available.
+4. **Test.** Freeze the tree and forecasts on an independent stream. Read the retained context, predict, then reveal the next colour and advance the context. Discard the trial records. Score how often Norm proposed the right split, how often it kept it and how well it forecast afterwards.
+
+Use frequencies for the primary comparison. Repeat selection with [raw and rescaled readings](monty-hall.md#a-good-question-can-lose-its-hand) of the same R-rule angles. Also test those readings on the tree the frequencies chose. The route tallies already contain information about the longer histories. The test is whether Norm converts that evidence into a useful permanent row under a budget.
+
+There is a separate danger when a hand [turns to stone](../four-equations/escape.md#what-changed). At exactly zero or one the original gain vanishes. Give a firm answer while keeping a movable estimate, or let Norm reopen the same question at half after contrary evidence. A reset restores movement. A split gives two histories different answers.
+
+### From three hands to one matrix
+
+With the useful split in place, red always leads to $R$. Blue from $R$ leads to $U$, and blue from either blue state leads to $V$. Each hand supplies a red probability and its complement supplies the other branch. Over successive observations the learner can fill the three rows of $Q$ from its own histories. The mapping from histories to rows matters as much as the numbers in them.
+
+Creating a state divides the histories that select a row. A second use of duals is to divide the possible destinations **within** a row. A full binary tree for $K$ destinations has $K-1$ hands, each with $p=\cos^2\theta$ and gain $g(p)=\sqrt{p(1-p)}$. Learning along one branch limits the work per observation. A full tree in every row still takes $K(K-1)$ hands. Sparsity has to come from restricting, sharing or pruning branches.
+
+The [continuous Bayesian update](what-deserves-a-hand.md#how-could-a-learner-manage-its-hands) $\dot p=g(p)^2\ell$ has the two-type replicator form for a fixed log likelihood ratio $\ell$. It adjusts the weights of alternatives already present. Norm has the separate job of trying a new distinction and deciding whether to keep it.
+
+For true and forecast rows $P$ and $F$ on the same tree, let $P(v)$ be the probability of reaching split $v$ and $q_v,s_v$ the respective conditional probabilities of going left. With forecast support wherever $P$ is positive, the KL chain rule gives
+
+$$
+D_{\rm KL}(P\Vert F)
+=\sum_{v:\,P(v)>0}P(v)\,
+D_{\rm KL}\!\left(\mathrm{Bern}(q_v)\Vert\mathrm{Bern}(s_v)\right).
+$$
+
+This prices prediction errors within a row. The [finite control result](../four-equations/finite-horizon.md#where-an-approximation-pays) assumes strictly positive passive transitions. Our chain has zeros and the learner observes it without steering it. Keep forecast loss in nats, reward in points and resource counts separate.
+
 ## Change the goal and keep the world the same
 
 Replay exactly the same colour sequence. Let the learner **call red** or **wait**. A correct call earns one point, a wrong one loses $c$ points and waiting pays zero. Always reveal the next colour, even after waiting. Neither the choice nor the price changes the chain.
@@ -117,39 +180,24 @@ First vary only the price with the same frozen forecasts. Then let Norm decide w
 
 Keeping an unused hand for free would make that last question too easy. In a separate comparison, charge a fixed rent per tick for the extra hand, even while idle. A rent between zero and 0.15 points makes the distinction worth keeping at the lower price for a learner with accurate forecasts. At the higher price, keeping it must earn its cost through later use. Report the rent and the reward separately.
 
-Compare a gate judged by forecast error with one judged by the [consequences of its choices](../four-beats/decision-credit.md). Check the raw R-rule hand against running frequencies and the [alternative reading of the same hand](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds). Overconfidence can now push a forecast across the 95% threshold and cost points.
+Compare a gate judged by forecast error with one judged by the [consequences of its choices](../four-beats/decision-credit.md). Check the raw R-rule hand against running frequencies and the [alternative reading of the same hand](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds). For example, at the interior point of zero expected turn, true odds of $9:1$ become $81:1$ on the raw hand. At price 19 that reading would call on red–blue and lose one point per call on average. The rescaled hand would wait. These are reference readings. At a fixed learning rate the hand keeps moving.
 
-## How a state could earn a hand
+## One matrix at two timescales
 
-Start with one hand per colour forecasting red next. Give the learner access to the previous colour at a stated memory cost. Let it try the same comparison on **either** colour. With room for one extra persistent hand, does it spend it on blue? We supply the candidate comparison. Discovering what else to compare is a later question.
+Use [Action and Norm](two-timescales.md#three-things-to-keep-apart) on the same table. In the width $2N$, $N$ counts channels. In the agent, A and N stand for Action and Norm.
 
-With the split in place, the next colour tells us which row to use next. Red always leads to $R$. Blue from $R$ leads to $U$, and blue from either blue state leads to $V$. The three hands estimate the red probabilities. The complementary probabilities fill the other possible entry in each row. This is how three binary questions can build the working matrix above.
+* **Action supplies movement.** At each tick it reads the current row and, during learning, turns its hand once the next colour arrives. If attention is scarce, spend extra trials on rows where a better choice could save the most points. Even an expensive mistake supplies evidence only for the transition observed.
+* **Norm supplies resistance.** Its “mass” is the support a hand has accumulated. On a slower pass it reviews every row, including idle ones. Past success can raise the evidence needed to disturb a row. Discount that support when the job changes. Compare protecting, reopening, splitting and merging under the same memory budget. Count the support and the reviews. Calling Norm a policy for changing the model does not require a second transition matrix.
 
-* **Variation.** Norm can try dividing a row when a feature of the past repeatedly predicts its errors. Start a fresh hand at half, where the R-rule gain is greatest. Even odds alone give no reason to split.
-* **Selection.** Action updates the hands on the observed branch. Norm compares the pooled and divided rows on subsequent observations, with a margin fixed before the run. Score forecast quality and payoff separately.
-* **Retention.** Protect, merge or reopen a distinction as its usefulness changes. A firm output can leave the underlying estimate free to move. Writing exact certainty into the hand makes the [original gain vanish](../four-equations/escape.md#what-changed). Assigning zero probability to an event that occurs gives infinite log loss.
-
-Creating a state divides the histories that select a row. A second use of duals is to divide the possible destinations **within** a row. A full binary tree for $K$ destinations has $K-1$ hands, each with $p=\cos^2\theta$ and gain $g(p)=\sqrt{p(1-p)}$. Learning along one branch limits the work per observation. A full tree in every row still takes $K(K-1)$ hands. Sparsity has to come from restricting, sharing or pruning branches.
-
-The [continuous Bayesian update](what-deserves-a-hand.md#how-could-a-learner-manage-its-hands) $\dot p=g(p)^2\ell$ has the two-type replicator form for a fixed log likelihood ratio $\ell$. It adjusts the weights of alternatives already present. Norm has the separate job of trying a new distinction and deciding whether to keep it.
-
-For true and forecast rows $P$ and $F$ on the same tree, let $P(v)$ be the probability of reaching split $v$ and $q_v,s_v$ the respective conditional probabilities of going left. With forecast support wherever $P$ is positive, the KL chain rule gives
-
-$$
-D_{\rm KL}(P\Vert F)
-=\sum_{v:\,P(v)>0}P(v)\,
-D_{\rm KL}\!\left(\mathrm{Bern}(q_v)\Vert\mathrm{Bern}(s_v)\right).
-$$
-
-This prices prediction errors within a row. The [finite control result](../four-equations/finite-horizon.md#where-an-approximation-pays) weights decisions along a path under its own assumptions. Keep forecast loss in nats, reward in points and resource counts separate.
+A later comparison could use [inertial variation, selection and retention (VSR)](../four-equations/inertial-vsr.md) to try several edits to the matrix in parallel. For instance, let candidates vary the margin for keeping a split. In one population a child inherits part of the parent's last change in margin. In the other it inherits the margin alone. Match mutation sizes, fresh proposals, storage and evaluations. Each candidate proposes a change to the same matrix. Only the winning edit persists. Inertia here belongs to the search. A hand's resistance to reopening belongs to its own history. Test these separately, including what happens when the old goal returns.
 
 ## What would persuade us?
 
-1. **Start small.** Complete the [one-hand gate](README.md#first-experiment), the different meanings of half and the [Monty Hall comparison](what-deserves-a-hand.md#the-proposed-monty-hall-experiment) before building a space of states.
-2. **Test the three-state chain.** Compare the growing learner with a fixed two-row R-rule learner, a predictor keyed to the last two observations and a [variable-length context tree](https://onlinelibrary.wiley.com/doi/10.1111/rssb.12511). Match observations, storage and intervention budgets. Count the work of testing discarded splits. Report the exact three-state predictor separately. Check forecasts and choices on fresh sequences with learning frozen. Look for unnecessary splits on red, on the exact trace and on independent fair colours.
-3. **Change the price.** Measure points, active and protected hands, false splits and recovery time. At the return to 3, [freeze learning or erase the reserve](../four-equations/discovery.md#what-survived-the-red-interval) in paired copies. Check which response was available and which one was used. In a separate test, insert a long spell of genuinely fair colours as in the [three-response experiment](../four-equations/competition.md). For a rarely needed precaution, report missed responses on the rare occasions as well as average cost.
-4. **Only then add complexity.** Test alternative tree shapes and unfamiliar changes. When a [Bayesian signal falls outside the available range](what-deserves-a-hand.md#when-the-requested-turn-is-out-of-reach) $-2\sqrt p\leq\ell\leq2\sqrt{1-p}$, compare clipping with subdividing the signal. Compare one gate with several under the same total budget. A slower loop could eventually treat stable groups of states as units of its own.
+1. **Check the benchmark.** For example, the stationary probabilities of red–blue–red and red–blue–blue are $9/40$ and $1/40$. Enumerate all eight triples. A first Lean target is to apply [nested records](nested-records.md#nested-records) to the empty record, the current colour and the last two colours. Under a unit loss for a wrong guess the two successive savings are $0$ and $1/5$. For calling red they are $0$ and $3/20$ at price 3, both zero at price 19. These are claims about available information. Learning to construct the record is the experimental question.
+2. **Run the bounded test.** Set the streams, seeds, margin, turn rate and trial allowance before running. Use independent stationary streams for proposals, fitting, selection and testing, paired across learners. Allow two colours of history for trials. Count the history bits, row labels, temporary estimates and evaluations as well as the retained hands. Use the earlier proposal with two supplied colour rows as a control. Include a random choice of row to extend, a predictor with all four pairs and the exact three-state predictor. Report extra memory and privileged information separately. Check for needless splits on independent fair and biased draws, and for any gain from older history on the [exact trace](#two-ways-to-lose-sight-of-a-state).
+3. **Stop and inspect.** Does a provisional split recover the useful three rows more often than immediate selection, improve fresh forecasts and avoid spurious rows on the controls? Inspect apparent successes of the immediate rule too. Sampling noise can let a neutral first split through. If the learner fails, replay with the correct rows supplied to locate the failure before adding search machinery.
+4. **Then change the price.** Use the same frozen forecasts first. Measure points, active and protected hands, false splits and recovery time. At the return to 3, [freeze learning or erase the reserve](../four-equations/discovery.md#what-survived-the-red-interval) in paired copies. In a separate test, insert a long spell of genuinely fair colours as in the [three-response experiment](../four-equations/competition.md). For a rarely needed precaution, report missed responses on the rare occasions as well as average cost.
 
-The growing model has to earn its cost against simpler estimators. Frequent splitting on noise, irreversible commitments or no gain at matched resources would count against it. Possible Lean follow-ups are the binary-tree KL identity and the finite hidden-block return condition.
+Leave inherited search motion, competing gates and larger trees for later. The [third paper](../papers/r-rule-bayes/README.md) gives a limit on matching Bayesian evidence by smaller steps. It assumes the question and likelihoods are already available. Here the learner must first construct a useful question. Keep [clipping versus dividing the signal](what-deserves-a-hand.md#when-the-requested-turn-is-out-of-reach) as a separate question about a hand we already have. The binary-tree KL identity and the finite hidden-block return condition remain possible Lean follow-ups.
 
 The experiment concerns a useful model a learner can construct. It makes no claim about a unique underlying world, physical work, quantum mechanics or consciousness.

@@ -6,6 +6,12 @@ The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems
 
 ## Where to pick this up
 
+**Can Norm make a new distinction before it knows what the distinction is worth?** In [Monty Hall](monty-hall.md) we supplied four possible comparisons. In the [next experiment](markov-sconstruction.md#how-a-state-could-earn-a-hand) we supply a stream of colours and one way to extend a history. Norm starts with one hand. Can it build the three useful rows of a Markov model?
+
+There is a catch. In the proposed chain, today's colour alone gives a 50% chance of red next. Keeping that apparently useless distinction lets the learner ask how it arrived at blue. The answer changes that chance to 90% or 10%. Compare a rule that demands an immediate gain with one that lets a new question survive one more trial. These are [predictions to test](markov-sconstruction.md#what-would-persuade-us).
+
+## What we learnt from one hand
+
 [When is half the right answer?](assessment.md) The single-hand Norm assessment compares what memory could save with what the learner actually saved. It takes the same question to Monty Hall. What would it cost to forget the first door touched?
 
 The [Four Equations assessment](../four-equations/assessment.md) gives us a way to measure the cost of a decision. The [first gate](one-hand.md#can-norm-leave-a-good-half-alone) kept a correct half undisturbed for 12 decisions only **11.38%** of the time. [Learning when to reopen](learn-norm.md) raised that to **43.15%** using the colours alone and **70.32%** when Norm could also remember the last result.
@@ -78,7 +84,7 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 ## From differences to a space of states
 
-Start with simple R-rule differences and the [one-hand gate](#first-experiment). Then try [Monty Hall](monty-hall.md), where a comparison with the first touch can earn a hand. Only then ask [how a learner could build a Markov model from duals](markov-sconstruction.md).
+[Building a Markov model from duals](markov-sconstruction.md) connects the [four strokes of the Equus loop](../enriched-four-strokes.md#one-possible-update) with a growing matrix. [Action and Norm](markov-sconstruction.md#one-matrix-at-two-timescales) can work at different speeds on the same rows. A later comparison could test whether inheriting the direction of a successful change helps Norm search.
 
 In the proposed [three-state experiment](markov-sconstruction.md#three-states-two-colours), blue after red and blue after blue look identical. Should the learner give them separate hands? [Change the goal and keep the world the same](markov-sconstruction.md#change-the-goal-and-keep-the-world-the-same) to see whether it acts on that distinction, protects it for later or lets it go.
 

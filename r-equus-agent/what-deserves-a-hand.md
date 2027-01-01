@@ -125,6 +125,8 @@ Suppose Norm sees a hand at $1/2$. How much history would it need to choose amon
 
 The last two can look equally well calibrated overall. In Monty Hall a hand that forecasts half on every random play gets the long-run frequency exactly right. Remembering the first touch reveals a pattern in the errors.
 
+The [three-state proposal](markov-sconstruction.md#how-a-state-could-earn-a-hand) starts here. What if an extra observation only pays once Norm has learnt to ask a second question?
+
 We could give Norm successively longer records of actions, cues and outcomes. What is the shortest record that helps on new rounds? If the necessary event was never recorded, waiting longer may simply give us a more precise average.
 
 ### How we could be fooled
