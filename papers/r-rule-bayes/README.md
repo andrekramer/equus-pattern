@@ -50,6 +50,14 @@ Win rates show the mean ± one standard error in percentage points. Within each 
 
 In 36 runs, rescaling kept the first mark while the raw reading used a single forecast. After selection, **rescaling gained 9.39 percentage points** over raw [7.29, 11.49] and win frequency gained **9.67 points** over raw [7.57, 11.76]. The observed gap between frequency and rescaling was **0.27 points** [−0.27, 0.82]. The brackets give the paired mean ± two standard errors. Only one run separated frequency from rescaling, too little evidence to prefer either on wins.
 
+## Earlier drafts
+
+**31 December 2026 · Unpublished one-page draft**
+
+This draft presents the posterior feasibility test and the quadratic cost bound. The [published paper](https://aixiv.online/abs/2701.00067) clarifies what it means to match the Bayesian update at each turn and adds the Norm and Monty Hall results.
+
+[One-page PDF](drafts/one-page/r-rule-bayes.pdf) · [LaTeX](drafts/one-page/r-rule-bayes.tex) · [Source archive with Lean proofs](drafts/one-page/r-rule-bayes-source.zip) · [Research summary](drafts/one-page/research-summary.md)
+
 ## Literature assessment for the third aiXiv paper
 
 31 December 2026 · [Equus revision reviewed](https://github.com/andrekramer/equus-pattern/tree/be314ff5cab744ad1c444366286e166889d99ea2)

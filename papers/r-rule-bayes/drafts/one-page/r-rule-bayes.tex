@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=24mm,top=18mm,bottom=17mm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{link}{HTML}{14546A}
+\hypersetup{colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link,
+  pdftitle={Can smaller turns always recover Bayes?},pdfauthor={Andre Kramer}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\repo}{https://github.com/andrekramer/equus-pattern/blob/81680dded6fd1309640498566e3298ed6c1ea9fb}
+\newcommand{\proofs}{\repo/lean/Equus}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\title{Can smaller turns always recover Bayes?}
+\author{Andre Kramer}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begingroup\centering
+  {\LARGE\bfseries\@title\par}
+  \vspace{4pt}{\large \@author\par}\endgroup\vspace{8pt}}
+\makeatother
+\renewenvironment{abstract}{\begingroup\small\leftskip=12pt\rightskip=12pt
+  \textbf{Abstract.}\enspace\ignorespaces}{\par\endgroup\vspace{5pt}}
+
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{abstract}
+Two observers see the same flash. Both can turn a probability dial once, but only
+one can complete two half-steps. For the binary R-rule, a single test at the Bayesian
+posterior decides whether every equal subdivision is possible. We prove this criterion
+and give a quadratic bound on the Kullback--Leibler cost that stays finite near certainty.
+\end{abstract}
+
+\textbf{From Bayes to the R-rule.}
+Let \(p=\cos^2 x_0\) be the prior probability of red, with
+\(0<x_0<\pi/2\). One observation has positive likelihoods \(L_R,L_B\) and
+log ratio \(\ell=\log(L_R/L_B)\). Applying a fraction \(t\) of the evidence
+gives Bayes' rule and, by differentiation, the replicator equation~\cite{flow},
+\[
+ p(t)=\frac{pe^{t\ell}}{1-p+pe^{t\ell}},\qquad
+ \dot p=\ell p(t)(1-p(t)),\qquad
+ p(t)=\cos^2 x(t)\ \Longrightarrow\ \dot x=-\tfrac{\ell}{2}g(x).
+\]
+The gain \(g(x)=\sin x\cos x=\sqrt{p(t)(1-p(t))}\) also appears in the
+\href{\repo/The-Cost-of-a-Difference.md\#a-note-on-the-mathematics}{R-rule}~\cite{mill}.
+It turns the hand by \(h\,g(x)\sin(a-x)\) towards \(a\in[0,\pi/2]\).
+Equating this turn to the Euler step \(h\dot x\) cancels \(h\) and forces \mbox{\(\sin(a-x)=-\ell/2\)}.
+A unique target exists exactly when \(-2\cos x\le\ell\le2\sin x\).
+Call \(n\) \emph{feasible} if each of \(n\) turns
+with \(h=1/n\) admits such a target. We reset \(a\) and keep \(\ell\) fixed.
+
+\textbf{Theorem.}
+Put \(q=p(1)\) and \(w=|\ell|/2\). The set of feasible turn counts is either finite or
+all of \(\{1,2,\ldots\}\). Every count is feasible exactly when the posterior satisfies
+\[
+ -2\sqrt q\le\ell\le2\sqrt{1-q}.
+\]
+For each feasible \(n\), the Bernoulli divergence in nats satisfies
+\(\KL(\cos^2 x_n\Vert q)\le w^4/[2(2n-1)^2]\).
+
+\textit{Proof.}
+Exchange colours if needed so \(\ell=-2w\). In half log odds
+\(y(x)=\log\tan x\), Bayes adds \(w\). After \(k\) turns, write \(x=x_k\). A further turn requires \(w\le\cos x\) and sets
+\(x_{k+1}=x+wg(x)/n\). For \(z=x+tg(x)\), \(0\le t\le w/n\), we have \(z<\pi/2\) since \(g(x)<\pi/2-x\). Hence
+\[
+ \frac{g(z)}{g(x)}\ge\frac{\cos z}{\cos x}\ge1-t\sin x\ge1-\frac1{2n},
+ \qquad
+ \left|\frac{d}{dt}(y(z)-t)\right|
+ =\left|\frac{g(x)}{g(z)}-1\right|\le\frac{t}{1-1/(2n)},
+\]
+since \(g\le1/2\), \(y'=1/g\) and \(|g'|\le1\). Integrating and summing over \(k\) completed turns gives
+\[
+ \left|y(x_k)-y(x_0)-kw/n\right|\le\frac{k w^2}{n(2n-1)}.
+\]
+If \(w\le\sqrt q\) and \(k<n\), the error is at most \(w/n\). Hence \(y(x_k)\le y(x_0)+w\)
+and \(\cos x_k\ge\sqrt q\ge w\), so the next turn fits by induction.
+Conversely, along feasible \(n\to\infty\), \(y(x_{n-1})\to y(x_0)+w\).
+Thus \(w\le\cos x_{n-1}\) implies \(w\le\sqrt q\) in the limit.
+At \(k=n\) the error is at most \(w^2/(2n-1)\), so \(\cos^2 x_n\to q\) whenever
+all counts fit. Bernoulli KL is the first-order Taylor
+remainder of \(A(y)=\log(1+e^{2y})\) from \(y(x_n)\) to \(y(x_0)+w\).
+Now \(A''\le1\) gives the stated bound.\hfill\(\square\)
+
+\textbf{Two observers.}
+A flash is four times as likely under blue as under red. Each turn requires
+red probability at least \((\log 2)^2\approx48.05\%\). From \(80\%\), Bayes gives
+\(50\%\), so every subdivision fits. From \(60\%\), one turn fits but the first
+of two leaves only \(43.11\%\).
+
+\textbf{The \href{\repo/four-equations/finite-horizon.md}{Four Equations}.}
+For positive two-state transitions \(P\) and terminal cost \(c\),
+the optimal row in KL control~\cite{control} is a Bayesian update of the passive row.
+With \(m\) later moves, the likelihoods are \(Z_m=P^m e^{-c}\), so
+\(\ell_m=\log(Z_m(R)/Z_m(B))\). With these exact weights and \(n\) feasible turns per decision, excess cost
+equals \href{\proofs/FourEquations.lean\#L104-L115}{path KL} to the optimum. The chain rule sums expected row divergences,
+giving at most \(T/[2(2n-1)^2]\) nats over \(T\) decisions since each \(w\le1\).
+
+\par\vspace{6pt}
+{\small
+\hrule
+\vspace{5pt}
+\textbf{Lean 4.28.0.}
+\href{\proofs/BayesianEvidence.lean\#L107-L180}{First-order match},
+\href{\proofs/PosteriorFeasibility.lean\#L196-L316}{posterior test},
+\href{\proofs/UniformBayesianCost.lean\#L76-L189}{cost bounds}
+and \href{\repo/lean/CheckPosteriorFeasibility.lean}{two observers} at
+\href{\repo/papers/r-rule-bayes/posterior-test.md\#lean-verification}{commit \texttt{81680dd}}.
+
+\textbf{AI contribution.} OpenAI Codex derived the proofs, formalised them in Lean and drafted this paper.
+\par}
+\begingroup
+\footnotesize
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{3}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{flow}
+S. Pathiraja and P. Wacker.
+\href{https://arxiv.org/pdf/2411.16366\#page=7}{Connections between sequential Bayesian inference and evolutionary dynamics}.
+\textit{Phil. Trans. R. Soc. A} \textbf{383} (2025), 20240241, Eq.~(2.3).
+\bibitem{mill}
+A. Kramer.
+\href{https://andrekramermsc.substack.com/p/the-big-mill-on-the-hill}{The Big Mill on the Hill}, Eq.~(A14).
+\bibitem{control}
+H. J. Kappen, V. G\'omez and M. Opper.
+\href{https://doi.org/10.1007/s10994-012-5278-7}{Optimal control as a graphical model inference problem}.
+\textit{Mach. Learn.} \textbf{87} (2012), 159--182.
+\end{thebibliography}
+\endgroup
+\end{document}
