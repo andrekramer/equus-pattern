@@ -15,7 +15,7 @@ Page two opens with Proust and asks which bit it pays to remember. The [addition
 
 ## Notes for a future revision
 
-These notes address aiXiv’s three suggestions for [version 1](https://aixiv.online/pdf/2701.00067v1). The paper and its source archive are unchanged.
+These notes collect aiXiv’s three suggestions for [version 1](https://aixiv.online/pdf/2701.00067v1) and subsequent reader feedback. The paper and its source archive are unchanged.
 
 ### Page 1 · Which probability must reach 48.05%?
 
@@ -28,13 +28,21 @@ The last inequality in **The Four Equations** depends on feasibility. Even the f
 
 ### Page 2 · What does Norm decide?
 
-Norm is a learned rule that decides when to let a probability hand move. At each of 12 decisions the hand sees a colour cue, issues a red probability $k$ and receives a noisy pass or miss based on its cost $D_{\rm KL}(\mathrm{Bern}(k)\Vert\mathrm{Bern}(q))$. The [hidden target](../../r-equus-agent/learn-norm-protocol.md#one-new-observation-after-acting) $q$ stays fixed at 0.01, 0.5 or 0.99 throughout a run.
+**Reader feedback on “Norm and the price of a report”.** The identity for $V$ is clear, but the replay assumes the reader already knows the experiment. Give it the same self-contained introduction as Monty Hall. In the next revision, introduce the decision before the formula and explain “pair loss” where it first appears.
 
-In the [replay](../../r-equus-agent/feedback-price.md#one-decision-we-can-change), Norm holds at 50% red on the first blue and receives a report. **We intervene only at decision 2.** On the second blue we try holding at 50% and reopening for one R-rule turn towards blue (17.52% red). From decision 3 each copy resumes the same frozen rule from its own resulting state, with fresh feedback on its own forecasts.
+**Does seeing blue twice mean we should abandon even odds?** A learner has 12 turns to estimate a hidden probability of red. Each turn it sees a red or blue cue. Norm is its learned rule for deciding whether to change the estimate. The learner starts at 50% red, and even a fair source can give two blue cues in a row.
+
+In the [replay](../../r-equus-agent/feedback-price.md#one-decision-we-can-change), the first cue is blue. Norm keeps the forecast at 50% red and receives a noisy assessment of that forecast, either a pass or a miss. A worse forecast makes a miss more likely. The report gives no direction for a correction. Then the second blue arrives.
+
+**We intervene only at decision 2.** We make two copies of the learner. One keeps the forecast at 50% red (*hold*). The other takes one R-rule turn towards blue, giving 17.52% red (*reopen*). From decision 3 each copy follows the same trained rule from its own resulting state, receiving fresh feedback on its own forecasts.
+
+We score each forecast $k$ by $D_{\rm KL}(\mathrm{Bern}(k)\Vert\mathrm{Bern}(q))$. The [hidden target](../../r-equus-agent/learn-norm-protocol.md#one-new-observation-after-acting) $q$ stays fixed at 0.01, 0.5 or 0.99 for all 12 decisions. For each possible first report, $H$ and $R$ are the expected costs of holding and reopening, including any later decisions we score. **The price $V$ of forgetting the report** is how much more the best single choice costs on average than choosing separately after a pass and a miss.
 
 Scoring decision 2 alone favours reopening after either report, so erasure costs zero. Summing costs from decisions 2 through 12 favours holding after a pass and reopening after a miss. Without the report, holding is best.
 
 Given two blues and an initial forecast of 50% red, the first report is a miss 16.152% of the time. On those histories, reopening saves 3.1717 nats on average. Weighting by the miss probability gives **0.5123 nats** for the optimal use of the report. The learned rules save **0.5031 nats**. We compare actions for each [training winner](../../r-equus-agent/feedback-price.csv) before averaging over all 64 seeds, retaining repeated winners.
+
+**What is “pair loss”?** In [*When Must a Neuron Learn Opposites?*](../neuron-opposites/neuron-opposites.tex#L38-L54), two equally likely signals $x,y$ leave the same memory, so the learner must take the same action for both. Acting pays $2(s-t)$ for signal $s$ and threshold $t$. Waiting pays zero. Pair loss is the least average payoff sacrificed by having to choose one action for both signals. It is positive only when the signals lie strictly on opposite sides of the threshold. [Lean checks](CheckHostTurn.lean#L14-L28) that this is the special case of $V$ with $H-R=2(s-t)$. The pass and miss in the Norm replay have unequal probabilities.
 
 ### Page 2 · How much do the Monty Hall results vary?
 
