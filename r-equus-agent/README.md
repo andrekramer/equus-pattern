@@ -6,9 +6,9 @@ The [starting idea](r-equus-loop-agent.txt) is that intelligence solves problems
 
 ## Where to pick this up
 
-**Can Norm make a new distinction before it knows what the distinction is worth?** In [Monty Hall](monty-hall.md) we supplied four possible comparisons. In the [next experiment](markov-sconstruction.md#how-a-state-could-earn-a-hand) we supply a stream of colours and one way to extend a history. Norm starts with one hand. Can it build the three useful rows of a Markov model?
+**Can Norm make a new distinction before it knows what the distinction is worth?** In [Monty Hall](monty-hall.md) we supplied four possible comparisons. In the [next experiment](../markov-matrices-mc/README.md) we supply a stream of colours and one way to extend a history. Norm starts with one hand. Can it build the three useful rows of a Markov model?
 
-There is a catch. In the proposed chain, today's colour alone gives a 50% chance of red next. Keeping that apparently useless distinction lets the learner ask how it arrived at blue. The answer changes that chance to 90% or 10%. Compare a rule that demands an immediate gain with one that lets a new question survive one more trial. These are [predictions to test](markov-sconstruction.md#what-would-persuade-us).
+There is a catch. In the proposed chain, today's colour alone gives a 50% chance of red next. Keeping that apparently useless distinction lets the learner ask how it arrived at blue. The answer changes that chance to 90% or 10%. Compare a rule that demands an immediate gain with one that lets a new question survive one more trial. These are [predictions to test](../markov-matrices-mc/markov-sconstruction.md#what-would-persuade-us).
 
 ## What we learnt from one hand
 
@@ -30,7 +30,7 @@ There is a fourth possibility. One hand may be averaging over two situations tha
 
 [When does the first door deserve a hand?](monty-hall.md) In the [two-host test](monty-hall-protocol.md), Norm selected the first mark in all 64 runs when the host had to reveal a goat. It kept one pooled forecast in all 64 runs when the host opened an unchosen door at random and happened to reveal a goat. [Lean proves](../lean/Equus/MontyHall.lean) that remembering the first touch is worth one extra win in six rounds in the first game and nothing in the second.
 
-With the first mark available, the R-rule ranked the doors correctly in every informed-host run. Judging the comparison by its raw forecasts kept it in only 27 runs. [Reading the same angles on a different scale](monty-hall.md#a-good-question-can-lose-its-hand) kept it in 63 and raised wins from 56.91% to 66.30%. The [original proposal](what-deserves-a-hand.md) also asks whose choice it was. The two-host test stops short of that question.
+With the first mark available, the R-rule ranked the doors correctly in every informed-host run. Judging the comparison by its raw forecasts kept it in only 27 runs. [Reading the same angles on a different scale](monty-hall.md#a-good-question-can-lose-its-hand) kept it in 63 and raised wins from 56.91% to 66.30%. The [original proposal](../markov-matrices-mc/what-deserves-a-hand.md) also asks whose choice it was. The two-host test stops short of that question.
 
 ## Plan of attack
 
@@ -84,9 +84,9 @@ In the [four-way experiment](four-way.md), the retrained gate held half for all 
 
 ## From differences to a space of states
 
-[Building a Markov model from duals](markov-sconstruction.md) connects the [four strokes of the Equus loop](../enriched-four-strokes.md#one-possible-update) with a growing matrix. [Action and Norm](markov-sconstruction.md#one-matrix-at-two-timescales) can work at different speeds on the same rows. A later comparison could test whether inheriting the direction of a successful change helps Norm search.
+[Building a Markov model from duals](../markov-matrices-mc/markov-sconstruction.md) connects the [four strokes of the Equus loop](../enriched-four-strokes.md#one-possible-update) with a growing matrix. [Action and Norm](../markov-matrices-mc/markov-sconstruction.md#one-matrix-at-two-timescales) can work at different speeds on the same rows. A later comparison could test whether inheriting the direction of a successful change helps Norm search.
 
-In the proposed [three-state experiment](markov-sconstruction.md#three-states-two-colours), blue after red and blue after blue look identical. Should the learner give them separate hands? [Change the goal and keep the world the same](markov-sconstruction.md#change-the-goal-and-keep-the-world-the-same) to see whether it acts on that distinction, protects it for later or lets it go.
+In the proposed [three-state experiment](../markov-matrices-mc/markov-sconstruction.md#three-states-two-colours), blue after red and blue after blue look identical. Should the learner give them separate hands? [Change the goal and keep the world the same](../markov-matrices-mc/markov-sconstruction.md#change-the-goal-and-keep-the-world-the-same) to see whether it acts on that distinction, protects it for later or lets it go.
 
 ## When is it worth acting to find out?
 

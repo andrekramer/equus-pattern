@@ -1,6 +1,6 @@
 # Which door deserves a hand? · Protocol
 
-Fixed before generating the study runs. This is the bounded test of the [Monty Hall proposal](what-deserves-a-hand.md#the-proposed-monty-hall-experiment). Two host rules, one selection exercise, no change of rules within a run. Stop after the comparisons and the exact memory calculation, including if they fail.
+Fixed before generating the study runs. This is the bounded test of the [Monty Hall proposal](../markov-matrices-mc/what-deserves-a-hand.md#the-proposed-monty-hall-experiment). Two host rules, one selection exercise, no change of rules within a run. Stop after the comparisons and the exact memory calculation, including if they fail.
 
 ## Same view, two host rules
 
@@ -20,7 +20,7 @@ Use the same random plays for all comparisons. For each tried door update the po
 For each host and each of 64 seeds 910000 through 910063, use independent Python random streams for each phase and for layout/prize/host, first touch and second choice or tie. Stream names include the seed, host, phase and role. Count **retained** rounds.
 
 1. **Practice, 2,048.** Choose both times uniformly. Freeze the forecasts afterwards.
-2. **Selection, 4,096.** Again choose uniformly. For each readout compare mean squared forecast error with its own pooled error. Keep the split with the largest reduction if it exceeds **0.02**, otherwise pool. Break exact ties in the listed order. The [proposal](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds) places this margin between the ideal frequency gain $1/36$ and the raw angular balance gain $1/100$. It is a supplied hurdle, chosen with those benchmarks in view.
+2. **Selection, 4,096.** Again choose uniformly. For each readout compare mean squared forecast error with its own pooled error. Keep the split with the largest reduction if it exceeds **0.02**, otherwise pool. Break exact ties in the listed order. The [proposal](../markov-matrices-mc/what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds) places this margin between the ideal frequency gain $1/36$ and the raw angular balance gain $1/100$. It is a supplied hurdle, chosen with those benchmarks in view.
 3. **Forecast test, 4,096.** Score all frozen forecasts on new independent random plays, including rejected splits.
 4. **Decision test, 4,096.** On new rounds with a uniform first touch, point to the closed door with the higher forecast, breaking ties with a shared independent fair draw. Score all fixed splits, pooling and each selected rule on the same layouts. Remove both first-touch fields on the same rounds and replay the frozen choice. With the event missing, neither door can match it. No position, earlier choice or random state reaches the decision except through the displayed record.
 

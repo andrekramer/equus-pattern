@@ -1,6 +1,6 @@
 # What deserves a hand?
 
-*How [R-Equus](README.md) might learn which distinctions to make, keep and reopen, starting with Monty Hall*
+*How [R-Equus](../r-equus-agent/README.md) might learn which distinctions to make, keep and reopen, starting with Monty Hall*
 
 Think of a probability as the position of a hand on a dial. Before we let the hand learn, we gave it a question. In the [urn](../four-equations/two-draw-urn.md) it was “Was the second ball red?” At the [lighthouse](../The-Cost-of-a-Difference.md#keeping-a-question) it was “Will there be a flash?” We then asked [how far the hand should turn](../four-equations/bayesian-evidence.md) when something happened.
 
@@ -57,7 +57,7 @@ Vary the order of the touches and the players' positions. Compare records that p
 
 ## The proposed Monty Hall experiment
 
-**Can a learner discover which comparison is worth keeping when it has to point to a door itself?** The [completed two-host test](monty-hall.md) covers the ordinary game and the random opening control below. The witness and two-player variations remain proposals.
+**Can a learner discover which comparison is worth keeping when it has to point to a door itself?** The [completed two-host test](../r-equus-agent/monty-hall.md) covers the ordinary game and the random opening control below. The witness and two-player variations remain proposals.
 
 ### What we supply
 
@@ -199,7 +199,7 @@ Test certainty separately. At $p=0$ or $1$ the original hand cannot move by subd
 
 ## What would count as progress?
 
-Start with the [one-hand experiment](README.md#first-experiment). Give two copies of the learner the same first surprise. For one it is a false alarm. For the other the change lasts. The gate can let the hand learn, hold it still or reset it to even odds. Compare it with a running average, the original and softened R-rules, a slower hand without a gate and exact binary Bayes under a stated model of changes and sensor errors.
+Start with the [one-hand experiment](../r-equus-agent/README.md#first-experiment). Give two copies of the learner the same first surprise. For one it is a false alarm. For the other the change lasts. The gate can let the hand learn, hold it still or reset it to even odds. Compare it with a running average, the original and softened R-rules, a slower hand without a gate and exact binary Bayes under a stated model of changes and sensor errors.
 
 Keep the observations, storage and computation budgets the same. Count the gate's history, candidate hands, trials and interventions. If the Bayesian reference gets information the learners lack, report it separately. Measure false alarms, needless resets, time to sustained recovery and cumulative excess cost. Keep resource counts separate from the score in nats.
 

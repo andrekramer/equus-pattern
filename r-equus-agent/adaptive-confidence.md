@@ -101,7 +101,7 @@ Rerunning the learner with a constant 10% exploration rate cost 3.60919 nats per
 * **Keep the job proportions balanced.** With the [balanced 50% swap law](discount-protocol.md#a-hidden-change-during-practice) and the same practice table, the live rule still adjusted both ways in 69.74% of lives. It lost to the best fixed cap by 0.00828 (0.00168 to 0.01488). This law also changes how often each direction of swap occurs.
 * **Use momentum for the cues.** In the ordered 75% world the saving was 0.02076 (0.01426 to 0.02725) against the best fixed cap. Against the separately trained gate the saving was uncertain at 0.01106 (−0.01232 to 0.03443).
 
-That closes the one-hand question for this setting. Norm can learn how much confidence to keep and sometimes improve its judgement about which history to consult. We supplied the possible discounts, two memory lengths, three readings and the goal. In [Monty Hall](what-deserves-a-hand.md#the-proposed-monty-hall-experiment) the next question is which distinction deserves a hand in the first place.
+That closes the one-hand question for this setting. Norm can learn how much confidence to keep and sometimes improve its judgement about which history to consult. We supplied the possible discounts, two memory lengths, three readings and the goal. In [Monty Hall](../markov-matrices-mc/what-deserves-a-hand.md#the-proposed-monty-hall-experiment) the next question is which distinction deserves a hand in the first place.
 
 ## Reproduce
 

@@ -69,7 +69,7 @@ Rescaling preserved every ranking. It changed 36 decisions about keeping the que
 
 ### How can the ranking stay the same?
 
-The [original R-rule](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds) turns an angle $\theta$ towards zero on a win and $\pi/2$ on a loss. With those targets the raw reading $p=\cos^2\theta$ squares the true odds at the interior point of zero expected turn. One third and two thirds become one fifth and four fifths. We also read the very same angles as
+The [original R-rule](../markov-matrices-mc/what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds) turns an angle $\theta$ towards zero on a win and $\pi/2$ on a loss. With those targets the raw reading $p=\cos^2\theta$ squares the true odds at the interior point of zero expected turn. One third and two thirds become one fifth and four fifths. We also read the very same angles as
 
 $$
 \frac{\sqrt p}{\sqrt p+\sqrt{1-p}}.

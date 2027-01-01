@@ -4,7 +4,7 @@
 
 Imagine two hands at $p=1/2$. One opened a moment ago. The other has served us well all morning. Give them the same run of blue cues and the same last report. Should both hands take the same amount of persuading?
 
-This is a question about what survives from one decision to the next in the [Equus loop](../enriched-four-strokes.md#one-possible-update). We can ask it with [one hand](one-hand.md), before moving on to [Monty Hall](what-deserves-a-hand.md) or [building a space of states](markov-sconstruction.md).
+This is a question about what survives from one decision to the next in the [Equus loop](../enriched-four-strokes.md#one-possible-update). We can ask it with [one hand](one-hand.md), before moving on to [Monty Hall](../markov-matrices-mc/what-deserves-a-hand.md) or [building a space of states](../markov-matrices-mc/markov-sconstruction.md).
 
 ## What the present gate forgets
 

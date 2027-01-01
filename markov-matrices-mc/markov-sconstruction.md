@@ -1,10 +1,10 @@
 # Building a Markov model from duals
 
-*Next experiment for [R-Equus](README.md). The three-state scores below are analytical benchmarks. We have yet to test the learner.*
+*Next experiment for [R-Equus](../r-equus-agent/README.md). The three-state scores below are analytical benchmarks. We have yet to test the learner.*
 
 **Would you keep a distinction that gets you no closer to the right answer?**
 
-In [Monty Hall](monty-hall.md) we gave Norm four questions. It learnt when to keep the mark of the first door. We supplied the very idea of comparing marks. Can Norm now make a new question out of what it has seen?
+In [Monty Hall](../r-equus-agent/monty-hall.md) we gave Norm four questions. It learnt when to keep the mark of the first door. We supplied the very idea of comparing marks. Can Norm now make a new question out of what it has seen?
 
 Start with the [three-state world](#three-states-two-colours), giving the learner just a stream of colours and one hand forecasting red next. Knowing today's colour buys nothing on its own. Now ask **how did I get to this blue?** Depending on the answer, the chance of red next is either 90% or 10%.
 
@@ -27,7 +27,7 @@ $$
 
 A **trace could give us a collapse of the $M$ space to $2N$ or $N$**. For example, keep a weight for each of $2N$ visible states, grouped into $N$ pairs, then read out one difference per pair. Where the task permits it, take a trace directly onto $N$ visible states and read out their weights. We would have to test what each collapse preserves for the next choice.
 
-For instance, a pair of red and blue weights can give one prediction. Test that prediction against the next colour, then feed the error back into the next turn. Check separately whether discarding the pair loses the [support behind the prediction](extended-geometry.md). The same 50% forecast could reflect a tie after two observations or after two hundred.
+For instance, a pair of red and blue weights can give one prediction. Test that prediction against the next colour, then feed the error back into the next turn. Check separately whether discarding the pair loses the [support behind the prediction](../r-equus-agent/extended-geometry.md). The same 50% forecast could reflect a tie after two observations or after two hundred.
 
 Here $M$ counts workspace coordinates. A trace onto $s$ states gives an $s\times s$ transition matrix. The $s$ weights describe activity on those states. Count any matrix entries, paired tendencies, rules and records that survive the step against retained memory. Pairing the weights and reading out differences are choices we make in the loop. The trace theorem alone fixes neither the widths nor the readout.
 
@@ -125,7 +125,7 @@ Give Norm room for three retained hands. Compare two rules on the same streams.
 3. **Select.** Freeze the estimates. Use the same trials for both rules. On a separate stream, immediate selection admits the third hand only if the two colour rows beat pooling by a preset margin. Provisional retention may judge the third hand even if that test fails. This isolates the retention rule at a shared search cost. Choose the smallest eligible tree within the margin of the lowest mean squared error. Pooling is always available.
 4. **Test.** Freeze the tree and forecasts on an independent stream. Read the retained context, predict, then reveal the next colour and advance the context. Discard the trial records. Score how often Norm proposed the right split, how often it kept it and how well it forecast afterwards.
 
-Use frequencies for the primary comparison. Repeat selection with [raw and rescaled readings](monty-hall.md#a-good-question-can-lose-its-hand) of the same R-rule angles. Also test those readings on the tree the frequencies chose. The route tallies already contain information about the longer histories. The test is whether Norm converts that evidence into a useful permanent row under a budget.
+Use frequencies for the primary comparison. Repeat selection with [raw and rescaled readings](../r-equus-agent/monty-hall.md#a-good-question-can-lose-its-hand) of the same R-rule angles. Also test those readings on the tree the frequencies chose. The route tallies already contain information about the longer histories. The test is whether Norm converts that evidence into a useful permanent row under a budget.
 
 There is a separate danger when a hand [turns to stone](../four-equations/escape.md#what-changed). At exactly zero or one the original gain vanishes. Give a firm answer while keeping a movable estimate, or let Norm reopen the same question at half after contrary evidence. A reset restores movement. A split gives two histories different answers.
 
@@ -184,7 +184,7 @@ Compare a gate judged by forecast error with one judged by the [consequences of 
 
 ## One matrix at two timescales
 
-Use [Action and Norm](two-timescales.md#three-things-to-keep-apart) on the same table. In the width $2N$, $N$ counts channels. In the agent, A and N stand for Action and Norm.
+Use [Action and Norm](../r-equus-agent/two-timescales.md#three-things-to-keep-apart) on the same table. In the width $2N$, $N$ counts channels. In the agent, A and N stand for Action and Norm.
 
 * **Action supplies movement.** At each tick it reads the current row and, during learning, turns its hand once the next colour arrives. If attention is scarce, spend extra trials on rows where a better choice could save the most points. Even an expensive mistake supplies evidence only for the transition observed.
 * **Norm supplies resistance.** Its “mass” is the support a hand has accumulated. On a slower pass it reviews every row, including idle ones. Past success can raise the evidence needed to disturb a row. Discount that support when the job changes. Compare protecting, reopening, splitting and merging under the same memory budget. Count the support and the reviews. Calling Norm a policy for changing the model does not require a second transition matrix.
@@ -193,7 +193,7 @@ A later comparison could use [inertial variation, selection and retention (VSR)]
 
 ## What would persuade us?
 
-1. **Check the benchmark.** For example, the stationary probabilities of red–blue–red and red–blue–blue are $9/40$ and $1/40$. Enumerate all eight triples. A first Lean target is to apply [nested records](nested-records.md#nested-records) to the empty record, the current colour and the last two colours. Under a unit loss for a wrong guess the two successive savings are $0$ and $1/5$. For calling red they are $0$ and $3/20$ at price 3, both zero at price 19. These are claims about available information. Learning to construct the record is the experimental question.
+1. **Check the benchmark.** For example, the stationary probabilities of red–blue–red and red–blue–blue are $9/40$ and $1/40$. Enumerate all eight triples. A first Lean target is to apply [nested records](../r-equus-agent/nested-records.md#nested-records) to the empty record, the current colour and the last two colours. Under a unit loss for a wrong guess the two successive savings are $0$ and $1/5$. For calling red they are $0$ and $3/20$ at price 3, both zero at price 19. These are claims about available information. Learning to construct the record is the experimental question.
 2. **Run the bounded test.** Set the streams, seeds, margin, turn rate and trial allowance before running. Use independent stationary streams for proposals, fitting, selection and testing, paired across learners. Allow two colours of history for trials. Count the history bits, row labels, temporary estimates and evaluations as well as the retained hands. Use the earlier proposal with two supplied colour rows as a control. Include a random choice of row to extend, a predictor with all four pairs and the exact three-state predictor. Report extra memory and privileged information separately. Check for needless splits on independent fair and biased draws, and for any gain from older history on the [exact trace](#two-ways-to-lose-sight-of-a-state).
 3. **Stop and inspect.** Does a provisional split recover the useful three rows more often than immediate selection, improve fresh forecasts and avoid spurious rows on the controls? Inspect apparent successes of the immediate rule too. Sampling noise can let a neutral first split through. If the learner fails, replay with the correct rows supplied to locate the failure before adding search machinery.
 4. **Then change the price.** Use the same frozen forecasts first. Measure points, active and protected hands, false splits and recovery time. At the return to 3, [freeze learning or erase the reserve](../four-equations/discovery.md#what-survived-the-red-interval) in paired copies. In a separate test, insert a long spell of genuinely fair colours as in the [three-response experiment](../four-equations/competition.md). For a rarely needed precaution, report missed responses on the rare occasions as well as average cost.

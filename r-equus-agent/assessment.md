@@ -132,13 +132,13 @@ One hand still took considerable bookkeeping. We supplied the goal, the feedback
 
 ## Follow-on questions
 
-In the [proposed Monty Hall experiment](what-deserves-a-hand.md#the-proposed-monty-hall-experiment), A and B are closed and the host has opened C to reveal a goat. If the first touch was A, point to B. If it was B, point to A. The display is identical. The two histories give opposite strict preferences.
+In the [proposed Monty Hall experiment](../markov-matrices-mc/what-deserves-a-hand.md#the-proposed-monty-hall-experiment), A and B are closed and the host has opened C to reveal a goat. If the first touch was A, point to B. If it was B, point to A. The display is identical. The two histories give opposite strict preferences.
 
 Choose the first door uniformly. The host knows where the car is, always reveals a goat behind another door and breaks ties fairly. Shuffle the doors and hide the first choice. The best choice from the final display alone wins half the time. Remembering the first mark raises that to two thirds. Taking a loss to cost one and a win zero, the [nested records formula](nested-records.md#nested-records) predicts a saving of $1/2-1/3=1/6$. **Remembering the first touch is worth one extra win in six rounds on average.** Can Norm find the comparison among the marks and positions we give it, without a button labelled *switch*?
 
-Let a host open an unchosen door at random and keep only goat reveals. The same comparison is available and its value falls to zero. Let somebody else make the first choice under the original rules and its value survives. That gives us a way to separate [which door was chosen from who chose it](what-deserves-a-hand.md#whose-choice-was-it).
+Let a host open an unchosen door at random and keep only goat reveals. The same comparison is available and its value falls to zero. Let somebody else make the first choice under the original rules and its value survives. That gives us a way to separate [which door was chosen from who chose it](../markov-matrices-mc/what-deserves-a-hand.md#whose-choice-was-it).
 
-We should measure which comparison earns a hand, how accurate its forecasts are and how often it wins. With win and loss as the two extreme targets, the R-rule’s expected turn vanishes at [one fifth and four fifths](what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds) for true chances of one third and two thirds. Those forecasts would give the right choice with the wrong odds. How often would we throw away a good question because of the way we taught the hand to answer it?
+We should measure which comparison earns a hand, how accurate its forecasts are and how often it wins. With win and loss as the two extreme targets, the R-rule’s expected turn vanishes at [one fifth and four fifths](../markov-matrices-mc/what-deserves-a-hand.md#the-right-decision-for-the-wrong-odds) for true chances of one third and two thirds. Those forecasts would give the right choice with the wrong odds. How often would we throw away a good question because of the way we taught the hand to answer it?
 
 ## Reproducing the assessment
 
