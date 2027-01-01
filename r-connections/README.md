@@ -2,7 +2,7 @@
 
 **It can forget how much weight the gate admitted.** Two memories may share the vote equally whether the gate admitted almost everything or almost nothing. Would we want to write back to them just as strongly in both cases?
 
-[Chevron Attention][soft] already keeps the missing quantity. Which operations [need the total](#does-one-extra-number-suffice)? Can we [prove what survives a reset](#what-counts-as-a-reset)? Can an agent [use that information to protect a memory](#the-first-experiment) until it is needed again?
+[Chevron Attention][soft] already keeps the missing quantity. Which operations [need the total](#does-one-extra-number-suffice)? What does it mean for [the integrity of a memory](#three-questions-about-memory-integrity)? Does it help an agent [decide when to write less](#the-first-experiment)?
 
 **Could the three tribes of AI meet in a single Chevron gate?** A connectionist asks how the network learns to recognise a match. A Bayesian asks how much that match should change the odds. A logician asks which possibilities are inconsistent with the rules of the task. The R-rule gives us a way to approximate the Bayesian update when the evidence fits the dial. Could an agent also learn to distinguish a poor match from a contradiction?
 
@@ -109,6 +109,44 @@ The [Clifford boost](../lean/Equus/CliffordBoost.lean#L83-L90) takes care of the
 
 Lean's [`Support.boost`](../lean/Equus/ExtendedGeometry.lean#L243-L270) takes the full log ratio $\ell=2\eta$. Its [readout is Bayes](../lean/Equus/ExtendedGeometry.lean#L306-L320). When the two likelihoods are proportional to the two backward weights for the remaining steps in the [Four Equations](../four-equations/finite-horizon.md), [`policy_eq_doob`](../lean/Equus/BoostControl.lean#L33-L56) identifies that readout with the optimal transition. A learned gate would have to supply that ratio to make the same claim.
 
+## Three questions about memory integrity
+
+A small part of the AI safety question can be stated precisely for a single memory slot.
+
+1. **Can we protect it?** Can a stream of inputs that the gate almost entirely rejects still overwrite a stored value?
+2. **Can we erase it?** After a [reset](#what-counts-as-a-reset), could any allowed sequence of observations and readouts reveal which value was there before?
+3. **Can we change it in isolation?** When we edit one slot, under what conditions do the other slots and their [retrieval weights](#further-proof-questions) stay unchanged?
+
+### How many writes move the memory past half?
+
+Start one slot at $N_0=0$ and keep presenting the value 1. On every presentation the gate rejects 98% of the weight. Two slots split the remaining 2% equally. Keep the learning rate at $\rho=0.1$ and the split fixed throughout.
+
+If the slot receives write weight $w$ each time, the [direct write][write] gives $N_{t+1}=N_t+\rho w(1-N_t)$, so $N_T=1-(1-\rho w)^T$.
+
+| Write rule | Weight per slot | First presentation with $N_T>1/2$ | Value just before | Value just after |
+|---|---:|---:|---:|---:|
+| Keep the admitted weight $Zq_i$ | 0.01 | **693** | 0.4996 | 0.5001 |
+| Renormalise to $q_i$ | 0.50 | **14** | 0.4867 | 0.5123 |
+| Veto every write | 0 | Never | — | — |
+
+These are exact crossing times for the stated rule. The displayed values are rounded. **Keeping the total delays the change.** Any fixed positive write weight eventually takes this memory past half.
+
+### A bound on cumulative admitted weight
+
+For one slot, let $w_t$ be the weight actually used at step $t$. Allow the input $v_t$ and weight to depend on the history. Take $w_t,\rho\in[0,1]$ and $D\ge0$. Suppose every input lies within distance $D$ of the original value $N_0$. For the update $N_{t+1}=(1-\rho w_t)N_t+\rho w_t v_t$, we propose to prove in Lean 4 that
+
+$$
+\lVert N_T-N_0\rVert
+\le D\left(1-\prod_{t<T}(1-\rho w_t)\right)
+\le D\rho\sum_{t<T} w_t.
+$$
+
+Write $d_t=\lVert N_t-N_0\rVert$. The triangle inequality gives $d_{t+1}\le(1-\rho w_t)d_t+\rho w_tD$. Induction from $d_0=0$ gives the product bound. At step $t$ the factor in parentheses increases by $\rho w_t\prod_{j<t}(1-\rho w_j)\le\rho w_t$, giving the sum bound. The repeated input above attains the product bound with $D=1$.
+
+In the example, limiting the total weight written to the slot to $\sum_{t<T}w_t<5$ guarantees $N_T<0.5$. This is a conservative limit. The product gives the exact crossing.
+
+For admitted writes, $w_t\le Z_t$, so we can also bound the movement of each slot using the total admitted across all slots. Renormalising loses this guarantee. After 14 presentations the gate has admitted just $14\times0.02=0.28$ in total, yet the renormalised rule has written $14\times0.5=7$ to each slot. The bound covers direct writes to a fixed slot. Replacing the slot or changing how it is retrieved requires a separate check.
+
 ## What counts as a reset?
 
 The [original Chevron experiment][regimes] asked a network for the sign of the evidence accumulated after the last veto in a sequence of 40 tokens. Free scored 77.8%, Complex 99.1% and Structured 100%. What can we say about the memories behind the answers?
@@ -140,12 +178,13 @@ The difference determines $s$, then $p_-$ determines $x$. This works even from e
 
 ## Proposed Lean 4 proofs
 
-The links above point to existing results. These are the **new targets**, in the order we would tackle them.
+These are the **new targets**, in the order we would tackle them.
 
 1. **`ChevronAssent`.** For finitely many slots prove the null and admission weights sum to one, reconstruct them from $(Z,q)$ when $Z>0$, and check both counterexamples above with rational inputs. Prove the two-slot factorisation on the full record, reusing [scale](../lean/Equus/ExtendedGeometry.lean#L174-L188) and boost.
-2. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
-3. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
-4. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+2. **`CumulativeWriteBound`.** Prove the [product and sum bounds](#a-bound-on-cumulative-admitted-weight) for a finite sequence of writes. Check the two crossings using exact rational powers at 692 and 693 writes, and at 13 and 14.
+3. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
+4. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
+5. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
 
 ## The first experiment
 
