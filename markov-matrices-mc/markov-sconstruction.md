@@ -147,6 +147,39 @@ $$
 
 This prices prediction errors within a row. The [finite control result](../four-equations/finite-horizon.md#where-an-approximation-pays) assumes strictly positive passive transitions. Our chain has zeros and the learner observes it without steering it. Keep forecast loss in nats, reward in points and resource counts separate.
 
+### What survives a single split or collapse?
+
+**Proposed Lean 4 lemma.** Can Norm open one cell into two without changing the price of the original choice? And if the two children later acquire different prices, what must Norm keep when it folds them back together?
+
+Start with one destination $i$ in a finite transition row $p$. **`splitAt`** replaces $p_i$ by $p_i\lambda$ and $p_i(1-\lambda)$, leaving the other entries alone. One new hand can supply $\lambda=\cos^2\theta$. **`collapseAt`** adds the two entries. Both moves preserve total mass. Splitting then collapsing recovers the row exactly. Going the other way requires remembering the proportion whenever the parent has positive mass.
+
+**Free energy.** Hold all other costs fixed, give the children real costs $c_L,c_R$ in nats and take $0<\lambda<1$. In the [one-step Gibbs problem](../four-equations/gibbs.md) the children contribute $p_i m$ to the partition sum, where
+
+$$
+m=\lambda e^{-c_L}+(1-\lambda)e^{-c_R},\qquad
+c_i=-\log m,\qquad
+r=\frac{\lambda e^{-c_L}}{m}.
+$$
+
+For $p_i>0$, this is the **unique parent cost** preserving the partition sum and hence the free energy $-\log Z$. Copying the original cost to both children works automatically. The optimal left share given arrival at the parent is $r$. This is exactly the [Chevron boost](../r-connections/README.md#positive-assent-on-two-slots-is-a-boost-and-a-scale) with log likelihood ratio $c_R-c_L$.
+
+The [two flash sensors](../lean/CheckChevronAssent.lean#L13-L38) make a useful check. With $\lambda=4/5$, both give $r=1/2$. Yet $m$ is $8/25$ in one case and $4/25$ in the other. Remembering only the even odds would lose a difference of $\log 2$ nats in the parent cost.
+
+**The tight bound.** Let $q$ be a candidate row supported on $p$. Split $q_i$ with any left share $u\in[0,1]$ to obtain $q'$. Write $J$ for expected cost plus KL to the corresponding passive row. With the parent cost above, aim to prove
+
+$$
+J_{\rm fine}(q')-J_{\rm coarse}(q)
+=q_i\,D_{\rm KL}\!\left(\mathrm{Bern}(u)\Vert\mathrm{Bern}(r)\right)\ge0.
+$$
+
+Collapse removes exactly this charge. Equality holds precisely when $q_i=0$ or $u=r$. For identical child costs, $r=\lambda$ and this gives one term of the tree identity above. Repeated splits then add one charge per branch, weighted by the chance of reaching it.
+
+For Lean, represent the untouched destinations by `I`. Use `Option I` with `none` as the parent and `I ⊕ Bool` after the split. Cancel the untouched terms and apply [`Gibbs.gibbs_finite`](../lean/Equus/Gibbs.lean#L122-L142) to the two children. Check zero parent mass separately. This is the first stopping point.
+
+**Detailed balance needs a whole matrix.** As a follow-up, split the same destination in every row with the same fraction, then give both children copies of the resulting parent row. Splitting the stationary weights in the same proportions preserves detailed balance if the old chain had it. This is a special case of [Wolfer and Watanabe’s memoryless Markov embeddings, Lemmas 4.5 and 4.7](https://arxiv.org/pdf/2203.04575#page=24). [Green’s reversible-jump MCMC](https://doi.org/10.1093/biomet/82.4.711) concerns a separate balance condition on moves between models.
+
+Our [two blue states](#three-states-two-colours) deliberately have different outgoing rows. The stationary flow from $V$ to $R$ is $1/40$ and the reverse flow is zero. Merging the blues conserves mass but hides the 90% and 10% forecasts. This is where a learner can benefit from remembering its history. [Skipping visits in a trace](#two-ways-to-lose-sight-of-a-state) changes the question again.
+
 ## Change the goal and keep the world the same
 
 Replay exactly the same colour sequence. Let the learner **call red** or **wait**. A correct call earns one point, a wrong one loses $c$ points and waiting pays zero. Always reveal the next colour, even after waiting. Neither the choice nor the price changes the chain.

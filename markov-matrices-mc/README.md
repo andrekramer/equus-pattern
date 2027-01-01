@@ -14,4 +14,6 @@ There is a catch. In the proposed chain, today's colour alone gives a 50% chance
 
 In the proposed [three-state experiment](markov-sconstruction.md#three-states-two-colours), blue after red and blue after blue look identical. Should the learner give them separate hands? [Change the goal and keep the world the same](markov-sconstruction.md#change-the-goal-and-keep-the-world-the-same) to see whether it acts on that distinction, protects it for later or lets it go.
 
+[What survives a single split or collapse?](markov-sconstruction.md#what-survives-a-single-split-or-collapse) A proposed Lean 4 theorem asks which price to keep when two destinations become one. Adding their weights preserves mass. The [Chevron result](../r-connections/README.md#positive-assent-on-two-slots-is-a-boost-and-a-scale) suggests how to preserve free energy and measure the exact cost of choosing the wrong split.
+
 [Back to the R-Equus agent](../r-equus-agent/README.md)
