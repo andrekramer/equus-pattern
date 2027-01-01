@@ -1,6 +1,6 @@
 # Can smaller turns always recover Bayes?
 
-[Two-page paper](r-rule-bayes-extended.pdf) · [LaTeX](r-rule-bayes-extended.tex) · [Proofs and experiments](r-rule-bayes-extended-source.zip) · [AI contribution](research-summary-extended.md)
+[aiXiv:2701.00067](https://aixiv.online/abs/2701.00067) · [Two-page PDF](r-rule-bayes-extended.pdf) · [LaTeX](r-rule-bayes-extended.tex) · [Proofs and experiments](r-rule-bayes-extended-source.zip) · [AI contribution](research-summary-extended.md)
 
 Page two opens with Proust and asks which bit it pays to remember. The [additional Lean proofs](CheckHostTurn.lean) recover the neuron paper’s pair loss, apply the posterior test to both Monty Hall hosts and derive the two readings of the R-rule at zero expected turn.
 
