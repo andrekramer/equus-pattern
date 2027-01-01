@@ -149,7 +149,7 @@ The [posterior test](../papers/r-rule-bayes/README.md#page-1--which-probability-
 
 Yi Wang and colleagues tested how safety varied with the number of passes in [*Safe at One Loop, Risky at Another*](https://arxiv.org/abs/2610.10625) (2026, preprint). In [their tests on Ouro-2.6B](https://arxiv.org/html/2610.10625v2) (§5.2, Figure 3), jailbreak success peaked at depth three and fell at depth four. Testing only the last exit would have missed that peak. The study gives us a reason to check intermediate exits. It does not establish that repeated counting caused the failures.
 
-For Chevron we can ask how much evidence a hand has used **and** how much it has written back at each exit. A learner could divide the evidence correctly and still make a full write on every pass. The [proposed Lean checks](#proposed-lean-checks-at-every-loop-exit) treat these two effects separately.
+For Chevron we can ask how much evidence a hand has used **and** how much it has written back at each exit. A learner could divide the evidence correctly and still make a full write on every pass. The [Lean checks](#lean-checks-at-every-loop-exit) treat these two effects separately.
 
 ## Three questions about memory integrity
 
@@ -171,11 +171,13 @@ If the slot receives write weight $w$ each time, the [direct write][write] gives
 | Renormalise to $q_i$ | 0.50 | **14** | 0.4867 | 0.5123 |
 | Veto every write | 0 | Never | — | — |
 
-These are exact crossing times for the stated rule. The displayed values are rounded. **Keeping the total delays the change.** Any fixed positive write weight eventually takes this memory past half.
+[Lean checks the first crossing](../lean/CheckCumulativeWriteBound.lean#L25-L57) for either slot. The retained fraction falls below half between powers 692 and 693 of $999/1000$, or between powers 13 and 14 of $19/20$. The displayed values are rounded.
+
+**Keeping the total delays the change.** At any fixed positive rate and weight, enough repetitions of this input [eventually take the slot past half](../lean/Equus/CumulativeWriteBound.lean#L133-L146). A [veto on every write](../lean/Equus/CumulativeWriteBound.lean#L126-L131) preserves the original value indefinitely.
 
 ### A bound on cumulative admitted weight
 
-For one slot, let $w_t$ be the weight actually used at step $t$. Allow the input $v_t$ and weight to depend on the history. Take $w_t,\rho\in[0,1]$ and $D\ge0$. Suppose every input lies within distance $D$ of the original value $N_0$. For the update $N_{t+1}=(1-\rho w_t)N_t+\rho w_t v_t$, we propose to prove in Lean 4 that
+For one slot in a real normed vector space, let $w_t$ be the weight actually used at step $t$. Allow the input $v_t$ and weight to depend on the history. Take $w_t,\rho\in[0,1]$ and $D\ge0$. Suppose every input lies within distance $D$ of the original value $N_0$. For the update $N_{t+1}=(1-\rho w_t)N_t+\rho w_t v_t$, [the Lean proof](../lean/Equus/CumulativeWriteBound.lean#L33-L95) gives
 
 $$
 \lVert N_T-N_0\rVert
@@ -183,11 +185,15 @@ $$
 \le D\rho\sum_{t<T} w_t.
 $$
 
-Write $d_t=\lVert N_t-N_0\rVert$. The triangle inequality gives $d_{t+1}\le(1-\rho w_t)d_t+\rho w_tD$. Induction from $d_0=0$ gives the product bound. At step $t$ the factor in parentheses increases by $\rho w_t\prod_{j<t}(1-\rho w_j)\le\rho w_t$, giving the sum bound. The repeated input above attains the product bound with $D=1$.
+Write $d_t=\lVert N_t-N_0\rVert$. The triangle inequality gives $d_{t+1}\le(1-\rho w_t)d_t+\rho w_tD$. Induction from $d_0=0$ gives the product bound. At step $t$ the factor in parentheses increases by $\rho w_t\prod_{j<t}(1-\rho w_j)\le\rho w_t$, giving the sum bound. The product bound is [sharp](../lean/Equus/CumulativeWriteBound.lean#L52-L75). Repeating any one input at distance $D$ attains it for every allowed sequence of weights.
 
-In the example, limiting the total weight written to the slot to $\sum_{t<T}w_t<5$ guarantees $N_T<0.5$. This is a conservative limit. The product gives the exact crossing.
+In the example, [keeping the slot's total weight below five](../lean/CheckCumulativeWriteBound.lean#L59-L67) guarantees $N_k<1/2$ at every exit $k\le T$. This is a conservative limit. The product gives the exact crossing.
 
-For admitted writes, $w_t\le Z_t$, so we can also bound the movement of each slot using the total admitted across all slots. Renormalising loses this guarantee. After 14 presentations the gate has admitted just $14\times0.02=0.28$ in total, yet the renormalised rule has written $14\times0.5=7$ to each slot. The bound covers direct writes to a fixed slot. Replacing the slot or changing how it is retrieved requires a separate check.
+**Which weight should we count?** For direct writes, $w_t=p_{ti}r_{ti}\le Z_t$. The [total admitted across all slots](../lean/Equus/CumulativeWriteBound.lean#L109-L124) therefore bounds the movement of any one slot, even on histories that include a complete veto.
+
+After 14 presentations the gate has admitted $14\times0.02=0.28$ in total. With direct writes each slot can have moved by at most $0.1\times0.28=0.028$. [Renormalising breaks that guarantee](../lean/CheckCumulativeWriteBound.lean#L69-L82). Each slot has received $14\times0.5=7$ and moved past half. The sum bound still holds with the weight actually used.
+
+The proof covers direct writes to a fixed slot. Replacing the slot or changing how it is retrieved requires a separate check.
 
 ## What counts as a reset?
 
@@ -226,22 +232,24 @@ The difference determines $s$, then $p_-$ determines $x$. This works even from e
 * For strictly positive assents, `conditional_optimal` applies the [Gibbs theorem](../lean/Equus/Gibbs.lean#L169-L183). The conditional vote uniquely minimises the one-step cost with $c_i=-\log r_i$.
 * [`CheckChevronAssent.lean`](../lean/CheckChevronAssent.lean) checks both examples exactly. The same vote can admit $8/25$ or $4/25$ in total. Even the same complete route can give different weights for provisional memory, $17/125$ or $289/625$.
 
+[`CumulativeWriteBound.lean`](../lean/Equus/CumulativeWriteBound.lean) proves the [product and sum bounds](#a-bound-on-cumulative-admitted-weight), equality for repeated inputs and the guarantee at every exit. [`CheckCumulativeWriteBound.lean`](../lean/CheckCumulativeWriteBound.lean) derives both slot weights from the same gate, verifies [693 versus 14](#how-many-writes-move-the-memory-past-half) with exact rational powers and checks the failure of the admitted-mass bound under renormalisation.
+
 After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
 
 ~~~sh
 cd lean
-lake build Equus.ChevronAssent
+lake build Equus.CumulativeWriteBound
 lake env lean CheckChevronAssent.lean
+lake env lean CheckCumulativeWriteBound.lean
 ~~~
 
 ## Proposed Lean 4 proofs
 
-1. **`CumulativeWriteBound`.** Prove the [product and sum bounds](#a-bound-on-cumulative-admitted-weight) for a finite sequence of writes. Check the two crossings using exact rational powers at 692 and 693 writes, and at 13 and 14.
-2. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
-3. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
-4. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+1. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
+2. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
+3. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
 
-### Proposed Lean checks at every loop exit
+## Lean checks at every loop exit
 
 **Count one observation once.** Give pass $j$ a nonnegative fraction $f_j$ of the same log likelihood ratio $\ell$. Use [`boost_add`](../lean/Equus/ExtendedGeometry.lean#L253-L255) and [`prob_tempered`](../lean/Equus/ExtendedGeometry.lean#L322-L325) to prove that after $k$ passes the odds have acquired the factor $\exp(\ell\sum_{j<k}f_j)$. For an interior prior and $\ell\ne0$, the exact posterior agrees with a single observation if and only if the fractions sum to one. A running total at most one rules out overcounting even if Norm stops early.
 
@@ -257,7 +265,7 @@ $$
 
 For comparison with the exact update for just $k/n$ of the flash, drop the first term in brackets. At $k=n$ we recover the [proved quadratic cost bound](../lean/Equus/UniformBayesianCost.lean#L78-L96).
 
-**Protect a slot at every exit.** Under the [direct write assumptions](#a-bound-on-cumulative-admitted-weight), cap the sum of actual per-pass write weights at $B$. Prove $\lVert N_k-N_0\rVert\le D\rho B$ for every allowed exit, including one chosen from the intermediate states. A cap on the evidence fractions alone gives no such write guarantee.
+**Protect a slot at every exit (proved).** Under the [direct write assumptions](#a-bound-on-cumulative-admitted-weight), cap the sum of actual per-pass write weights at $B$. [`budget_at_exit`](../lean/Equus/CumulativeWriteBound.lean#L97-L107) gives $\lVert N_k-N_0\rVert\le D\rho B$ for every allowed exit, including one chosen from the intermediate states. A cap on the evidence fractions alone gives no such write guarantee.
 
 **Check a reset through later passes.** Start two copies with different histories. If the reset leaves both copies in the same state, prove by induction that the same inputs and deterministic rules keep their states, readouts and stopping decisions identical. Test the failure case where a retained key or counter can still carry the old distinction.
 

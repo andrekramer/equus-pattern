@@ -31,6 +31,7 @@ import Equus.BayesianConvergence
 import Equus.ExtendedGeometry
 import Equus.CliffordBoost
 import Equus.ChevronAssent
+import Equus.CumulativeWriteBound
 import Equus.BoostControl
 import Equus.BayesianCost
 import Equus.PosteriorFeasibility
