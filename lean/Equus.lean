@@ -30,6 +30,7 @@ import Equus.BayesianEvidence
 import Equus.BayesianConvergence
 import Equus.ExtendedGeometry
 import Equus.CliffordBoost
+import Equus.ChevronAssent
 import Equus.BoostControl
 import Equus.BayesianCost
 import Equus.PosteriorFeasibility

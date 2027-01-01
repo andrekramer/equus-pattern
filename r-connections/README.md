@@ -15,7 +15,7 @@ Take the [80/20 urn and the flash](../four-equations/gibbs.md#the-flash-as-a-con
 | First | 80%, 20% | 20%, 80% | 16%, 16% | 32% | 50%, 50% |
 | Second | 80%, 20% | 10%, 40% | 8%, 8% | 16% | 50%, 50% |
 
-Both observers should give the same odds. In Chevron Attention the two colours stand for two memory slots. The first case gives each slot **twice the write weight** of the second. No rule given just the final 50/50 split can reproduce both writes. What if we [look at the same flash several times](#can-an-ai-think-twice-without-counting-the-evidence-twice)?
+Both observers should give the same odds. In the [Lean checks](#what-lean-4-verifies) the two colours stand for two memory slots. The first case gives each slot **twice the write weight** of the second. No rule given just the final 50/50 split can reproduce both writes. What if we [look at the same flash several times](#can-an-ai-think-twice-without-counting-the-evidence-twice)?
 
 ### Where Chevron keeps the difference
 
@@ -104,6 +104,12 @@ W(a,b)=\frac12
 \end{pmatrix}}_{B(\eta)},\qquad
 \eta=\tfrac12\log(a/b).
 $$
+
+**Lean 4 verifies the factorisation on the whole record**, including an empty slot or an empty record. [`assent_factor`](../lean/Equus/ChevronAssent.lean#L48-L53) gives equality of both weights. [`assent_coordinates` and `assent_matrix_factor`](../lean/Equus/ChevronAssent.lean#L97-L116) give the same result in the total and balance coordinates above.
+
+To see why the scale is fixed, write $d$ for the common multiplier. The two slots require $d e^\eta=a$ and $d e^{-\eta}=b$. Multiplying gives $d^2=ab$. Dividing gives $e^{2\eta}=a/b$. If **both slots start positive**, their weights before and after one application [determine both parameters uniquely](../lean/Equus/ChevronAssent.lean#L55-L63). With only one occupied slot we see just one of the two products.
+
+This also tells us where a soft update ends. If both slots start positive, [a finite boost and a positive scale exist exactly when both assents are positive](../lean/Equus/ChevronAssent.lean#L64-L77). A gate that rules out one of those slots needs an explicit mask.
 
 The [Clifford boost](../lean/Equus/CliffordBoost.lean#L83-L90) takes care of the odds and preserves $\mu$. The common factor multiplies $\mu$ by $\sqrt{ab}$. **That factor need not equal the admitted total** $ax+by$. In the first example it is $0.40$ while $Z=0.32$. The second sensor halves the factor and leaves the boost unchanged.
 
@@ -212,15 +218,28 @@ $$
 
 The difference determines $s$, then $p_-$ determines $x$. This works even from empty. A reset that makes both trials independent of the old record must therefore be constant on the cone. The only linear such reset is zero. Reseeding is affine. For a larger agent we would also have to test its counters, keys and any other retained state.
 
+## What Lean 4 verifies
+
+[`ChevronAssent.lean`](../lean/Equus/ChevronAssent.lean) proves the [two-slot factorisation](#positive-assent-on-two-slots-is-a-boost-and-a-scale), its [Bayesian readout, length and Clifford form](../lean/Equus/ChevronAssent.lean#L79-L94) and the connection to [finite routing](../lean/Equus/ChevronAssent.lean#L123-L201).
+
+* For any finite retrieval distribution and assents in $[0,1]$, the slots together with null form a probability distribution. At $Z=0$ all slot weights vanish. At $Z>0$ the pair $(Z,q)$ recovers the entire route.
+* For strictly positive assents, `conditional_optimal` applies the [Gibbs theorem](../lean/Equus/Gibbs.lean#L169-L183). The conditional vote uniquely minimises the one-step cost with $c_i=-\log r_i$.
+* [`CheckChevronAssent.lean`](../lean/CheckChevronAssent.lean) checks both examples exactly. The same vote can admit $8/25$ or $4/25$ in total. Even the same complete route can give different weights for provisional memory, $17/125$ or $289/625$.
+
+After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
+
+~~~sh
+cd lean
+lake build Equus.ChevronAssent
+lake env lean CheckChevronAssent.lean
+~~~
+
 ## Proposed Lean 4 proofs
 
-These are the **new targets**, in the order we would tackle them.
-
-1. **`ChevronAssent`.** For finitely many slots prove the null and admission weights sum to one, reconstruct them from $(Z,q)$ when $Z>0$, and check both counterexamples above with rational inputs. Prove the two-slot factorisation on the full record, reusing [scale](../lean/Equus/ExtendedGeometry.lean#L174-L188) and boost.
-2. **`CumulativeWriteBound`.** Prove the [product and sum bounds](#a-bound-on-cumulative-admitted-weight) for a finite sequence of writes. Check the two crossings using exact rational powers at 692 and 693 writes, and at 13 and 14.
-3. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
-4. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
-5. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+1. **`CumulativeWriteBound`.** Prove the [product and sum bounds](#a-bound-on-cumulative-admitted-weight) for a finite sequence of writes. Check the two crossings using exact rational powers at 692 and 693 writes, and at 13 and 14.
+2. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
+3. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
+4. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
 
 ### Proposed Lean checks at every loop exit
 
