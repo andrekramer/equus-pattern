@@ -1,0 +1,200 @@
+# What does attention lose when it normalises?
+
+**It can forget how much weight the gate admitted.** Two memories may share the vote equally whether the gate admitted almost everything or almost nothing. Would we want to write back to them just as strongly in both cases?
+
+[Chevron Attention][soft] already keeps the missing quantity. Which operations [need the total](#does-one-extra-number-suffice)? Can we [prove what survives a reset](#what-counts-as-a-reset)? Can an agent [use that information to protect a memory](#the-first-experiment) until it is needed again?
+
+**Could the three tribes of AI meet in a single Chevron gate?** A connectionist asks how the network learns to recognise a match. A Bayesian asks how much that match should change the odds. A logician asks which possibilities are inconsistent with the rules of the task. The R-rule gives us a way to approximate the Bayesian update when the evidence fits the dial. Could an agent also learn to distinguish a poor match from a contradiction?
+
+## The same answer twice
+
+Take the [80/20 urn and the flash](../four-equations/gibbs.md#the-flash-as-a-control-problem). A sensor flashes four times as often on blue as on red. Replace it with one that flashes half as often on **both** colours. We see a flash. Which colour was drawn?
+
+| Sensor | Prior | Flash given red, blue | Admitted weights | Chance of a flash | Posterior given a flash |
+|---|---|---|---|---:|---|
+| First | 80%, 20% | 20%, 80% | 16%, 16% | 32% | 50%, 50% |
+| Second | 80%, 20% | 10%, 40% | 8%, 8% | 16% | 50%, 50% |
+
+Both observers should give the same odds. In Chevron Attention the two colours stand for two memory slots. The first case gives each slot **twice the write weight** of the second. No rule given just the final 50/50 split can reproduce both writes.
+
+### Where Chevron keeps the difference
+
+[Phase 7][soft] uses softmax to retrieve a distribution $\alpha$ over slots. A separate gate compares the current input with each stored template and gives it an assent $r_i\in[0,1]$. The weights sent to the answer are
+
+$$
+w_i=\alpha_i r_i,\qquad Z=\sum_i w_i,\qquad w_\bot=1-Z.
+$$
+
+The null channel $\bot$ receives whatever was refused. **The normalisation in question is a second one**, dividing the admitted weights by $Z$ and keeping only $q_i=w_i/Z$. For $Z>0$, keeping $(Z,q)$ recovers the entire route, including null. At $Z=0$ everything goes to null and there is no conditional vote.
+
+If we draw slot $I$ with law $\alpha$ and admit it with probability $r_I$, then $Z$ is the probability of admission and $q$ is the posterior over slots given admission. This gives the gate an exact Bayesian interpretation under that sampling model. Whether its learned sigmoid predicts a real-world event accurately is a separate empirical question.
+
+For a [direct template write][write] towards input $v$ at rate $\rho$,
+
+$$
+\Delta N_i=\rho\,Zq_i(v-N_i).
+$$
+
+Holding the old template and the input fixed makes the difference in the table visible. A refused write leaves the template alone. Erasing a template would be a different operation.
+
+### Does one extra number suffice?
+
+For the weighted read and the direct write, yes. To decide whether to start a new memory, [Phase 8][novelty] asks how well the best of the likely candidates matches. Let $T$ contain the top $k$ active slots by retrieval weight. The weight eligible for provisional memory is
+
+$$
+(1-Z)\left(1-\max_{i\in T} r_i\right).
+$$
+
+Take both slots as candidates. The first row above gives $0.68(1-0.80)=0.136$. Retrieving them equally and giving each assent $0.32$ produces **the very same weights** $(0.16,0.16)$, yet gives $0.68(1-0.32)=0.4624$. We cannot recover the separate contributions of retrieval and assent from $(Z,q)$ alone.
+
+This matters for [what deserves a hand](../markov-matrices-mc/what-deserves-a-hand.md). The agent can have enough information to use its present memories and still lack what it needs to decide whether to make another one.
+
+## What would it cost to throw the total away?
+
+For positive assents put $c_i=-\log r_i$. The [Gibbs identity](../lean/Equus/Gibbs.lean#L144-L181) gives, for any candidate distribution $\pi$ supported on the retrieved slots,
+
+$$
+\mathbb E_\pi c+D_{\rm KL}(\pi\Vert\alpha)
+=-\log Z+D_{\rm KL}(\pi\Vert q).
+$$
+
+Halving all the assents leaves the optimum $q$ alone and raises the minimum cost by $\log 2$ nats. A hard zero needs an explicit exclusion from the allowed support. A finite real cost cannot forbid an outcome of positive prior weight.
+
+Now compare **whole routes**, writing $\Pi(Z,q)=(Zq_1,\ldots,Zq_k,1-Z)$. With positive slot probabilities and $0<Z,\hat Z<1$, the proposed Lean identity is
+
+$$
+D_{\rm KL}\bigl(\Pi(\hat Z,\hat q)\Vert\Pi(Z,q)\bigr)
+=D_{\rm KL}\bigl({\rm Bern}(\hat Z)\Vert{\rm Bern}(Z)\bigr)
++\hat Z D_{\rm KL}(\hat q\Vert q).
+$$
+
+For an approximate route $(\hat Z,\hat q)$, the first term charges for how often we use a memory. The second charges for which memory we use, weighted by how often we use one.
+
+* **Always use a memory.** Putting all the mass on the slots in the right proportions gives $\Pi(1,q)$. Its KL to the original route is $-\log Z$, directly from the sum. That is 1.1394 nats for the first sensor and 1.8326 for the second. Merely answering the conditional colour question incurs no such penalty.
+* **Keep the right total and approximate the split.** For two positive retrieval weights and positive assents $a,b$, write $\ell=\log(a/b)$. If all the targets for $n\ge1$ matched R-rule turns fit on the dial, the [uniform bound](../lean/Equus/UniformBayesianCost.lean#L78-L92) would give
+
+$$
+D_{\rm KL}\bigl(\Pi(Z,\hat q)\Vert\Pi(Z,q)\bigr)
+=Z D_{\rm KL}(\hat q\Vert q)
+\le Z\,\frac{(\lvert\ell\rvert/2)^4}{2(2n-1)^2}.
+$$
+
+The [posterior test](../lean/Equus/PosteriorFeasibility.lean#L307-L316) says when every subdivision fits. Both sensors pass because $\ell=-\log 4$ and the posterior $1/2$ exceeds [the threshold $(\log 2)^2$](../papers/r-rule-bayes/README.md#page-1--which-probability-must-reach-4805). We still have to supply $Z$ exactly. This bounds the cost in routing probabilities. To price a mistake in **later decisions** we need the actions and consequences of those writes.
+
+## Positive assent on two slots is a boost and a scale
+
+Let $x,y\ge0$ be the two weights before assent. In the coordinates of [the extended hand](../r-equus-agent/extended-geometry.md),
+
+$$
+s=x+y,\qquad z=x-y,\qquad s\ge\lvert z\rvert,\qquad
+p=\frac{s+z}{2s},\qquad \mu=\sqrt{s^2-z^2}=2s\sqrt{p(1-p)}.
+$$
+
+The probability formula needs $s>0$. An empty hand displays half by convention. For a retrieval over two slots we start with $s=1$ and finish with $s'=Z$.
+
+Multiplying $(x,y)$ by $(a,b)$ component by component acts on the column $(s,z)$ by a single matrix. For $a,b>0$ it factors as
+
+$$
+W(a,b)=\frac12
+\begin{pmatrix}a+b&a-b\\a-b&a+b\end{pmatrix}
+=\sqrt{ab}\,
+\underbrace{\begin{pmatrix}
+\cosh\eta&\sinh\eta\\
+\sinh\eta&\cosh\eta
+\end{pmatrix}}_{B(\eta)},\qquad
+\eta=\tfrac12\log(a/b).
+$$
+
+The [Clifford boost](../lean/Equus/CliffordBoost.lean#L83-L90) takes care of the odds and preserves $\mu$. The common factor multiplies $\mu$ by $\sqrt{ab}$. **That factor need not equal the admitted total** $ax+by$. In the first example it is $0.40$ while $Z=0.32$. The second sensor halves the factor and leaves the boost unchanged.
+
+Lean's [`Support.boost`](../lean/Equus/ExtendedGeometry.lean#L243-L270) takes the full log ratio $\ell=2\eta$. Its [readout is Bayes](../lean/Equus/ExtendedGeometry.lean#L306-L320). When the two likelihoods are proportional to the two backward weights for the remaining steps in the [Four Equations](../four-equations/finite-horizon.md), [`policy_eq_doob`](../lean/Equus/BoostControl.lean#L33-L56) identifies that readout with the optimal transition. A learned gate would have to supply that ratio to make the same claim.
+
+## What counts as a reset?
+
+The [original Chevron experiment][regimes] asked a network for the sign of the evidence accumulated after the last veto in a sequence of 40 tokens. Free scored 77.8%, Complex 99.1% and Structured 100%. What can we say about the memories behind the answers?
+
+The [Complex cell][cells] adds an input after rotating the state, $h'=R(u)h+b(u)$. Give two different states the same remaining inputs. The additions cancel in the difference, so its Euclidean length stays fixed. No common suffix can erase every trace of the earlier state **inside that cell**. Its output can still ignore the difference. The Structured cell gates one channel with a sigmoid. The scores alone establish neither exact erasure nor the cause of the errors.
+
+For a binary hand we can specify the intervention directly.
+
+| Operation | New $(s,z)$ | What remains |
+|---|---|---|
+| Discount by $0<d<1$ | $(ds,dz)$ | Same odds, less support for the next count |
+| Soften by $0\le\lambda\le1$ | $(s,(1-\lambda)z)$ | Same total, weaker lean, $\mu$ cannot decrease |
+| Reopen $P_{1/2}$ | $(s,0)$ | Half with all the old support |
+| Force $P_1$ or $P_0$ | $(s,\pm s)$ | Certainty for a nonempty record, with all the old support |
+| Mask the second slot | $(x,x)$ | Only the original first weight survives |
+| Clear $D(0)$ | $(0,0)$ | Empty record |
+| Reseed | $(s_0,0)$ for fixed $s_0>0$ | A fresh balanced record |
+
+**Can the next observation reveal what survived?** Reopen records of total 2 and 200. Both display half. Count one red and they give $2/3$ and $101/201$. Applying the same boosts and positive discounts to both can never separate their probability readouts.
+
+In fact, two trials on separate copies recover the entire record. Count one red in the first, one blue in the second, and read the red probabilities
+
+$$
+p_+=\frac{x+1}{s+1},\qquad p_-=\frac{x}{s+1},\qquad
+p_+-p_-=\frac1{s+1}.
+$$
+
+The difference determines $s$, then $p_-$ determines $x$. This works even from empty. A reset that makes both trials independent of the old record must therefore be constant on the cone. The only linear such reset is zero. Reseeding is affine. For a larger agent we would also have to test its counters, keys and any other retained state.
+
+## Proposed Lean 4 proofs
+
+The links above point to existing results. These are the **new targets**, in the order we would tackle them.
+
+1. **`ChevronAssent`.** For finitely many slots prove the null and admission weights sum to one, reconstruct them from $(Z,q)$ when $Z>0$, and check both counterexamples above with rational inputs. Prove the two-slot factorisation on the full record, reusing [scale](../lean/Equus/ExtendedGeometry.lean#L174-L188) and boost.
+2. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
+3. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
+4. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+
+## The first experiment
+
+In the [Phase 8 confirmation][confirmation], waiting for repeated evidence before allocating a new slot raised accuracy on new categories similar to old ones from 63.3% to 96.7% across 20 paired seeds. Old-category accuracy went from 100% to 99.1%. The same procedure [fell short for the joint controller][joint]. The [assent comparison][ablation] replaced $w$ with $\alpha$ on retained writes. That can change both the split and the total. **What happens if we remove only the total?**
+
+1. Replay the same stream with fixed retrieval keys and recorded assents. Start from identical templates. Disable [new allocations][allocation]. As a check, halve all the assents on a copy of the first observation. The split must stay fixed and the direct write must halve, as in the two sensors.
+2. Compare direct writes with $Z_t q_t$, forced writes with $q_t$, and writes with $\bar Z q_t$ using the mean admitted mass of the replay. This offline control matches the total write budget while removing the timing. Start with positive assents. Test all-null events separately as skipped writes.
+3. Freeze the templates and test old and new examples on the same held-out queries, allowing template matches to be recomputed. Record cross-category write mass and changes in accuracy. Then restore live gates and allocation for a second pass, counting false splits and missed new categories. Keep storage and opportunities to intervene equal, including the gate's own memory.
+4. For the smallest finite case, enumerate short histories and price **write or hold** under the same continuation. The [nested records theorem](../lean/Equus/NestedRecords.lean#L140-L162) compares the best choice given $q$ with the best given $(Z,q)$. Keeping $Z$ saves something exactly when, at the same split, writing is strictly cheaper for one possible total and holding for another. Report paired differences and uncertainty on fresh seeds for longer streams.
+
+**Stopping point.** If matching the average write budget removes the advantage, the replay gives us no evidence that knowing *when* to write less helps. If the advantage survives, repeat with the totals shuffled across time. Only the replay with live gates can then tell us whether the benefit survives when each write changes the next retrieval.
+
+## Inertial variation, selection and retention (VSR)
+
+[Norm](../r-equus-agent/assessment.md) decides when a probability hand should move. At a particular [second blue cue](../r-equus-agent/feedback-price.md), seeing the previous report was worth zero for the immediate decision and 0.5123 nats through tick 12. The learned rules saved 0.5031. That price depends on the available actions, the histories reaching them and the continuation. It cannot be assigned to every erased record.
+
+The [four-way experiment](../r-equus-agent/four-way.md#all-histories-count) already tested momentum and resistance in a single hand. Adding a pass/miss balance to a run counter raised 60-tick preservation of a successful half from 15.21% to 39.65%. Mean recovery time after a change rose from 1.18 to 2.60 decisions. Momentum with balance gave 40.48% and 2.63 decisions. Replacing the balance with a clock gave the run counter 26.13% preservation.
+
+For a follow-on with several hands, keep the current admission $Z_t$, stored support $s_t$ and a slow balance $m_t$ of success at the job separate. Give Action a fast signed response $v_{t+1}=\gamma v_t+u_t$ to surprise, with $0\le\gamma<1$. Let Norm learn a threshold $\tau(m_t)$.
+
+* **Variation.** When $\lvert v_t\rvert>\tau(m_t)$, try a fresh low-support hand alongside the incumbent or reopen it. Record which intervention took place.
+* **Selection.** Judge both by later performance on the same task. Compare the exact boost with feasible R-rule turns. Test [inheriting a search direction](../four-equations/inertial-vsr.md) separately from accumulating evidence.
+* **Retention.** Protect an idle response and test its return after [blue, red and even odds](../four-equations/competition.md). Freeze or erase the stored response before blue returns to separate recall from relearning.
+
+For **`MomentumBounds`**, prove decay $v_t=\gamma^t v_0$ without input. From $v_0=0$ and $\lvert u_t\rvert\le U$, the [discounted clock](../lean/Equus/ExtendedGeometry.lean#L215-L230) suggests the same geometric sum,
+
+$$
+\lvert v_t\rvert\le U\frac{1-\gamma^t}{1-\gamma}\le\frac{U}{1-\gamma}.
+$$
+
+A threshold always at least this high prevents a false trigger and also blocks any lasting change within the same bound. Compare delays and false alarms with raw age, the discounted clock and a cumulative sum change detector with a Beta–Bernoulli estimate. Discounting and rotation recall heat decay and harmonic motion. A leaky accumulator alone lacks the restoring feedback needed to speak of critical damping.
+
+## Further proof questions
+
+* **`RotationCannotVeto`.** Prove the common-input result for the affine Complex cell. Separately, for $\sin\theta\ne0$ exhibit a valid support vector whose ordinary rotation leaves the cone. The R-rule uses a different plane. It turns a hand in amplitude coordinates with a state-dependent gain.
+* **`BayesToLogicLimit`.** From $s>\lvert z\rvert$ show $p(B(\eta)X)$ tends to 1 or 0 as $\eta$ tends to positive or negative infinity. For a finite stochastic walk with an allowed terminal set $A$, show $(P^m\mathbf 1_A)(x)>0$ exactly when a positive-probability path of length $m$ reaches $A$ from $x$. This is the sense in which a hard mask performs logical elimination. Conditioning requires positive surviving weight.
+* **`TwoCellComposition`.** Prove that fixed edits on disjoint cells commute, and that KL adds for product laws. Two block-diagonal maps can still fail to commute if they act on the same block. Even with separate writes, changing the second retrieval score in a shared softmax can change the first slot's weight.
+* **`schur_one_hidden_stochastic` and `row_kl_chain_rule`.** In the [one-hidden-state trace](../markov-matrices-mc/markov-sconstruction.md#two-ways-to-lose-sight-of-a-state), take two visible states with block $A$, entry column $b$, hidden self-loop $0\le c<1$ and exit row $d$ summing to $1-c$. Prove the return matrix $A+bd/(1-c)$ is stochastic. The mean number of hidden visits after entry is $1/(1-c)$. At $c=1$ there is no return. Extend the slot/null KL split to a binary tree, weighting each split by the candidate probability of reaching it.
+
+An exact trace already gives the next visible visit a Markov law. Many hidden chains share it. To ask whether a learner can discover a useful distinction, [keep every tick and give two states the same colour](../markov-matrices-mc/markov-sconstruction.md#how-a-state-could-earn-a-hand). That gives an earlier observation a chance to change what we should do next.
+
+[Chevron Nets in Three Regimes](https://andrekramermsc.substack.com/p/chevron-nets-in-three-regimes) · [Four Equations](../four-equations/README.md) · [R-Equus agent](../r-equus-agent/README.md) · [Markov experiments](../markov-matrices-mc/README.md)
+
+[soft]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase7_soft_chevron/experiment.py#L235-L255
+[write]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase7_soft_chevron/continual_memory.py#L107-L119
+[novelty]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase8_consolidation/provisional_memory.py#L104-L122
+[regimes]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/regimes/README.md
+[cells]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/regimes/regimes.py#L87-L138
+[confirmation]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase8_consolidation/confirmation-results.md#L14-L40
+[joint]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase8_consolidation/confirmation-results.md#L67-L80
+[ablation]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase8_consolidation/confirmation-results.md#L82-L96
+[allocation]: https://github.com/andrekramer/chevron-networks/blob/4cb2ac503f0bcb1361cdc36ba0e02553cb441d24/chevron-attention/phase8_consolidation/experiment.py#L298-L337
