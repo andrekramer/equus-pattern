@@ -15,7 +15,7 @@ Take the [80/20 urn and the flash](../four-equations/gibbs.md#the-flash-as-a-con
 | First | 80%, 20% | 20%, 80% | 16%, 16% | 32% | 50%, 50% |
 | Second | 80%, 20% | 10%, 40% | 8%, 8% | 16% | 50%, 50% |
 
-Both observers should give the same odds. In Chevron Attention the two colours stand for two memory slots. The first case gives each slot **twice the write weight** of the second. No rule given just the final 50/50 split can reproduce both writes.
+Both observers should give the same odds. In Chevron Attention the two colours stand for two memory slots. The first case gives each slot **twice the write weight** of the second. No rule given just the final 50/50 split can reproduce both writes. What if we [look at the same flash several times](#can-an-ai-think-twice-without-counting-the-evidence-twice)?
 
 ### Where Chevron keeps the difference
 
@@ -109,6 +109,42 @@ The [Clifford boost](../lean/Equus/CliffordBoost.lean#L83-L90) takes care of the
 
 Lean's [`Support.boost`](../lean/Equus/ExtendedGeometry.lean#L243-L270) takes the full log ratio $\ell=2\eta$. Its [readout is Bayes](../lean/Equus/ExtendedGeometry.lean#L306-L320). When the two likelihoods are proportional to the two backward weights for the remaining steps in the [Four Equations](../four-equations/finite-horizon.md), [`policy_eq_doob`](../lean/Equus/BoostControl.lean#L33-L56) identifies that readout with the optimal transition. A learned gate would have to supply that ratio to make the same claim.
 
+## Can an AI think twice without counting the evidence twice?
+
+A looped transformer can run the same block of layers several times, passing the result of one pass into the next before producing a token. [Huginn](https://arxiv.org/abs/2502.05171), [Ouro](https://arxiv.org/abs/2510.25741) and [Nanbeige](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) are examples. A second pass can uncover a consequence the first pass missed. Does that give the original observation a second vote?
+
+We could test this in a two-channel Chevron. Run the same cell again, let attention retrieve the same memory and let Norm decide when to stop turning the hand. Whether to write back to the memory on each pass is a separate choice. A transformer can refine its working state without making a persistent memory write.
+
+### One flash, several passes
+
+Return to the [80/20 urn](#the-same-answer-twice). We see **one flash**. Red starts at odds of four to one. The flash multiplies those odds by $1/4$, so the answer is half. Give the learner $n$ passes over that observation.
+
+| Passes | Count the same flash again | One flash, exact Bayes | One flash, matched R-rule |
+|---:|---:|---:|---:|
+| 1 | 50.00% | 50.00% | 54.44% |
+| 2 | 20.00% | 50.00% | 52.13% |
+| 4 | 1.54% | 50.00% | 51.02% |
+| 8 | 0.0061% | 50.00% | 50.50% |
+
+Each row starts again at 80% red and reports the final probability of red. In the first calculation the odds become $4(1/4)^n$. Those odds would be justified by $n$ separate flashes, conditionally independent given the colour. In the second, each pass multiplies the odds by $(1/4)^{1/n}$. Their product always gives the likelihood ratio of one flash.
+
+For the last column start at $\theta_0=\arccos\sqrt{0.8}$ with $\ell=-\log 4$. The [matched R-rule](../lean/Equus/BayesianConvergence.lean#L74-L84) recomputes its target at every turn using the full signal $\ell$. The step size $1/n$ divides the work. When the targets fit, [each turn](../lean/Equus/BayesianConvergence.lean#L114-L120) gives
+
+$$
+\theta_{j+1}=\theta_j-\frac{\ell}{4n}\sin(2\theta_j),\qquad
+\hat p_j=\cos^2\theta_j.
+$$
+
+The [posterior test](../papers/r-rule-bayes/README.md#page-1--which-probability-must-reach-4805) holds here. More turns let the hand approach the answer for one flash. These are calculations on the urn. Whether a trained transformer counts the same evidence twice is an open experimental question.
+
+### When can the learner stop?
+
+**Stop the R-rule after two turns.** If the learner planned four, it gives red 67.30%. If it planned two, it gives 52.13%. Halfway through four turns, the exact Bayesian comparison is $2/3$ red. The hand is close to the right answer for half the evidence, but still a long way from the answer for the whole flash.
+
+Yi Wang and colleagues tested how safety varied with the number of passes in [*Safe at One Loop, Risky at Another*](https://arxiv.org/abs/2610.10625) (2026, preprint). In [their tests on Ouro-2.6B](https://arxiv.org/html/2610.10625v2) (§5.2, Figure 3), jailbreak success peaked at depth three and fell at depth four. Testing only the last exit would have missed that peak. The study gives us a reason to check intermediate exits. It does not establish that repeated counting caused the failures.
+
+For Chevron we can ask how much evidence a hand has used **and** how much it has written back at each exit. A learner could divide the evidence correctly and still make a full write on every pass. The [proposed Lean checks](#proposed-lean-checks-at-every-loop-exit) treat these two effects separately.
+
 ## Three questions about memory integrity
 
 A small part of the AI safety question can be stated precisely for a single memory slot.
@@ -185,6 +221,26 @@ These are the **new targets**, in the order we would tackle them.
 3. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
 4. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
 5. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+
+### Proposed Lean checks at every loop exit
+
+**Count one observation once.** Give pass $j$ a nonnegative fraction $f_j$ of the same log likelihood ratio $\ell$. Use [`boost_add`](../lean/Equus/ExtendedGeometry.lean#L253-L255) and [`prob_tempered`](../lean/Equus/ExtendedGeometry.lean#L322-L325) to prove that after $k$ passes the odds have acquired the factor $\exp(\ell\sum_{j<k}f_j)$. For an interior prior and $\ell\ne0$, the exact posterior agrees with a single observation if and only if the fractions sum to one. A running total at most one rules out overcounting even if Norm stops early.
+
+**Price an early exit.** For an interior prior, $n\ge1$ planned equal turns and $k\le n$ feasible turns taken, let $p^\star$ be the full posterior and $h=\lvert\ell\rvert/2$. In [half log odds](../lean/Equus/PosteriorFeasibility.lean#L34-L38) the unused fraction contributes $(1-k/n)h$. Add this to the existing [error after $k$ turns](../lean/Equus/PosteriorFeasibility.lean#L186-L192) and apply the [KL inequality](../lean/Equus/UniformBayesianCost.lean#L59-L63) to prove the following bound on the Bernoulli forecasts.
+
+$$
+D_{\rm KL}(\hat p_k\Vert p^\star)
+\le \frac12\left[
+\left(1-\frac{k}{n}\right)h
++\frac{k}{n}\frac{h^2}{2n-1}
+\right]^2.
+$$
+
+For comparison with the exact update for just $k/n$ of the flash, drop the first term in brackets. At $k=n$ we recover the [proved quadratic cost bound](../lean/Equus/UniformBayesianCost.lean#L78-L96).
+
+**Protect a slot at every exit.** Under the [direct write assumptions](#a-bound-on-cumulative-admitted-weight), cap the sum of actual per-pass write weights at $B$. Prove $\lVert N_k-N_0\rVert\le D\rho B$ for every allowed exit, including one chosen from the intermediate states. A cap on the evidence fractions alone gives no such write guarantee.
+
+**Check a reset through later passes.** Start two copies with different histories. If the reset leaves both copies in the same state, prove by induction that the same inputs and deterministic rules keep their states, readouts and stopping decisions identical. Test the failure case where a retained key or counter can still carry the old distinction.
 
 ## The first experiment
 
