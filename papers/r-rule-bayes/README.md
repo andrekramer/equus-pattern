@@ -13,6 +13,43 @@ Page two opens with Proust and asks which bit it pays to remember. The [addition
 3. [The finite-horizon equivalence](../../four-equations/finite-horizon.md) shows why steering one step at a time can achieve the same minimum cost as choosing a distribution over whole paths.
 4. [The Lean proofs](../../lean/Equus/FourEquations.lean) let you check the equivalence in `four_way`, see when the optimal path law is the Bayesian posterior in `bayes_optimal`, and trace the cost of each decision in `excess`.
 
+## Notes for a future revision
+
+These notes address aiXiv’s three suggestions for [version 1](https://aixiv.online/pdf/2701.00067v1). The paper and its source archive are unchanged.
+
+### Page 1 · Which probability must reach 48.05%?
+
+For the flash, $\ell=-\log 4$. The threshold $b=(\log 2)^2\approx 48.05\%$ answers two different questions.
+
+* **Can the hand take the next matched turn?** The current red forecast must be at least $b$. Both observers can start because both priors exceed $b$.
+* **Can it complete every equal subdivision?** The [posterior test](../../lean/Equus/PosteriorFeasibility.lean#L307-L316) requires the exact posterior to satisfy $q=p/(4-3p)\ge b$. Equivalently, the prior must satisfy $p\ge 4b/(1+3b)\approx 78.72\%$. Only the 80% observer qualifies.
+
+The last inequality in **The Four Equations** depends on feasibility. Even the first matched turn in each row requires $\sin(a-x)=-\ell_m/2$, so $|\ell_m|/2\le 1$. Summing over $T$ decisions gives [the bound used in the paper](../../lean/Equus/UniformBayesianCost.lean#L152-L161), $\sum_{m=0}^{T-1} (|\ell_m|/2)^4\le T$. Without feasibility, $\ell_0=c(B)-c(R)$ can be arbitrarily large.
+
+### Page 2 · What does Norm decide?
+
+Norm is a learned rule that decides when to let a probability hand move. At each of 12 decisions the hand sees a colour cue, issues a red probability $k$ and receives a noisy pass or miss based on its cost $D_{\rm KL}(\mathrm{Bern}(k)\Vert\mathrm{Bern}(q))$. The [hidden target](../../r-equus-agent/learn-norm-protocol.md#one-new-observation-after-acting) $q$ stays fixed at 0.01, 0.5 or 0.99 throughout a run.
+
+In the [replay](../../r-equus-agent/feedback-price.md#one-decision-we-can-change), Norm holds at 50% red on the first blue and receives a report. **We intervene only at decision 2.** On the second blue we try holding at 50% and reopening for one R-rule turn towards blue (17.52% red). From decision 3 each copy resumes the same frozen rule from its own resulting state, with fresh feedback on its own forecasts.
+
+Scoring decision 2 alone favours reopening after either report, so erasure costs zero. Summing costs from decisions 2 through 12 favours holding after a pass and reopening after a miss. Without the report, holding is best.
+
+Given two blues and an initial forecast of 50% red, the first report is a miss 16.152% of the time. On those histories, reopening saves 3.1717 nats on average. Weighting by the miss probability gives **0.5123 nats** for the optimal use of the report. The learned rules save **0.5031 nats**. We compare actions for each [training winner](../../r-equus-agent/feedback-price.csv) before averaging over all 64 seeds, retaining repeated winners.
+
+### Page 2 · How much do the Monty Hall results vary?
+
+With the informed host, the first mark identifies the initially chosen door after shuffling. Norm keeps the best comparison only if it reduces held-out squared error by more than the [preset margin of 0.02](../../r-equus-agent/monty-hall-protocol.md).
+
+| Reading | Kept first mark | 95% Wilson interval for keeping it | Wins if always kept | Wins after selection |
+|---|---:|---:|---:|---:|
+| Win frequency | 64/64 | 94.3–100% | 66.57% ± 0.10 | 66.57% ± 0.10 |
+| Raw R-rule | 27/64 | 30.9–54.4% | 66.57% ± 0.10 | 56.91% ± 1.04 |
+| Rescaled R-rule | 63/64 | 91.7–99.7% | 66.57% ± 0.10 | 66.30% ± 0.28 |
+
+Win rates show the mean ± one standard error in percentage points. Within each of the [64 independent seeds](../../r-equus-agent/monty-hall.csv), all three readings used the same 4,096 decision rounds. The standard error is the sample standard deviation across seeds divided by eight. For [paired comparisons](../../r-equus-agent/compare_monty.py), subtract the win rates within each seed first.
+
+In 36 runs, rescaling kept the first mark while the raw reading used a single forecast. After selection, **rescaling gained 9.39 percentage points** over raw [7.29, 11.49] and win frequency gained **9.67 points** over raw [7.57, 11.76]. The observed gap between frequency and rescaling was **0.27 points** [−0.27, 0.82]. The brackets give the paired mean ± two standard errors. Only one run separated frequency from rescaling, too little evidence to prefer either on wins.
+
 ## Literature assessment for the third aiXiv paper
 
 31 December 2026 · [Equus revision reviewed](https://github.com/andrekramer/equus-pattern/tree/be314ff5cab744ad1c444366286e166889d99ea2)
