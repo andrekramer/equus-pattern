@@ -60,7 +60,7 @@ $$
 
 Halving all the assents leaves the optimum $q$ alone and raises the minimum cost by $\log 2$ nats. A hard zero needs an explicit exclusion from the allowed support. A finite real cost cannot forbid an outcome of positive prior weight.
 
-Now compare **whole routes**, writing $\Pi(Z,q)=(Zq_1,\ldots,Zq_k,1-Z)$. With positive slot probabilities and $0<Z,\hat Z<1$, the proposed Lean identity is
+Now compare **whole routes**, writing $\Pi(Z,q)=(Zq_1,\ldots,Zq_k,1-Z)$. The last entry is the probability of using no memory. Let $(\hat Z,\hat q)$ be the proposed total and vote. For any finite set of slots, [Lean proves the KL chain rule](../lean/Equus/AssentCost.lean#L54-L77) whenever the proposal uses only outcomes allowed by the reference.
 
 $$
 D_{\rm KL}\bigl(\Pi(\hat Z,\hat q)\Vert\Pi(Z,q)\bigr)
@@ -68,10 +68,24 @@ D_{\rm KL}\bigl(\Pi(\hat Z,\hat q)\Vert\Pi(Z,q)\bigr)
 +\hat Z D_{\rm KL}(\hat q\Vert q).
 $$
 
-For an approximate route $(\hat Z,\hat q)$, the first term charges for how often we use a memory. The second charges for which memory we use, weighted by how often we use one.
+**How often do we use a memory?** The first term is the price of getting that frequency wrong. [No choice of vote can reduce it](../lean/Equus/AssentCost.lean#L79-L93). **Which memory do we use?** The second term charges for the error in the vote, weighted by how often the *proposal* uses a memory. If $\hat Z>0$, only the exact vote attains the minimum at that total.
 
-* **Always use a memory.** Putting all the mass on the slots in the right proportions gives $\Pi(1,q)$. Its KL to the original route is $-\log Z$, directly from the sum. That is 1.1394 nats for the first sensor and 1.8326 for the second. Merely answering the conditional colour question incurs no such penalty.
-* **Keep the right total and approximate the split.** For two positive retrieval weights and positive assents $a,b$, write $\ell=\log(a/b)$. If all the targets for $n\ge1$ matched R-rule turns fit on the dial, the [uniform bound](../lean/Equus/UniformBayesianCost.lean#L78-L92) would give
+If $\hat Z=0$, [the vote drops out entirely](../lean/Equus/AssentCost.lean#L131-L138). The cost is $-\log(1-Z)$ for $Z<1$. Giving positive weight to any [forbidden outcome](../lean/CheckAssentCost.lean#L72-L91) costs infinity. This includes using a slot after a complete veto, refusing when $Z=1$, or using a masked slot.
+
+### The two sensors again
+
+Both sensors give a 50/50 colour vote after a flash. The first flashes twice as often as the second. Take the same proposed colour vote $\hat q$ for both and let $C=D_{\rm KL}(\hat q\Vert(1/2,1/2))$.
+
+| Sensor | Admitted total $Z$ | Always use a slot with the exact vote | Keep $Z$ and use the proposed vote |
+|---|---:|---:|---:|
+| First | $8/25$ | $-\log(8/25)\approx 1.1394$ nats | $8C/25$ |
+| Second | $4/25$ | $-\log(4/25)\approx 1.8326$ nats | $4C/25$ |
+
+Halving the assents [adds $\log 2$ nats to the price of forcing admission](../lean/CheckAssentCost.lean#L21-L32) and [halves the cost of the same error in the vote](../lean/CheckAssentCost.lean#L34-L45) when each sensor retains its own total. The [forced admission price](../lean/Equus/AssentCost.lean#L108-L129) applies to replacing the whole route by $\Pi(1,q)$. Merely answering the conditional colour question incurs no such penalty.
+
+### Can more R-rule turns repair a missing total?
+
+For two positive retrieval weights and assents $a,b\in(0,1]$, write $\ell=\log(a/b)$. Suppose all targets for $n\ge1$ matched R-rule turns fit on the dial. Keeping the exact total, the [route bound](../lean/Equus/AssentCost.lean#L240-L251) follows from the [uniform cost bound](../lean/Equus/UniformBayesianCost.lean#L78-L92).
 
 $$
 D_{\rm KL}\bigl(\Pi(Z,\hat q)\Vert\Pi(Z,q)\bigr)
@@ -79,7 +93,9 @@ D_{\rm KL}\bigl(\Pi(Z,\hat q)\Vert\Pi(Z,q)\bigr)
 \le Z\,\frac{(\lvert\ell\rvert/2)^4}{2(2n-1)^2}.
 $$
 
-The [posterior test](../lean/Equus/PosteriorFeasibility.lean#L307-L316) says when every subdivision fits. Both sensors pass because $\ell=-\log 4$ and the posterior $1/2$ exceeds [the threshold $(\log 2)^2$](../papers/r-rule-bayes/README.md#page-1--which-probability-must-reach-4805). We still have to supply $Z$ exactly. This bounds the cost in routing probabilities. To price a mistake in **later decisions** we need the actions and consequences of those writes.
+With a [different total](../lean/Equus/AssentCost.lean#L219-L238), the same estimate with $\hat Z$ in place of $Z$ bounds only the cost **above** the Bernoulli term. More turns can improve the vote. If we always force admission, even a perfect vote still costs $-\log Z$.
+
+The [posterior test](../lean/Equus/PosteriorFeasibility.lean#L307-L316) says when every subdivision fits. [Both sensors satisfy the bound for every positive turn count](../lean/CheckAssentCost.lean#L47-L70). Their common signal is $\ell=-\log 4$ and the posterior $1/2$ exceeds [the threshold $(\log 2)^2$](../papers/r-rule-bayes/README.md#page-1--which-probability-must-reach-4805). This prices the routing probabilities. To price a mistake in **later decisions** we need the actions and consequences of those writes.
 
 ## Positive assent on two slots is a boost and a scale
 
@@ -234,20 +250,22 @@ The difference determines $s$, then $p_-$ determines $x$. This works even from e
 
 [`CumulativeWriteBound.lean`](../lean/Equus/CumulativeWriteBound.lean) proves the [product and sum bounds](#a-bound-on-cumulative-admitted-weight), equality for repeated inputs and the guarantee at every exit. [`CheckCumulativeWriteBound.lean`](../lean/CheckCumulativeWriteBound.lean) derives both slot weights from the same gate, verifies [693 versus 14](#how-many-writes-move-the-memory-past-half) with exact rational powers and checks the failure of the admitted-mass bound under renormalisation.
 
+[`AssentCost.lean`](../lean/Equus/AssentCost.lean) proves the [slot/null KL decomposition](#what-would-it-cost-to-throw-the-total-away) and the least cost for a given total. [`klSum_vote` and `route_eq_bayes`](../lean/Equus/AssentCost.lean#L162-L207) connect the finite Gibbs sum and the actual two-slot gate to the binary R-rule bound. [`CheckAssentCost.lean`](../lean/CheckAssentCost.lean) checks the [two sensors](#the-two-sensors-again), complete refusal and forbidden outcomes.
+
 After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
 
 ~~~sh
 cd lean
-lake build Equus.CumulativeWriteBound
+lake build Equus.CumulativeWriteBound Equus.AssentCost
 lake env lean CheckChevronAssent.lean
 lake env lean CheckCumulativeWriteBound.lean
+lake env lean CheckAssentCost.lean
 ~~~
 
 ## Proposed Lean 4 proofs
 
-1. **`AssentCost`.** Prove the slot/null KL decomposition, handle forced admission separately and derive the $Z$-weighted R-rule bound. Match the finite sum in [`Gibbs`](../lean/Equus/Gibbs.lean) with the binary KL used in [`UniformBayesianCost`](../lean/Equus/UniformBayesianCost.lean).
-2. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
-3. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+1. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
+2. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
 
 ## Lean checks at every loop exit
 

@@ -36,6 +36,7 @@ import Equus.BoostControl
 import Equus.BayesianCost
 import Equus.PosteriorFeasibility
 import Equus.UniformBayesianCost
+import Equus.AssentCost
 import Equus.NestedRecords
 import Equus.DecisionCredit
 import Equus.MontyHall
