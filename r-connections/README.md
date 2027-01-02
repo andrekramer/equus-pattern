@@ -265,6 +265,44 @@ Repeating the same test leaves the old total hidden. With no updates from the sc
 
 The two-count test assumes exact probabilities and access to both continuations. It certifies the hand alone. If the agent keeps a separate key, counter or [even one extra bit](../lean/CheckReset.lean#L49-L57), a later step may still reveal the old history.
 
+## Which operations commute?
+
+Start with one unit of support on each colour. Reopen at half, then multiply the red odds by four. Reverse the order on a second copy. [Both hands end with total support $5/2$](../lean/CheckChevronTaxonomy.lean#L15-L24), yet the first displays **80% red** and the second **50%**. [Reopening and a nonzero boost disagree on every nonempty hand](../lean/Equus/ChevronTaxonomy.lean#L159-L173).
+
+We compare both stored weights $(x,y)$, holding the parameters fixed when we change the order. A gate with fixed nonnegative gains $a,b$ sends $(x,y)$ to $(ax,by)$. A mix moves a fraction $t$ of the way to a target red proportion $p$, keeping the total $s=x+y$.
+
+$$
+M_{t,p}(x,y)=(1-t)(x,y)+t\,s(p,1-p),\qquad 0\le t,p\le1.
+$$
+
+Softening aims at $p=1/2$. A complete move $P_p=M_{1,p}$ sets the split directly. Thus $P_{1/2}$ reopens the hand, $P_1$ forces red and $P_0$ forces blue.
+
+| Pair of operations | When do both orders give the same record for every hand? |
+|---|---|
+| [Two multipliers](../lean/Equus/ChevronTaxonomy.lean#L18-L42), including boosts, discounts and masks | Always, even with a zero multiplier |
+| [Two mixes](../lean/Equus/ChevronTaxonomy.lean#L113-L128) | They aim at the same split or at least one has $t=0$ |
+| [A multiplier and a mix](../lean/Equus/ChevronTaxonomy.lean#L130-L157) | The two gains are equal or $t=0$ |
+| [Two counts](../lean/Equus/ExtendedGeometry.lean#L158-L160) | Always |
+| [A count and a multiplier](../lean/Equus/ChevronTaxonomy.lean#L175-L179) | The counted colour has multiplier one |
+| [A count and a mix](../lean/Equus/ChevronTaxonomy.lean#L181-L192) | The mix aims entirely at the counted colour or $t=0$ |
+| [A fixed reset and any operation](../lean/Equus/ChevronTaxonomy.lean#L194-L198) | The operation leaves the reset record unchanged |
+
+[The last complete move wins](../lean/Equus/ChevronTaxonomy.lean#L60-L90). Applying the same $P_p$ twice has exactly the effect of applying it once. [Softening cannot decrease $\mu$](../lean/Equus/ChevronTaxonomy.lean#L92-L109). Reopening gives the maximum possible length at the old total, $\mu(P_{1/2}X)=s\ge\mu(X)$.
+
+## Which operations keep both slots possible?
+
+A hand is [in the interior](../lean/Equus/InteriorClosure.lean#L17-L31) when both weights are strictly positive. Equivalently, $\mu>0$, or $s>0$ and $0<p<1$. The empty hand displays half but has no support for either colour.
+
+* [Boosts and positive scales](../lean/Equus/InteriorClosure.lean#L32-L49) preserve exactly which slots are occupied. A hard mask can remove a slot. [Multiplication alone cannot bring it back](../lean/CheckChevronTaxonomy.lean#L41-L52).
+* [A count](../lean/Equus/InteriorClosure.lean#L51-L60) fills its own slot. [Any positive amount of softening](../lean/Equus/InteriorClosure.lean#L88-L100) fills both slots if there was any support to start with. [Forcing a colour](../lean/Equus/InteriorClosure.lean#L62-L86) puts all the support on that colour.
+* [Forcing red and masking blue](../lean/CheckChevronTaxonomy.lean#L26-L33) both display certainty from $(1,1)$. Forcing leaves $(2,0)$ and masking leaves $(1,0)$. Count one blue and the red probabilities become **2/3 and 1/2**.
+
+For any finite sequence of boosts with full log likelihood ratios $\ell_j$ and common scales $d_j>0$, [Lean reduces the sequence](../lean/Equus/InteriorClosure.lean#L103-L143) to one boost by $\sum_j\ell_j$ and one scale by $\prod_j d_j$. Any permutation gives the same record. [Opposite boosts cancel](../lean/CheckChevronTaxonomy.lean#L54-L66), but two half-discounts still leave a quarter of the original total. With known factors the [inverse](../lean/Equus/InteriorClosure.lean#L145-L155) negates the sum and takes the reciprocal of the product.
+
+The converse holds inside the cone. From any positive pair $(x,y)$ we can [reach any other positive pair](../lean/Equus/InteriorClosure.lean#L159-L166) $(x',y')$ with one boost and one positive common scale. Factor the gains $x'/x$ and $y'/y$ using the [assent identity](#positive-assent-on-two-slots-is-a-boost-and-a-scale). This allows scales above one as well as discounts.
+
+**How close can a boost take us to certainty?** From any interior hand, the probabilities [reachable by a finite boost](../lean/Equus/InteriorClosure.lean#L168-L195) are exactly $(0,1)$. There is no uniform margin from either endpoint. These proofs use exact real arithmetic and give no protection against numerical underflow.
+
 ## What Lean 4 verifies
 
 [`ChevronAssent.lean`](../lean/Equus/ChevronAssent.lean) proves the [two-slot factorisation](#positive-assent-on-two-slots-is-a-boost-and-a-scale), its [Bayesian readout, length and Clifford form](../lean/Equus/ChevronAssent.lean#L79-L94) and the connection to [finite routing](../lean/Equus/ChevronAssent.lean#L123-L201).
@@ -279,20 +317,19 @@ The two-count test assumes exact probabilities and access to both continuations.
 
 [`Reset.lean`](../lean/Equus/Reset.lean) proves the [two-count test](#what-can-two-counts-tell-us) and characterises every reset of the binary hand. [`NoDriftIffZeroKL.lean`](../lean/Equus/NoDriftIffZeroKL.lean) characterises [zero excess over a whole horizon](../lean/Equus/NoDriftIffZeroKL.lean#L74-L86) and proves [why zero extra KL today cannot certify a reset](#why-does-zero-extra-kl-today-fail-to-certify-a-reset). [`CheckReset.lean`](../lean/CheckReset.lean) checks six examples, including two reopened hands and a retained bit.
 
+[`ChevronTaxonomy.lean`](../lean/Equus/ChevronTaxonomy.lean) proves the [rules for changing the order of edits](#which-operations-commute). [`InteriorClosure.lean`](../lean/Equus/InteriorClosure.lean) proves [which slots stay positive](#which-operations-keep-both-slots-possible), the inverse for a finite sequence of boosts and positive scales, and the exact range of reachable probabilities. [`CheckChevronTaxonomy.lean`](../lean/CheckChevronTaxonomy.lean) checks six examples, including the empty hand.
+
 After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
 
 ~~~sh
 cd lean
-lake build Equus.CumulativeWriteBound Equus.AssentCost Equus.NoDriftIffZeroKL
+lake build Equus.CumulativeWriteBound Equus.AssentCost Equus.NoDriftIffZeroKL Equus.InteriorClosure
 lake env lean CheckChevronAssent.lean
 lake env lean CheckCumulativeWriteBound.lean
 lake env lean CheckAssentCost.lean
 lake env lean CheckReset.lean
+lake env lean CheckChevronTaxonomy.lean
 ~~~
-
-## Proposed Lean 4 proofs
-
-* **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
 
 ## Lean checks at every loop exit
 

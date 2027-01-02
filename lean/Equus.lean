@@ -39,6 +39,8 @@ import Equus.UniformBayesianCost
 import Equus.AssentCost
 import Equus.Reset
 import Equus.NoDriftIffZeroKL
+import Equus.ChevronTaxonomy
+import Equus.InteriorClosure
 import Equus.NestedRecords
 import Equus.DecisionCredit
 import Equus.MontyHall
