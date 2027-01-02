@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 632" role="img" aria-labelledby="title desc">
+<title id="title">When the evidence cancels</title>
+<desc id="desc">All 924 balanced sequences end above the exact 80% red for the R-rule. The range narrows towards 80% with more turns. Over all 4,096 sequences, mean route KL roughly quarters per doubling. Only the shared-prior curve is compared with the local bound.</desc>
+<rect width="1140" height="632" fill="#fcfbf7"/>
+<g fill="#18323e" font-family="Arial, Helvetica, sans-serif">
+<text x="41" y="48" font-size="32" font-weight="700" text-anchor="start" fill="#18323e">When the evidence cancels</text>
+<text x="41" y="81" font-size="19" font-weight="400" text-anchor="start" fill="#455f69">Start at 80% red. Each of twelve reports names the correct colour with probability 55%.</text>
+<path d="M41.00,100.00 L1097.00,100.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<path d="M564.00,120.00 L564.00,555.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="41" y="137" font-size="21" font-weight="700" text-anchor="start" fill="#18323e">Final red vote  ·  924 balanced histories</text>
+<text x="592" y="137" font-size="21" font-weight="700" text-anchor="start" fill="#18323e">Mean route KL  ·  all 4,096 histories</text>
+<path d="M42.00,169.00 L68.00,169.00" fill="none" stroke="#b64922" stroke-width="3" stroke-dasharray="none"/>
+<text x="75" y="174" font-size="15" font-weight="600" text-anchor="start" fill="#b64922">R-rule mean</text>
+<rect x="198" y="162" width="25" height="13" fill="#f5d3ba"/>
+<text x="232" y="174" font-size="15" font-weight="400" text-anchor="start" fill="#455f69">Min to max</text>
+<path d="M352.00,169.00 L378.00,169.00" fill="none" stroke="#08736e" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="385" y="174" font-size="15" font-weight="600" text-anchor="start" fill="#08736e">Chevron &amp; Bayes</text>
+<path d="M593.00,169.00 L619.00,169.00" fill="none" stroke="#b64922" stroke-width="3" stroke-dasharray="none"/>
+<text x="626" y="174" font-size="15" font-weight="600" text-anchor="start" fill="#b64922">Carried prior</text>
+<path d="M749.00,169.00 L775.00,169.00" fill="none" stroke="#265486" stroke-width="3" stroke-dasharray="none"/>
+<text x="782" y="174" font-size="15" font-weight="600" text-anchor="start" fill="#265486">Shared prior</text>
+<path d="M896.00,169.00 L922.00,169.00" fill="none" stroke="#455f69" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="929" y="174" font-size="15" font-weight="600" text-anchor="start" fill="#455f69">Local bound</text>
+<path d="M106.00,497.00 L520.00,497.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="96" y="502" font-size="15" font-weight="400" text-anchor="end" fill="#455f69">80.0%</text>
+<path d="M106.00,425.00 L520.00,425.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="96" y="430" font-size="15" font-weight="400" text-anchor="end" fill="#455f69">80.4%</text>
+<path d="M106.00,353.00 L520.00,353.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="96" y="358" font-size="15" font-weight="400" text-anchor="end" fill="#455f69">80.8%</text>
+<path d="M106.00,281.00 L520.00,281.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="96" y="286" font-size="15" font-weight="400" text-anchor="end" fill="#455f69">81.2%</text>
+<path d="M106.00,209.00 L520.00,209.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="96" y="214" font-size="15" font-weight="400" text-anchor="end" fill="#455f69">81.6%</text>
+<path d="M665.00,497.00 L1087.00,497.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="502" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻¹⁰</text>
+<path d="M665.00,449.00 L1087.00,449.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="454" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻⁹</text>
+<path d="M665.00,401.00 L1087.00,401.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="406" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻⁸</text>
+<path d="M665.00,353.00 L1087.00,353.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="358" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻⁷</text>
+<path d="M665.00,305.00 L1087.00,305.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="310" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻⁶</text>
+<path d="M665.00,257.00 L1087.00,257.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="262" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻⁵</text>
+<path d="M665.00,209.00 L1087.00,209.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="654" y="214" font-size="16" font-weight="400" text-anchor="end" fill="#455f69">10⁻⁴</text>
+<polygon points="115.00,369.04 181.00,433.35 247.00,465.26 313.00,481.16 379.00,489.08 445.00,493.04 511.00,495.02 511.00,492.93 445.00,488.86 379.00,480.72 313.00,464.46 247.00,432.04 181.00,367.54 115.00,239.91" fill="#f5d3ba"/>
+<path d="M106.00,497.00 L520.00,497.00" fill="none" stroke="#08736e" stroke-width="3" stroke-dasharray="6 4"/>
+<polyline points="115.00,291.63 181.00,394.10 247.00,445.51 313.00,471.24 379.00,484.12 445.00,490.56 511.00,493.78" fill="none" stroke="#b64922" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="115.00" cy="291.63" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="181.00" cy="394.10" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="247.00" cy="445.51" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="313.00" cy="471.24" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="379.00" cy="484.12" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="445.00" cy="490.56" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="511.00" cy="493.78" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<polyline points="677.00,216.24 743.00,245.27 809.00,274.24 875.00,303.18 941.00,332.09 1007.00,361.00 1073.00,389.91" fill="none" stroke="#b64922" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="677.00" cy="216.24" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="743.00" cy="245.27" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="809.00" cy="274.24" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="875.00" cy="303.18" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="941.00" cy="332.09" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="1007.00" cy="361.00" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="1073.00" cy="389.91" r="4.6" fill="#b64922" stroke="#fcfbf7" stroke-width="1.4"/>
+<polyline points="677.00,237.54 743.00,283.34 809.00,318.67 875.00,350.44 941.00,380.71 1007.00,410.28 1073.00,439.51" fill="none" stroke="#455f69" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="677.00,299.04 743.00,328.08 809.00,357.05 875.00,385.98 941.00,414.89 1007.00,443.80 1073.00,472.70" fill="none" stroke="#265486" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="677.00" cy="299.04" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="743.00" cy="328.08" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="809.00" cy="357.05" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="875.00" cy="385.98" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="941.00" cy="414.89" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="1007.00" cy="443.80" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<circle cx="1073.00" cy="472.70" r="4.6" fill="#265486" stroke="#fcfbf7" stroke-width="1.4"/>
+<text x="115" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">1</text>
+<text x="181" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">2</text>
+<text x="247" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">4</text>
+<text x="313" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">8</text>
+<text x="379" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">16</text>
+<text x="445" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">32</text>
+<text x="511" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">64</text>
+<text x="313" y="551" font-size="17" font-weight="600" text-anchor="middle" fill="#18323e">R-rule turns per report</text>
+<text x="677" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">1</text>
+<text x="743" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">2</text>
+<text x="809" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">4</text>
+<text x="875" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">8</text>
+<text x="941" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">16</text>
+<text x="1007" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">32</text>
+<text x="1073" y="522" font-size="16" font-weight="400" text-anchor="middle" fill="#455f69">64</text>
+<text x="875" y="551" font-size="17" font-weight="600" text-anchor="middle" fill="#18323e">R-rule turns per report</text>
+<path d="M41.00,570.00 L1097.00,570.00" fill="none" stroke="#d4dede" stroke-width="1" stroke-dasharray="none"/>
+<text x="41" y="596" font-size="16" font-weight="400" text-anchor="start" fill="#455f69">Six red and six blue reports cancel exactly in Bayes.</text>
+<text x="41" y="617" font-size="16" font-weight="400" text-anchor="start" fill="#455f69">The R-rule keeps its own forecast between reports.</text>
+<text x="592" y="596" font-size="16" font-weight="400" text-anchor="start" fill="#455f69">Nats per report on a logarithmic scale. The bound</text>
+<text x="592" y="617" font-size="16" font-weight="400" text-anchor="start" fill="#455f69">applies to the shared prior comparison only.</text>
+</g></svg>

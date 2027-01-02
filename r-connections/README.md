@@ -2,7 +2,9 @@
 
 **It can forget how much weight the gate admitted.** Two memories may share the vote equally whether the gate admitted almost everything or almost nothing. Would we want to write back to them just as strongly in both cases?
 
-[Chevron Attention][soft] already keeps the missing quantity. Which operations [need the total](#does-one-extra-number-suffice)? What does it mean for [the integrity of a memory](#three-questions-about-memory-integrity)? Does it help an agent [decide when to write less](#the-first-experiment)?
+[Chevron Attention][soft] already keeps the missing quantity. Which operations [need the total](#does-one-extra-number-suffice)? What does it mean for [the integrity of a memory](#three-questions-about-memory-integrity)? Does it help an agent [decide when to write less](#proposed-template-replay)?
+
+**[Do six red and six blue reports cancel?](three-way.md)** Across all 4,096 twelve-report histories, Chevron assent and the exact Bayesian boost with scale agreed to within $8.9\times10^{-16}$. In all 924 balanced histories they returned to the 80% prior. The matched R-rule retained the admitted total at each step, yet finished at 80.71%–81.43% with one turn per report. With 64 turns the range narrowed to 80.011%–80.023%.
 
 **Could the three tribes of AI meet in a single Chevron gate?** A connectionist asks how the network learns to recognise a match. A Bayesian asks how much that match should change the odds. A logician asks which possibilities are inconsistent with the rules of the task. The R-rule gives us a way to approximate the Bayesian update when the evidence fits the dial. Could an agent also learn to distinguish a poor match from a contradiction?
 
@@ -351,7 +353,7 @@ For comparison with the exact update for just $k/n$ of the flash, drop the first
 
 **Check a reset through later passes (proved for the binary hand).** If the hand is the whole state, passing the two-count test leaves identical records. [`PassesCounts.same_future`](../lean/Equus/Reset.lean#L72-L78) gives identical readouts and stopping decisions after any common finite sequence of inputs under the same deterministic rules. In the [retained bit example](../lean/CheckReset.lean#L49-L57), both hands are cleared but the next step counts a colour from a separate bit. The readouts become 1 and 0.
 
-## The first experiment
+## Proposed template replay
 
 In the [Phase 8 confirmation][confirmation], waiting for repeated evidence before allocating a new slot raised accuracy on new categories similar to old ones from 63.3% to 96.7% across 20 paired seeds. Old-category accuracy went from 100% to 99.1%. The same procedure [fell short for the joint controller][joint]. The [assent comparison][ablation] replaced $w$ with $\alpha$ on retained writes. That can change both the split and the total. **What happens if we remove only the total?**
 
