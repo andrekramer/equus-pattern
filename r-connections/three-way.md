@@ -71,6 +71,8 @@ Why do these balanced histories stay on that side? Even six blue reports first l
 
 **[All 924 balanced orders](../lean/CheckConfidenceDrift.lean#L143-L165) finish strictly above 80% for every positive integer turn count.** The proof also [checks feasibility](../lean/CheckConfidenceDrift.lean#L53-L106) for all twelve-report histories. It uses the [one-report error bound](../lean/Equus/UniformBayesianCost.lean#L65-L75) to keep track of how far the hand could move, including errors inherited from earlier reports. For each incoming hand, the exact posterior odds for the next report stay between $1/64$ and $64$. The [posterior test](../lean/Equus/PosteriorFeasibility.lean#L224-L232) then guarantees room for every turn. The numerical ranges in the figure come from the experiment.
 
+**[Can we remove this drift?](reversible.md)** A reversible change to the turn restores the prior in every balanced ordering here. The follow-up keeps the original rule as a control and tests what happens when the evidence comes in unequal amounts.
+
 ## What happens with stronger evidence?
 
 The [original flash sensors](README.md#the-same-answer-twice) give the same $\ell=-\log 4$ from the 80/20 prior. Both exact methods give a 50/50 vote. One matched turn gives 54.4433% red with either sensor.

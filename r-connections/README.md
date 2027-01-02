@@ -6,6 +6,8 @@
 
 **[Do six red and six blue reports cancel?](three-way.md)** Across all 4,096 twelve-report histories, Chevron assent and the exact Bayesian boost with scale agreed to within $8.9\times10^{-16}$. In all 924 balanced histories they returned to the 80% prior. The matched R-rule retained the admitted total at each step, yet finished at 80.71%–81.43% with one turn per report. With 64 turns the range narrowed to 80.011%–80.023%. [Lean proves the drift](three-way.md#why-is-the-drift-in-the-same-direction) for every positive number of turns per report.
 
+**[Can the hand undo a report?](reversible.md)** Evaluating the gain at the midpoint and taking the sine of the turn gives an arithmetic update. Opposite reports with matching turn counts cancel exactly, even in a different order. All 924 balanced histories return to **80%**. [Three reports of mixed strength](reversible.md#what-cancels) show where reversibility falls short of Bayes.
+
 **Could the three tribes of AI meet in a single Chevron gate?** A connectionist asks how the network learns to recognise a match. A Bayesian asks how much that match should change the odds. A logician asks which possibilities are inconsistent with the rules of the task. The R-rule gives us a way to approximate the Bayesian update when the evidence fits the dial. Could an agent also learn to distinguish a poor match from a contradiction?
 
 ## The same answer twice
@@ -323,17 +325,20 @@ The converse holds inside the cone. From any positive pair $(x,y)$ we can [reach
 
 [`ConfidenceDrift.lean`](../lean/Equus/ConfidenceDrift.lean#L287-L353) proves that cancelling evidence leaves the matched R-rule strictly farther from half if the forecast stays on one side, the targets fit and at least one report is informative. The result holds for either colour. [`CheckConfidenceDrift.lean`](../lean/CheckConfidenceDrift.lean#L143-L165) proves that every ordering of six reports of each colour from the 55% sensor leaves red above its 80% prior.
 
+[`ReversibleRRule.lean`](../lean/Equus/ReversibleRRule.lean) proves the [midpoint identity and exact reversal](reversible.md#where-is-the-r-rule), a [one-report KL bound proportional to $1/n^4$](reversible.md#what-does-the-approximation-cost) and [when cancellation forces exact Bayes](reversible.md#how-much-cancellation-would-force-bayes). [`CheckReversibleRRule.lean`](../lean/CheckReversibleRRule.lean) checks the sensor, a crossing of half and two ways cancellation can fail.
+
 After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
 
 ~~~sh
 cd lean
-lake build Equus.CumulativeWriteBound Equus.AssentCost Equus.NoDriftIffZeroKL Equus.InteriorClosure Equus.ConfidenceDrift
+lake build Equus.CumulativeWriteBound Equus.AssentCost Equus.NoDriftIffZeroKL Equus.InteriorClosure Equus.ConfidenceDrift Equus.ReversibleRRule
 lake env lean CheckChevronAssent.lean
 lake env lean CheckCumulativeWriteBound.lean
 lake env lean CheckAssentCost.lean
 lake env lean CheckReset.lean
 lake env lean CheckChevronTaxonomy.lean
 lake env lean CheckConfidenceDrift.lean
+lake env lean CheckReversibleRRule.lean
 ~~~
 
 ## Lean checks at every loop exit

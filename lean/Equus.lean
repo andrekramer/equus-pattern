@@ -38,6 +38,7 @@ import Equus.PosteriorFeasibility
 import Equus.ConfidenceDrift
 import Equus.UniformBayesianCost
 import Equus.AssentCost
+import Equus.ReversibleRRule
 import Equus.Reset
 import Equus.NoDriftIffZeroKL
 import Equus.ChevronTaxonomy
