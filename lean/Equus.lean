@@ -37,6 +37,8 @@ import Equus.BayesianCost
 import Equus.PosteriorFeasibility
 import Equus.UniformBayesianCost
 import Equus.AssentCost
+import Equus.Reset
+import Equus.NoDriftIffZeroKL
 import Equus.NestedRecords
 import Equus.DecisionCredit
 import Equus.MontyHall

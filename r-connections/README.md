@@ -229,16 +229,41 @@ For a binary hand we can specify the intervention directly.
 | Clear $D(0)$ | $(0,0)$ | Empty record |
 | Reseed | $(s_0,0)$ for fixed $s_0>0$ | A fresh balanced record |
 
-**Can the next observation reveal what survived?** Reopen records of total 2 and 200. Both display half. Count one red and they give $2/3$ and $101/201$. Applying the same boosts and positive discounts to both can never separate their probability readouts.
+### What can two counts tell us?
 
-In fact, two trials on separate copies recover the entire record. Count one red in the first, one blue in the second, and read the red probabilities
+Take two copies of the same binary hand with red and blue supports $(x,y)$ and total $s=x+y$. Count one red on the first copy and one blue on the second. Read the probability of red on each.
 
 $$
 p_+=\frac{x+1}{s+1},\qquad p_-=\frac{x}{s+1},\qquad
-p_+-p_-=\frac1{s+1}.
+\Delta=p_+-p_-=\frac1{s+1}.
 $$
 
-The difference determines $s$, then $p_-$ determines $x$. This works even from empty. A reset that makes both trials independent of the old record must therefore be constant on the cone. The only linear such reset is zero. Reseeding is affine. For a larger agent we would also have to test its counters, keys and any other retained state.
+[The two readings recover the whole hand](../lean/Equus/Reset.lean#L16-L45), including an empty one.
+
+$$
+s=\frac{1}{\Delta}-1,\qquad x=\frac{p_-}{\Delta},\qquad y=\frac{1-p_+}{\Delta}.
+$$
+
+[One trial can miss a difference](../lean/CheckReset.lean#L19-L25). The records $(0,1)$ and $(1,2)$ both give $1/2$ after red. After blue they give $0$ and $1/4$.
+
+To test a proposed reset, apply it to different old hands and run both trials on each result. Each reading must be independent of the old hand. **Lean proves that this happens exactly when the intervention leaves every hand in the same state.**
+
+[Clearing and reseeding](../lean/CheckReset.lean#L39-L47) both pass, even though they give different answers. After a red count, a cleared hand gives $1$ and a hand reseeded at $(1,1)$ gives $2/3$. Each answer is independent of the old record. If the intervention also preserves the empty record, [only clearing can pass](../lean/Equus/Reset.lean#L47-L70). This covers linear maps on the two supports.
+
+### Why does zero extra KL today fail to certify a reset?
+
+Reopen two hands at half. Reopening discards the lean but retains the total. Score each displayed distribution against a fair passive row with zero terminal cost. [Both issue the optimal row](../lean/CheckReset.lean#L27-L37).
+
+| Before reopening | After reopening | Red probability now | Extra KL today | Red probability after one red count |
+|---|---|---:|---:|---:|
+| $(2,0)$ | $(1,1)$ | $1/2$ | 0 nats | $2/3$ |
+| $(0,200)$ | $(100,100)$ | $1/2$ | 0 nats | $101/201$ |
+
+The [Four Equations excess identity](../lean/Equus/FourEquations.lean#L99-L112) prices the rows the policy issues. For a finite horizon and strictly positive passive transitions, [zero expected extra KL at a given step](../lean/Equus/NoDriftIffZeroKL.lean#L30-L73) means the policy matches the optimal row at every state it visits with positive probability at that step. Where the optimal and passive rows coincide, this means leaving the passive row unchanged. An [unvisited row](../lean/CheckReset.lean#L61-L79) contributes nothing.
+
+Repeating the same test leaves the old total hidden. With no updates from the scoring draws, [the excess over $n$ decisions](../lean/Equus/NoDriftIffZeroKL.lean#L102-L134) is $nD_{\rm KL}({\rm Bern}(p)\Vert{\rm Bern}(1/2))$. It stays zero for every reopened hand. Any common finite sequence of [Bayesian boosts and positive discounts](../lean/Equus/Reset.lean#L116-L133) also leaves the two nonempty hands in agreement, though their shared forecast can change. [One red count distinguishes any two different totals after reopening](../lean/Equus/Reset.lean#L97-L114).
+
+The two-count test assumes exact probabilities and access to both continuations. It certifies the hand alone. If the agent keeps a separate key, counter or [even one extra bit](../lean/CheckReset.lean#L49-L57), a later step may still reveal the old history.
 
 ## What Lean 4 verifies
 
@@ -252,20 +277,22 @@ The difference determines $s$, then $p_-$ determines $x$. This works even from e
 
 [`AssentCost.lean`](../lean/Equus/AssentCost.lean) proves the [slot/null KL decomposition](#what-would-it-cost-to-throw-the-total-away) and the least cost for a given total. [`klSum_vote` and `route_eq_bayes`](../lean/Equus/AssentCost.lean#L162-L207) connect the finite Gibbs sum and the actual two-slot gate to the binary R-rule bound. [`CheckAssentCost.lean`](../lean/CheckAssentCost.lean) checks the [two sensors](#the-two-sensors-again), complete refusal and forbidden outcomes.
 
+[`Reset.lean`](../lean/Equus/Reset.lean) proves the [two-count test](#what-can-two-counts-tell-us) and characterises every reset of the binary hand. [`NoDriftIffZeroKL.lean`](../lean/Equus/NoDriftIffZeroKL.lean) characterises [zero excess over a whole horizon](../lean/Equus/NoDriftIffZeroKL.lean#L74-L86) and proves [why zero extra KL today cannot certify a reset](#why-does-zero-extra-kl-today-fail-to-certify-a-reset). [`CheckReset.lean`](../lean/CheckReset.lean) checks six examples, including two reopened hands and a retained bit.
+
 After the [Lean setup](../lean/README.md#check-the-general-memory-theorem), run from the repository root
 
 ~~~sh
 cd lean
-lake build Equus.CumulativeWriteBound Equus.AssentCost
+lake build Equus.CumulativeWriteBound Equus.AssentCost Equus.NoDriftIffZeroKL
 lake env lean CheckChevronAssent.lean
 lake env lean CheckCumulativeWriteBound.lean
 lake env lean CheckAssentCost.lean
+lake env lean CheckReset.lean
 ~~~
 
 ## Proposed Lean 4 proofs
 
-1. **`Reset` and `NoDriftIffZeroKL`.** Derive the two-count test from [`prob_count`](../lean/Equus/ExtendedGeometry.lean#L161-L172). Prove that two records agree on both continuations exactly when they are equal. Apply the [Four Equations excess-cost identity](../lean/Equus/FourEquations.lean#L99-L112). When the optimal row equals the passive row, a visit costs zero extra KL exactly when the issued row equals it. Unvisited rows contribute nothing. A zero charge today cannot certify a reset.
-2. **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
+* **`ChevronTaxonomy` and `InteriorClosure`.** Use `boost_add` for composition and prove commutation with a common scale on the whole record. The three $P$ maps are idempotent, and $\mu(P_{1/2}X)=s\ge\mu(X)$. Reopening and a nonzero boost fail to commute. Every finite product of finite boosts and positive scales keeps both initially positive weights positive. With known factors these maps are invertible over the reals. They give no uniform distance from certainty or protection against numerical underflow.
 
 ## Lean checks at every loop exit
 
@@ -285,7 +312,7 @@ For comparison with the exact update for just $k/n$ of the flash, drop the first
 
 **Protect a slot at every exit (proved).** Under the [direct write assumptions](#a-bound-on-cumulative-admitted-weight), cap the sum of actual per-pass write weights at $B$. [`budget_at_exit`](../lean/Equus/CumulativeWriteBound.lean#L97-L107) gives $\lVert N_k-N_0\rVert\le D\rho B$ for every allowed exit, including one chosen from the intermediate states. A cap on the evidence fractions alone gives no such write guarantee.
 
-**Check a reset through later passes.** Start two copies with different histories. If the reset leaves both copies in the same state, prove by induction that the same inputs and deterministic rules keep their states, readouts and stopping decisions identical. Test the failure case where a retained key or counter can still carry the old distinction.
+**Check a reset through later passes (proved for the binary hand).** If the hand is the whole state, passing the two-count test leaves identical records. [`PassesCounts.same_future`](../lean/Equus/Reset.lean#L72-L78) gives identical readouts and stopping decisions after any common finite sequence of inputs under the same deterministic rules. In the [retained bit example](../lean/CheckReset.lean#L49-L57), both hands are cleared but the next step counts a colour from a separate bit. The readouts become 1 and 0.
 
 ## The first experiment
 
