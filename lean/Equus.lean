@@ -35,6 +35,7 @@ import Equus.CumulativeWriteBound
 import Equus.BoostControl
 import Equus.BayesianCost
 import Equus.PosteriorFeasibility
+import Equus.ConfidenceDrift
 import Equus.UniformBayesianCost
 import Equus.AssentCost
 import Equus.Reset

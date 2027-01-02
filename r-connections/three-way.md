@@ -47,7 +47,16 @@ All targets fit in the twelve-report study. We checked the bound separately at t
 
 With one turn per report the two extreme balanced histories were six blues followed by six reds (80.7109%) and six reds followed by six blues (81.4283%). An independent calculation using only the [reduced angular update](../lean/Equus/BayesianConvergence.lean#L114-L120) reproduced the range and mean at every turn count. Swapping the prior and the colour labels reversed the effect in a one-turn check.
 
-Here is a way to explain the sign in this example. It is an analytic observation following the run, separate from the Lean proofs.
+**[Lean 4 proves the direction of the drift](../lean/Equus/ConfidenceDrift.lean#L304-L339).** Start with both colours possible. Use any fixed positive number of matched turns per report, with every target feasible. Suppose the log likelihood ratios sum to zero and at least one is nonzero. If the prior and all successive R-rule forecasts stay on the same side of half, the final forecast is strictly farther from half than the prior.
+
+$$
+\sum_i\ell_i=0
+\quad\Longrightarrow\quad
+p_{\rm Bayes}=p_0,\qquad
+\left|\hat p_{\rm final}-\tfrac12\right|>\left|p_0-\tfrac12\right|.
+$$
+
+Touching half is allowed. It also suffices to check the side of the [exact Bayesian forecast](../lean/Equus/ConfidenceDrift.lean#L209-L224) at each report. For a history of [entirely neutral reports](../lean/Equus/ConfidenceDrift.lean#L341-L353), the hand stays still. A report against the favoured colour can still reduce its probability. The strict increase compares the two ends of the cancelling history.
 
 Write $p=\cos^2\theta$ and let $L(\theta)=2\log\cot\theta$ be the red log odds. On the red side of half, $0<\theta<\pi/4$, this function is decreasing and strictly convex. A feasible matched turn takes
 
@@ -56,9 +65,11 @@ $$
 L'(\theta)\delta=\frac{\ell}{n}.
 $$
 
-The tangent line gives exactly the Bayesian increment in log odds. The curve lies above the tangent for a step **in either direction** that stays on the red side. Positive evidence therefore adds a little too much, and negative evidence removes a little too little.
+The tangent line gives exactly the Bayesian increment in log odds. The curve lies strictly above the tangent for a nonzero step **in either direction** that stays on the red side. Evidence for red adds too much to the log odds. Evidence against red subtracts too little. When the Bayesian increments cancel, the errors add. [Lean uses the same argument](../lean/Equus/ConfidenceDrift.lean#L40-L94) in its existing coordinate $\log\tan\theta=-L(\theta)/2$, so its inequality points the other way. Reflecting the dial exchanges red and blue.
 
-Why do these balanced histories stay on that side? Even six blue reports first leave exact odds $4(9/11)^6\approx1.20>1$. The same lower bound holds along the exact fractional steps. Starting from log odds at least as high as the exact ones, the tangent prediction for the next step is positive. At $\pi/4$ the descending tangent is already at or below zero, so the proposed angle must still be on the red side. Strict convexity puts its log odds above the tangent prediction. This repeats through the history. The argument depends on staying on one side of half.
+Why do these balanced histories stay on that side? Even six blue reports first leave exact odds $4(9/11)^6\approx1.20>1$. The same lower bound holds along the exact fractional steps. Starting from log odds at least as high as the exact ones, the tangent prediction for the next step is positive. At $\pi/4$ the descending tangent is already at or below zero, so the proposed angle must still be on the red side. Strict convexity puts its log odds above the tangent prediction. This repeats through the history. If the hand crosses half, the curvature changes sign and this argument no longer gives a direction.
+
+**[All 924 balanced orders](../lean/CheckConfidenceDrift.lean#L143-L165) finish strictly above 80% for every positive integer turn count.** The proof also [checks feasibility](../lean/CheckConfidenceDrift.lean#L53-L106) for all twelve-report histories. It uses the [one-report error bound](../lean/Equus/UniformBayesianCost.lean#L65-L75) to keep track of how far the hand could move, including errors inherited from earlier reports. For each incoming hand, the exact posterior odds for the next report stay between $1/64$ and $64$. The [posterior test](../lean/Equus/PosteriorFeasibility.lean#L224-L232) then guarantees room for every turn. The numerical ranges in the figure come from the experiment.
 
 ## What happens with stronger evidence?
 
@@ -75,7 +86,7 @@ The [target range](../lean/Equus/BayesianEvidence.lean#L128-L146) matters. At ea
 
 ## Reproduce
 
-Python 3.9 or later, standard library only. From the repository root run
+The [Lean checks](README.md#what-lean-4-verifies) include the general theorem and the sensor example. To reproduce the numerical experiment with Python 3.9 or later and the standard library, run from the repository root
 
 ~~~sh
 cd r-connections
